@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using Syncfusion.UI.Xaml.DataGrid;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -62,7 +63,7 @@ namespace LiteClinic.Views
             }
         }
 
-        private void ListView_DoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
+        private void DoctorServicesDataGrid_CellDoubleTapped(object sender, GridCellDoubleTappedEventArgs e)
         {
             if (DataContext is DrServiceIdsPageViewModel vm && vm.SelectedDoctorServiceIdsDisplay != null)
             {
@@ -109,6 +110,12 @@ namespace LiteClinic.Views
             args.Handled = true;
         }
 
+        private void Button_Click_BackToDoctorPage(object sender, RoutedEventArgs e)
+        {
+            var frame = MainPage.GetContentFrame();
+            frame?.Navigate(typeof(DoctorsPage));
+            App.GlobalState.UpdateSubtitle("DoctorsMenu/Text");
+        }
 
     }
 }

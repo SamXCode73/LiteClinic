@@ -126,7 +126,65 @@ namespace LiteClinic.Repository
             return patientWithServices;
         }
 
+        public List<PatientServiceIdsDisplay> Get_All_Patient_With_Services_Display()
+        {
+            var patientWithServices = new List<PatientServiceIdsDisplay>();
 
+            try
+            {
+                using var conn = DatabaseHelper.GetConnection();
+                using var cmd = conn.CreateCommand();
+
+                cmd.CommandText = @"
+            SELECT 
+                PatientServiceId,
+                PatientAutoId,
+                PatientId,
+                ServiceName,
+                ServiceId,
+                IsActive,
+                NotifyEn,
+                NotifyAr,
+                NotifyFr,
+                AddedByUser,
+                AddedAt,
+                UpdatedByUser,
+                UpdatedAt
+            FROM View_Patient_With_Services;";
+
+                using var reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    patientWithServices.Add(new PatientServiceIdsDisplay
+                    {
+                        PatientServiceId = reader.GetInt32(0),
+                        PatientAutoId = reader.GetInt32(1),
+                        PatientId = reader.IsDBNull(2) ? null : reader.GetString(2),
+                        ServiceName = (ProviderType)reader.GetInt32(3),   // enum stored as int
+                        ServiceId = reader.IsDBNull(4) ? null : reader.GetString(4), //Chat ID or Service ID
+                        IsActive = !reader.IsDBNull(5) && reader.GetInt32(5) == 1,
+                        NotifyEn = !reader.IsDBNull(6) && reader.GetInt32(6) == 1,
+                        NotifyAr = !reader.IsDBNull(7) && reader.GetInt32(7) == 1,
+                        NotifyFr = !reader.IsDBNull(8) && reader.GetInt32(8) == 1,
+                        AddedByUser = reader.GetString(9),
+                        AddedAt = reader.IsDBNull(10) ? null : DateTime.Parse(reader.GetString(10)),
+                        UpdatedByUser = reader.IsDBNull(11) ? null : reader.GetString(11),
+                        UpdatedAt = reader.IsDBNull(12) ? null : DateTime.Parse(reader.GetString(12))
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Error retrieving Patient With Services.");
+            }
+            finally
+            {
+                DatabaseHelper.CloseConnection();
+            }
+
+            return patientWithServices;
+        }
 
         public List<DoctorServiceIds> GetAllDoctorProvider()
         {
@@ -181,66 +239,126 @@ namespace LiteClinic.Repository
             return doctorServiceIds;
         }
 
-public List<DoctorServiceIdsDisplay> GetAllDoctorsWithServicesDisplay()
-{
-    var doctorWithServices = new List<DoctorServiceIdsDisplay>();
 
-    try
-    {
-        using var conn = DatabaseHelper.GetConnection();
-        using var cmd = conn.CreateCommand();
-
-        cmd.CommandText = @"
-            SELECT 
-                DoctorServiceId,
-                DoctorId,
-                DoctorCode,
-                ServiceName,
-                ServiceId,
-                IsActive,
-                NotifyEn,
-                NotifyFr,
-                NotifyAr,
-                AddedByUser,
-                AddedAt,
-                UpdatedByUser,
-                UpdatedAt
-            FROM ViewDoctorWithServices
-            ORDER BY DoctorServiceId;";
-
-        using var reader = cmd.ExecuteReader();
-
-        while (reader.Read())
+        public List<DoctorServiceIdsDisplay> GetAllDoctorsWithServicesDisplay()
         {
-            doctorWithServices.Add(new DoctorServiceIdsDisplay
-            {
-                DoctorServiceId = reader.GetInt32(0),
-                DoctorAutoId    = reader.GetInt32(1),
-                DoctorCodeText  = reader.IsDBNull(2) ? null : reader.GetString(2),
-                ServiceName     = (ProviderType)reader.GetInt32(3),
-                ServiceId       = reader.IsDBNull(4) ? null : reader.GetString(4),
-                IsActive        = !reader.IsDBNull(5) && reader.GetInt32(5) == 1,
-                NotifyEn        = !reader.IsDBNull(6) && reader.GetInt32(6) == 1,
-                NotifyFr        = !reader.IsDBNull(7) && reader.GetInt32(7) == 1,
-                NotifyAr        = !reader.IsDBNull(8) && reader.GetInt32(8) == 1,
-                AddedByUser     = reader.IsDBNull(9) ? null : reader.GetString(9),
-                AddedAt         = reader.IsDBNull(10) ? (DateTime?)null : reader.GetDateTime(10),
-                UpdatedByUser   = reader.IsDBNull(11) ? null : reader.GetString(11),
-                UpdatedAt       = reader.IsDBNull(12) ? (DateTime?)null : reader.GetDateTime(12)
-            });
-        }
-    }
-    catch (Exception ex)
-    {
-        Logger.LogError(ex, "Error retrieving Doctor With Services.");
-    }
-    finally
-    {
-        DatabaseHelper.CloseConnection();
-    }
+            var doctorWithServices = new List<DoctorServiceIdsDisplay>();
 
-    return doctorWithServices;
-}
+            try
+                {
+                    using var conn = DatabaseHelper.GetConnection();
+                    using var cmd = conn.CreateCommand();
+
+                    cmd.CommandText = @"
+                        SELECT 
+                            DoctorServiceId,
+                            DoctorId,
+                            DoctorCode,
+                            ServiceName,
+                            ServiceId,
+                            IsActive,
+                            NotifyEn,
+                            NotifyFr,
+                            NotifyAr,
+                            AddedByUser,
+                            AddedAt,
+                            UpdatedByUser,
+                            UpdatedAt
+                        FROM ViewDoctorWithServices
+                        ORDER BY DoctorServiceId;";
+
+                    using var reader = cmd.ExecuteReader();
+                    while (reader.Read())
+                    {
+                        doctorWithServices.Add(new DoctorServiceIdsDisplay
+                            {
+                                DoctorServiceId = reader.GetInt32(0),
+                                DoctorAutoId    = reader.GetInt32(1),
+                                DoctorCodeText  = reader.IsDBNull(2) ? null : reader.GetString(2),
+                                ServiceName     = (ProviderType)reader.GetInt32(3),
+                                ServiceId       = reader.IsDBNull(4) ? null : reader.GetString(4),
+                                IsActive        = !reader.IsDBNull(5) && reader.GetInt32(5) == 1,
+                                NotifyEn        = !reader.IsDBNull(6) && reader.GetInt32(6) == 1,
+                                NotifyFr        = !reader.IsDBNull(7) && reader.GetInt32(7) == 1,
+                                NotifyAr        = !reader.IsDBNull(8) && reader.GetInt32(8) == 1,
+                                AddedByUser     = reader.IsDBNull(9) ? null : reader.GetString(9),
+                                AddedAt         = reader.IsDBNull(10) ? (DateTime?)null : reader.GetDateTime(10),
+                                UpdatedByUser   = reader.IsDBNull(11) ? null : reader.GetString(11),
+                                UpdatedAt       = reader.IsDBNull(12) ? (DateTime?)null : reader.GetDateTime(12)
+                            });
+                    }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Error retrieving Doctor With Services.");
+            }   
+            finally
+            {
+                DatabaseHelper.CloseConnection();
+            }
+
+            return doctorWithServices;
+        }
+
+        public List<DoctorServiceIdsDisplay> Get_All_Doctors_With_Services_Display()
+        {
+            var doctorWithServices = new List<DoctorServiceIdsDisplay>();
+
+            try
+            {
+                using var conn = DatabaseHelper.GetConnection();
+                using var cmd = conn.CreateCommand();
+
+                cmd.CommandText = @"
+                        SELECT 
+                            DoctorServiceId,
+                            DoctorId,
+                            DoctorCode,
+                            ServiceName,
+                            ServiceId,
+                            IsActive,
+                            NotifyEn,
+                            NotifyFr,
+                            NotifyAr,
+                            AddedByUser,
+                            AddedAt,
+                            UpdatedByUser,
+                            UpdatedAt
+                        FROM View_Doctor_With_Services
+                        ORDER BY DoctorServiceId;";
+
+                using var reader = cmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    doctorWithServices.Add(new DoctorServiceIdsDisplay
+                    {
+                        DoctorServiceId = reader.GetInt32(0),
+                        DoctorAutoId = reader.GetInt32(1),
+                        DoctorCodeText = reader.IsDBNull(2) ? null : reader.GetString(2),
+                        ServiceName = (ProviderType)reader.GetInt32(3),
+                        ServiceId = reader.IsDBNull(4) ? null : reader.GetString(4),
+                        IsActive = !reader.IsDBNull(5) && reader.GetInt32(5) == 1,
+                        NotifyEn = !reader.IsDBNull(6) && reader.GetInt32(6) == 1,
+                        NotifyFr = !reader.IsDBNull(7) && reader.GetInt32(7) == 1,
+                        NotifyAr = !reader.IsDBNull(8) && reader.GetInt32(8) == 1,
+                        AddedByUser = reader.IsDBNull(9) ? null : reader.GetString(9),
+                        AddedAt = reader.IsDBNull(10) ? (DateTime?)null : reader.GetDateTime(10),
+                        UpdatedByUser = reader.IsDBNull(11) ? null : reader.GetString(11),
+                        UpdatedAt = reader.IsDBNull(12) ? (DateTime?)null : reader.GetDateTime(12)
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Error retrieving Doctor With Services.");
+            }
+            finally
+            {
+                DatabaseHelper.CloseConnection();
+            }
+
+            return doctorWithServices;
+        }
 
         public bool ApplyPatientService(PatientServiceIds patientServiceIds)
         {

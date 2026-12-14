@@ -18,6 +18,9 @@ namespace LiteClinic.Models
         public string? Notes { get; set; }
         public int PatientAutoId { get; set; }
         public string? PatientExternalId { get; set; }
+
+        public string? FirstName { get; set; }
+        public string? LastName { get; set; }
         public string? PatientFullName { get; set; }
         public string? Email { get; set; }
         public string? PhoneNumber { get; set; }

@@ -59,6 +59,103 @@
 
                             <StackPanel>
 
+                                <TextBlock x:Uid="AP_Version112Title"
+                                           Text="Version 1.0.12.0"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           Margin="0,10,0,2"/>
+
+                                <!-- Advanced Filtering -->
+                                <TextBlock x:Uid="AP_AdvancedFiltering"
+                                           Text="• Added advanced filtering capabilities"
+                                           FontSize="16"
+                                           Margin="0,0,0,2"/> 
+
+                                <TextBlock x:Uid="AP_AdvancedFilteringDetails1"
+                                           Text="   - Added advanced filtering for Doctors, Patients, Appointments, and Users"
+                                           FontSize="16"
+                                           Margin="20,0,0,2"/> 
+
+                                <TextBlock x:Uid="AP_AdvancedFilteringDetails2"
+                                           Text="   - Filters provide a faster and more efficient way to locate records in large datasets"
+                                           FontSize="16"
+                                           Margin="20,0,0,2"/> 
+
+                                <!-- Localization Improvements -->
+                                <TextBlock x:Uid="AP_LocalizationImprovements"
+                                           Text="• Improved application localization"
+                                           FontSize="16"
+                                           Margin="0,5,0,2"/> 
+
+                                <TextBlock x:Uid="AP_LocalizationImprovementsDetails1"
+                                           Text="   - Added missing Arabic (ar) and French (fr-FR) translations"
+                                           FontSize="16"
+                                           Margin="20,0,0,2"/> 
+
+                                <TextBlock x:Uid="AP_LocalizationImprovementsDetails2"
+                                           Text="   - Improved consistency of translated labels, messages, and interface elements"
+                                           FontSize="16"
+                                           Margin="20,0,0,2"/> 
+
+                                <!-- DataGrid Enhancement -->
+                                <TextBlock x:Uid="AP_DataGridEnhancements"
+                                           Text="• Improved data management experience"
+                                           FontSize="16"
+                                           Margin="0,5,0,2"/> 
+
+                                <TextBlock x:Uid="AP_DataGridEnhancementsDetails"
+                                           Text="   - Replaced multiple record lists with enhanced Syncfusion DataGrids for improved usability and navigation"
+                                           FontSize="16"
+                                           Margin="20,0,0,2"/> 
+
+                                <!-- Minor Fixes -->
+                                <TextBlock x:Uid="AP_MinorFixes112"
+                                           Text="• Minor bug fixes and performance improvements"
+                                           FontSize="16"
+                                           Margin="0,5,0,2"/> 
+
+                                <TextBlock x:Uid="AP_Version111Title"
+                                           Text="Version 1.0.11.0"
+                                           FontSize="16"
+                                           FontWeight="SemiBold"
+                                           Margin="0,10,0,2"/>
+
+                                <!-- Dashboard Summary Counters -->
+                                <TextBlock x:Uid="AP_DashboardCounters"
+                                           Text="• Improved dashboard summary counters"
+                                           FontSize="16"
+                                           Margin="0,0,0,2"/>
+                                <TextBlock x:Uid="AP_DashboardCountersDetails"
+                                           Text="   - Dashboard now shows accurate status totals for each doctor (Attending, Attended, Missed)"
+                                           FontSize="16"
+                                           Margin="20,0,0,2"/>
+
+                                <!-- Doctor Card Status Counters -->
+                                <TextBlock x:Uid="AP_DoctorCardCounters"
+                                           Text="• Added status counters to doctor cards"
+                                           FontSize="16"
+                                           Margin="0,5,0,2"/>
+                                <TextBlock x:Uid="AP_DoctorCardCountersDetails"
+                                           Text="   - Attending, Attended, and Missed appointment counts are displayed with status colors"
+                                           FontSize="16"
+                                           Margin="20,0,0,2"/>
+
+                                <!-- Doctor Sorting -->
+                                <TextBlock x:Uid="AP_DoctorSorting"
+                                           Text="• Improved doctor sorting"
+                                           FontSize="16"
+                                           Margin="0,5,0,2"/>
+                                <TextBlock x:Uid="AP_DoctorSortingDetails"
+                                           Text="   - Clinic Calendar and Doctor Directory are now sorted by Doctor ID"
+                                           FontSize="16"
+                                           Margin="20,0,0,2"/>
+
+                                <!-- Minor Fixes -->
+                                <TextBlock x:Uid="AP_MinorFixes111"
+                                           Text="• Minor bug fixes and improvements"
+                                           FontSize="16"
+                                           Margin="0,5,0,2"/>
+
                                 <TextBlock x:Uid="AP_Version110Title"
                                            Text="Version 1.0.10.0" 
                                            FontSize="16" 

@@ -7,6 +7,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using Syncfusion.UI.Xaml.DataGrid;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -50,7 +51,7 @@ namespace LiteClinic.Views
             }
         }
 
-        private void ListView_DoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
+        private void DoctorsDataGridSchedule_DoubleTapped(object sender, GridCellDoubleTappedEventArgs e)
         {
             if (DataContext is ScheduledDoctorViewModel vm && vm.SelectedScheduledDisplay != null)
             {

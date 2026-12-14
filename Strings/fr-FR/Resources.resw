@@ -218,6 +218,68 @@
     <value>Patient / Ajouter un service</value>
     <comment>Patient Ajouter un service</comment>
   </data>
+	<data name="AP_Version112Title.Text" xml:space="preserve">
+	  <value>Version 1.0.12.0</value>
+	</data>
+	<data name="AP_AdvancedFiltering.Text" xml:space="preserve">
+	  <value>• Ajout de capacités de filtrage avancées</value>
+	</data>
+	<data name="AP_AdvancedFilteringDetails1.Text" xml:space="preserve">
+	  <value>   - Ajout du filtrage avancé pour les médecins, les patients, les rendez-vous et les utilisateurs</value>
+	</data>
+	<data name="AP_AdvancedFilteringDetails2.Text" xml:space="preserve">
+	  <value>   - Les filtres permettent de localiser les enregistrements plus rapidement et plus efficacement dans les grands ensembles de données</value>
+	</data>
+	<data name="AP_LocalizationImprovements.Text" xml:space="preserve">
+	  <value>• Amélioration de la localisation de l'application</value>
+	</data>
+	<data name="AP_LocalizationImprovementsDetails1.Text" xml:space="preserve">
+	  <value>   - Ajout des traductions manquantes en arabe (ar) et en français (fr-FR)</value>
+	</data>
+	<data name="AP_LocalizationImprovementsDetails2.Text" xml:space="preserve">
+	  <value>   - Amélioration de la cohérence des libellés, messages et éléments de l'interface utilisateur traduits</value>
+	</data>
+	<data name="AP_DataGridEnhancements.Text" xml:space="preserve">
+	  <value>• Amélioration de l'expérience de gestion des données</value>
+	</data>
+	<data name="AP_DataGridEnhancementsDetails.Text" xml:space="preserve">
+	  <value>   - Remplacement de plusieurs listes par des grilles Syncfusion DataGrid améliorées pour une meilleure utilisation et navigation</value>
+	</data>
+	<data name="AP_MinorFixes112.Text" xml:space="preserve">
+	  <value>• Corrections mineures et améliorations des performances</value>
+	</data>  
+  <data name="AP_Version111Title.Text" xml:space="preserve">
+  <value>Version 1.0.11.0</value>
+  <comment>Titre de version de la page d'aide - Français</comment>
+</data>
+<data name="AP_DashboardCounters.Text" xml:space="preserve">
+  <value>• Amélioration des compteurs du tableau de bord</value>
+  <comment>Page d'aide v1.0.11.0 - Compteurs du tableau de bord</comment>
+</data>
+<data name="AP_DashboardCountersDetails.Text" xml:space="preserve">
+  <value>   - Le tableau de bord affiche désormais des totaux précis pour chaque médecin (En consultation, Consulté, Rendez-vous manqué)</value>
+  <comment>Page d'aide v1.0.11.0 - Détails des compteurs du tableau de bord</comment>
+</data>
+<data name="AP_DoctorCardCounters.Text" xml:space="preserve">
+  <value>• Ajout de compteurs d'état aux cartes des médecins</value>
+  <comment>Page d'aide v1.0.11.0 - Compteurs des cartes des médecins</comment>
+</data>
+<data name="AP_DoctorCardCountersDetails.Text" xml:space="preserve">
+  <value>   - Les nombres de rendez-vous En consultation, Consulté et Manqué sont affichés avec des couleurs distinctes</value>
+  <comment>Page d'aide v1.0.11.0 - Détails des compteurs des cartes des médecins</comment>
+</data>
+<data name="AP_DoctorSorting.Text" xml:space="preserve">
+  <value>• Amélioration du tri des médecins</value>
+  <comment>Page d'aide v1.0.11.0 - Tri des médecins</comment>
+</data>
+<data name="AP_DoctorSortingDetails.Text" xml:space="preserve">
+  <value>   - Le Calendrier de la clinique et l'Annuaire des médecins sont désormais triés par ID du médecin</value>
+  <comment>Page d'aide v1.0.11.0 - Détails du tri des médecins</comment>
+</data>
+<data name="AP_MinorFixes111.Text" xml:space="preserve">
+  <value>• Corrections mineures et améliorations</value>
+  <comment>Page d'aide v1.0.11.0 - Corrections mineures</comment>
+</data>
   <data name="AP_OverviewTitle.Text" xml:space="preserve">
     <value>Aperçu</value>
     <comment>Aperçu</comment>
@@ -932,75 +994,78 @@
   <data name="AppP_SearchAppointmentBox.PlaceholderText" xml:space="preserve">
     <value>Rechercher un rendez-vous</value>
   </data>
-  <data name="AppP_PatientAutoIdColumn.Header" xml:space="preserve">
+  <data name="AppP_PatientAutoIdColumn.HeaderText" xml:space="preserve">
     <value>Auto</value>
   </data>
-  <data name="AppP_PatientCodeColumn.Header" xml:space="preserve">
+  <data name="AppP_PatientCodeColumn.HeaderText" xml:space="preserve">
     <value>Code patient</value>
   </data>
-  <data name="AppP_FullNameColumn.Header" xml:space="preserve">
+  <data name="AppP_FullNameColumn.HeaderText" xml:space="preserve">
     <value>Nom complet</value>
   </data>
-  <data name="AppP_FirstNameColumn.Header" xml:space="preserve">
+  <data name="AppP_FirstNameColumn.HeaderText" xml:space="preserve">
     <value>Prénom</value>
   </data>
-  <data name="AppP_MiddleNameColumn.Header" xml:space="preserve">
+  <data name="AppP_MiddleNameColumn.HeaderText" xml:space="preserve">
     <value>Deuxième prénom</value>
   </data>
-  <data name="AppP_LastNameColumn.Header" xml:space="preserve">
+  <data name="AppP_LastNameColumn.HeaderText" xml:space="preserve">
     <value>Nom de famille</value>
   </data>
-  <data name="AppP_MotherNameColumn.Header" xml:space="preserve">
+  <data name="AppP_MotherNameColumn.HeaderText" xml:space="preserve">
     <value>Nom de la mère</value>
   </data>
-  <data name="AppP_DOBColumn.Header" xml:space="preserve">
+  <data name="AppP_DOBColumn.HeaderText" xml:space="preserve">
     <value>Date de naissance</value>
   </data>
-  <data name="AppP_AgeColumn.Header" xml:space="preserve">
+  <data name="AppP_AgeColumn.HeaderText" xml:space="preserve">
     <value>Âge</value>
   </data>
-  <data name="AppP_PatientNameColumn.Header" xml:space="preserve">
+  <data name="AppP_PatientNameColumn.HeaderText" xml:space="preserve">
     <value>Nom du patient</value>
   </data>
-  <data name="AppP_DateColumn.Header" xml:space="preserve">
+  <data name="AppP_DateColumn.HeaderText" xml:space="preserve">
     <value>Date</value>
   </data>
-  <data name="AppP_TimeColumn.Header" xml:space="preserve">
+  <data name="AppP_TimeColumn.HeaderText" xml:space="preserve">
     <value>Heure</value>
   </data>
-  <data name="AppP_DoctorNameColumn.Header" xml:space="preserve">
+  <data name="AppP_DoctorNameColumn.HeaderText" xml:space="preserve">
     <value>Nom du médecin</value>
   </data>
-  <data name="AppP_SpecializationColumn.Header" xml:space="preserve">
+  <data name="AppP_SpecializationColumn.HeaderText" xml:space="preserve">
     <value>Spécialisation</value>
   </data>
-  <data name="AppP_AppointmentTypeColumn.Header" xml:space="preserve">
+  <data name="AppP_AppointmentTypeColumn.HeaderText" xml:space="preserve">
     <value>Type de rendez-vous</value>
   </data>
-  <data name="AppP_DoctorIdColumn.Header" xml:space="preserve">
+  <data name="AppP_DoctorIdColumn.HeaderText" xml:space="preserve">
     <value>ID médecin</value>
   </data>
-  <data name="AppP_ScheduleIdColumn.Header" xml:space="preserve">
+  <data name="AppP_ScheduleIdColumn.HeaderText" xml:space="preserve">
     <value>Auto</value>
   </data>
-  <data name="AppP_AppointmentIdColumn.Header" xml:space="preserve">
+  <data name="AppP_AppointmentIdColumn.HeaderText" xml:space="preserve">
     <value>ID rendez-vous</value>
   </data>
-  <data name="AppP_PatientIdColumn.Header" xml:space="preserve">
+  <data name="AppP_PatientIdColumn.HeaderText" xml:space="preserve">
     <value>ID patient</value>
   </data>
-  <data name="AppP_PatientMotherNameColumn.Header" xml:space="preserve">
+  <data name="AppP_PatientMotherNameColumn.HeaderText" xml:space="preserve">
     <value>Nom de la mère</value>
   </data>
-  <data name="AppP_PatientDOBColumn.Header" xml:space="preserve">
+  <data name="AppP_PatientDOBColumn.HeaderText" xml:space="preserve">
     <value>Date de naissance</value>
   </data>
-  <data name="AppP_IsActiveColumn.Header" xml:space="preserve">
+  <data name="AppP_IsActiveColumn.HeaderText" xml:space="preserve">
     <value>Actif</value>
   </data>
-  <data name="AppP_IsMissedColumn.Header" xml:space="preserve">
+  <data name="AppP_IsMissedColumn.HeaderText" xml:space="preserve">
     <value>Marquer comme manqué</value>
   </data>
+	<data name="AppP_StatusColumn.HeaderText" xml:space="preserve">
+		<value>Statut</value>
+	</data>  
   <data name="AppP_PatientsTab.Header" xml:space="preserve">
   <value>Patients</value>
   <comment>Tab header for patients list in French</comment>
@@ -1295,25 +1360,31 @@
   <data name="DrP_AddServiceButton.Content" xml:space="preserve">
     <value>Ajouter un service</value>
   </data>
-  <data name="DrP_ColumnAuto.Header" xml:space="preserve">
+  <data name="DrP_DoctorIdColumn.HeaderText" xml:space="preserve">
     <value>Auto</value>
   </data>
-  <data name="DrP_ColumnDoctorId.Header" xml:space="preserve">
+  <data name="DrP_DoctorCodeColumn.HeaderText" xml:space="preserve">
     <value>ID médecin</value>
   </data>
-  <data name="DrP_ColumnFullName.Header" xml:space="preserve">
+  <data name="DrP_FullNameColumn.HeaderText" xml:space="preserve">
     <value>Nom complet</value>
   </data>
-  <data name="DrP_ColumnSpecialization.Header" xml:space="preserve">
+  <data name="DrP_PhotoColumn.HeaderText" xml:space="preserve">
+    <value>Photo</value>
+  </data>
+  <data name="DrP_SpecializationColumn.HeaderText" xml:space="preserve">
     <value>Spécialisation</value>
   </data>
-  <data name="DrP_ColumnMobilePhone.Header" xml:space="preserve">
+  <data name="DrP_GenderColumn.HeaderText" xml:space="preserve">
+	 <value>Genre</value>
+  </data>  
+  <data name="DrP_MobilePhoneColumn.HeaderText" xml:space="preserve">
     <value>Téléphone portable</value>
   </data>
-  <data name="DrP_ColumnLandLinePhone.Header" xml:space="preserve">
+  <data name="DrP_LandLinePhoneColumn.HeaderText" xml:space="preserve">
     <value>Téléphone fixe</value>
   </data>
-  <data name="DrP_ColumnActive.Header" xml:space="preserve">
+  <data name="DrP_ActiveColumn.HeaderText" xml:space="preserve">
     <value>Actif</value>
   </data>
   <data name="DrP_Status_LoadedUsers" xml:space="preserve">
@@ -1400,31 +1471,31 @@
   <data name="DrSp_SearchBox.PlaceholderText" xml:space="preserve">
     <value>Rechercher Service/ID Médecin</value>
   </data>
-  <data name="DrSp_GridHeader_ServiceIdAuto.Header" xml:space="preserve">
-    <value>ID Service Auto</value>
+  <data name="DrSp_ServiceIdAutoColumn.HeaderText" xml:space="preserve">
+    <value>Auto</value>
   </data>
-  <data name="DrSp_GridHeader_DoctorId.Header" xml:space="preserve">
+  <data name="DrSp_DoctorIdColumn.HeaderText" xml:space="preserve">
     <value>ID Médecin</value>
   </data>
-  <data name="DrSp_GridHeader_Code.Header" xml:space="preserve">
+  <data name="DrSp_DoctorCodeColumn.HeaderText" xml:space="preserve">
     <value>Code</value>
   </data>
-  <data name="DrSp_GridHeader_ServiceName.Header" xml:space="preserve">
+  <data name="DrSp_ServiceNameColumn.HeaderText" xml:space="preserve">
     <value>Nom du service</value>
   </data>
-  <data name="DrSp_GridHeader_ServiceId.Header" xml:space="preserve">
+  <data name="DrSp_ServiceIdColumn.HeaderText" xml:space="preserve">
     <value>ID du service</value>
   </data>
-  <data name="DrSp_GridHeader_Active.Header" xml:space="preserve">
+  <data name="DrSp_ActiveColumn.HeaderText" xml:space="preserve">
     <value>Actif</value>
   </data>
-  <data name="DrSp_GridHeader_EnNotify.Header" xml:space="preserve">
+  <data name="DrSp_NotifyEnColumn.HeaderText" xml:space="preserve">
     <value>Notif EN</value>
   </data>
-  <data name="DrSp_GridHeader_ArNotify.Header" xml:space="preserve">
+  <data name="DrSp_NotifyArColumn.HeaderText" xml:space="preserve">
     <value>Notif AR</value>
   </data>
-    <data name="DrSp_GridHeader_FrNotify.Header" xml:space="preserve">
+    <data name="DrSp_NotifyFrColumn.HeaderText" xml:space="preserve">
     <value>Notif FR</value>
   </data>
   <data name="DrSp_Status_DoctorIdServiceRequired" xml:space="preserve">
@@ -2003,79 +2074,82 @@
   <data name="Ppg_AddServiceButton.Content" xml:space="preserve">
     <value>Ajouter un service</value>
   </data>
-  <data name="Ppg_ColumnAutoId.Header" xml:space="preserve">
+  <data name="Ppg_AutoIdColumn.HeaderText" xml:space="preserve">
     <value>ID auto</value>
   </data>
-  <data name="Ppg_ColumnPatientId.Header" xml:space="preserve">
+  <data name="Ppg_PatientIdColumn.HeaderText" xml:space="preserve">
     <value>ID patient</value>
   </data>
-  <data name="Ppg_ColumnFirstName.Header" xml:space="preserve">
+  <data name="Ppg_PhotoColumn.HeaderText" xml:space="preserve">
+    <value>Photo</value>
+  </data>  
+  <data name="Ppg_FirstNameColumn.HeaderText" xml:space="preserve">
     <value>Prénom</value>
   </data>
-  <data name="Ppg_ColumnMiddleName.Header" xml:space="preserve">
+  <data name="Ppg_MiddleNameColumn.HeaderText" xml:space="preserve">
     <value>Deuxième prénom</value>
   </data>
-  <data name="Ppg_ColumnLastName.Header" xml:space="preserve">
+  <data name="Ppg_LastNameColumn.HeaderText" xml:space="preserve">
     <value>Nom de famille</value>
   </data>
-  <data name="Ppg_ColumnMotherName.Header" xml:space="preserve">
+  <data name="Ppg_MotherNameColumn.HeaderText" xml:space="preserve">
     <value>Nom de la mère</value>
   </data>
-  <data name="Ppg_ColumnCivilRecord.Header" xml:space="preserve">
+  <data name="Ppg_CivilRecordColumn.HeaderText" xml:space="preserve">
     <value>Registre civil</value>
   </data>
-  <data name="Ppg_ColumnGender.Header" xml:space="preserve">
+  <data name="Ppg_GenderColumn.HeaderText" xml:space="preserve">
     <value>Sexe</value>
   </data>
-  <data name="Ppg_ColumnDOB.Header" xml:space="preserve">
+  <data name="Ppg_DobColumn.HeaderText" xml:space="preserve">
     <value>Date de naissance</value>
   </data>
-  <data name="Ppg_ColumnAge.Header" xml:space="preserve">
+  <data name="Ppg_AgeColumn.HeaderText" xml:space="preserve">
     <value>Âge</value>
   </data>
-  <data name="Ppg_ColumnPhoneNumber.Header" xml:space="preserve">
+  <data name="Ppg_MobilePhoneColumn.HeaderText" xml:space="preserve">
     <value>Téléphone portable</value>
   </data>
-  <data name="Ppg_ColumnEmail.Header" xml:space="preserve">
+  <data name="Ppg_EmailColumn.HeaderText" xml:space="preserve">
     <value>Email</value>
   </data>
-  <data name="Ppg_ColumnAddress.Header" xml:space="preserve">
+  <data name="Ppg_AddressColumn.HeaderText" xml:space="preserve">
     <value>Adresse</value>
   </data>
-  <data name="Ppg_ColumnCity.Header" xml:space="preserve">
+  <data name="Ppg_CityColumn.HeaderText" xml:space="preserve">
     <value>Ville</value>
   </data>
-  <data name="Ppg_ColumnGotInsurance.Header" xml:space="preserve">
+  <data name="Ppg_GotInsuranceColumn.HeaderText" xml:space="preserve">
     <value>Assuré</value>
   </data>
-  <data name="Ppg_ColumnInsuranceName.Header" xml:space="preserve">
+  <data name="Ppg_InsuranceNameColumn.HeaderText" xml:space="preserve">
     <value>Nom de l’assurance</value>
   </data>
-  <data name="Ppg_ColumnInsuranceNumber.Header" xml:space="preserve">
+  <data name="Ppg_InsuranceNumberColumn.HeaderText" xml:space="preserve">
     <value>Numéro d’assurance</value>
   </data>
-  <data name="Ppg_ColumnGotNSN.Header" xml:space="preserve">
+  <data name="Ppg_GotNSNColumn.HeaderText" xml:space="preserve">
     <value>NSN attribué</value>
   </data>
-  <data name="Ppg_ColumnNSNName.Header" xml:space="preserve">
+  <data name="Ppg_NSNNameColumn.HeaderText" xml:space="preserve">
     <value>Nom NSN</value>
   </data>
-  <data name="Ppg_ColumnNSNNumber.Header" xml:space="preserve">
+  <data name="Ppg_NSNNumberColumn.HeaderText" xml:space="preserve">
     <value>Numéro NSN</value>
   </data>
-  <data name="Ppg_ColumnBloodType.Header" xml:space="preserve">
+  <data name="Ppg_BloodTypeColumn.HeaderText" xml:space="preserve">
     <value>Groupe sanguin</value>
   </data>
-  <data name="Ppg_ColumnAllergies.Header" xml:space="preserve">
+  <data name="Ppg_AllergiesColumn.HeaderText" xml:space="preserve">
     <value>Allergies</value>
   </data>
-  <data name="Ppg_ColumnMedicalHistory.Header" xml:space="preserve">
+  <data name="Ppg_MedicalHistoryColumn.HeaderText" xml:space="preserve">
     <value>Antécédents médicaux</value>
   </data>
-  <data name="Ppg_ColumnLanguage.Header" xml:space="preserve">
+  <data name="Ppg_LanguageColumn.HeaderText" xml:space="preserve">
     <value>Langue</value>
   </data>
-  <data name="Ppg_ColumnActive.Header" xml:space="preserve">
+  <data name="Ppg_ActiveColumn.HeaderText" xml:space="preserve">
     <value>Actif</value>
   </data>
   <data name="Ppg_InfoAddShortcut.Text" xml:space="preserve">
@@ -2345,40 +2419,43 @@
   <data name="SchDp_BackButton.Content" xml:space="preserve">
     <value>Retour à la page du médecin</value>
   </data>
-  <data name="SchDp_AutoColumn.Header" xml:space="preserve">
+  <data name="SchDp_AutoColumn.HeaderText" xml:space="preserve">
     <value>Auto</value>
   </data>
-  <data name="SchDp_ScheduledIdColumn.Header" xml:space="preserve">
+  <data name="SchDp_ScheduledIdColumn.HeaderText" xml:space="preserve">
     <value>ID planifié</value>
   </data>
-  <data name="SchDp_DoctorIdColumn.Header" xml:space="preserve">
+  <data name="SchDp_DoctorIdColumn.HeaderText" xml:space="preserve">
     <value>ID du médecin</value>
   </data>
-  <data name="SchDp_DoctorNameColumn.Header" xml:space="preserve">
+  <data name="SchDp_DoctorNameColumn.HeaderText" xml:space="preserve">
     <value>Nom du médecin</value>
   </data>
-<data name="SchDp_SpecializationColumn.Header" xml:space="preserve">
+<data name="SchDp_SpecializationColumn.HeaderText" xml:space="preserve">
     <value>Spécialisation</value>
 </data>
-  <data name="SchDp_PhoneColumn.Header" xml:space="preserve">
+  <data name="SchDp_PhoneColumn.HeaderText" xml:space="preserve">
     <value>Téléphone portable</value>
   </data>
-  <data name="SchDp_DayOfWeekColumn.Header" xml:space="preserve">
+  <data name="SchDp_DayOfWeekColumn.HeaderText" xml:space="preserve">
     <value>Jour de la semaine</value>
   </data>
+  <data name="ScheduleP_TimeColumn.HeaderText" xml:space="preserve">
+    <value>Horaire (début - fin)</value>
+  </data>  
   <data name="SchDp_TimePickerFrom.Header" xml:space="preserve">
     <value>De :</value>
 </data>
 <data name="SchDp_TimePickerTo.Header" xml:space="preserve">
     <value>À :</value>
 </data>
-  <data name="SchDp_NotifyColumn.Header" xml:space="preserve">
+  <data name="SchDp_NotifyColumn.HeaderText" xml:space="preserve">
     <value>Notifier</value>
   </data>
-  <data name="SchDp_ActiveColumn.Header" xml:space="preserve">
+  <data name="SchDp_ActiveColumn.HeaderText" xml:space="preserve">
     <value>Actif</value>
   </data>
-  <data name="SchDp_WeeksColumn.Header" xml:space="preserve">
+  <data name="SchDp_WeeksColumn.HeaderText" xml:space="preserve">
     <value>Semaines du mois</value>
   </data>
   <data name="SchDp_AddLegend.Text" xml:space="preserve">
@@ -2534,31 +2611,31 @@
   <data name="SIDp_SearchBox.PlaceholderText" xml:space="preserve">
     <value>Rechercher service / ID patient</value>
   </data>
-  <data name="SIDp_HeaderServiceIdAuto.Header" xml:space="preserve">
-    <value>ID service auto</value>
+  <data name="SIDp_HeaderServiceIdAuto.HeaderText" xml:space="preserve">
+    <value>Auto</value>
   </data>
-  <data name="SIDp_HeaderPatientId.Header" xml:space="preserve">
+  <data name="SIDp_HeaderPatientId.HeaderText" xml:space="preserve">
     <value>ID patient</value>
   </data>
-  <data name="SIDp_HeaderCode.Header" xml:space="preserve">
+  <data name="SIDp_HeaderCode.HeaderText" xml:space="preserve">
     <value>Code</value>
   </data>
-  <data name="SIDp_HeaderServiceName.Header" xml:space="preserve">
+  <data name="SIDp_HeaderServiceName.HeaderText" xml:space="preserve">
     <value>Nom du service</value>
   </data>
-  <data name="SIDp_HeaderServiceId.Header" xml:space="preserve">
+  <data name="SIDp_HeaderServiceId.HeaderText" xml:space="preserve">
     <value>ID du service</value>
   </data>
-  <data name="SIDp_HeaderActive.Header" xml:space="preserve">
+  <data name="SIDp_HeaderActive.HeaderText" xml:space="preserve">
     <value>Actif</value>
   </data>
-  <data name="SIDp_HeaderNotifyEn.Header" xml:space="preserve">
+  <data name="SIDp_HeaderNotifyEn.HeaderText" xml:space="preserve">
     <value>Notifier (EN)</value>
   </data>
-  <data name="SIDp_HeaderNotifyAr.Header" xml:space="preserve">
+  <data name="SIDp_HeaderNotifyAr.HeaderText" xml:space="preserve">
     <value>Notifier (AR)</value>
   </data>
-  <data name="SIDp_HeaderNotifyFr.Header" xml:space="preserve">
+  <data name="SIDp_HeaderNotifyFr.HeaderText" xml:space="preserve">
   <value>Notifier (FR)</value>
 </data>
   <data name="SIDp_ApplyPatientServiceButton.ToolTipService.ToolTip" xml:space="preserve">
@@ -2642,6 +2719,15 @@
   <data name="Stp_NotificationsTitle.Text" xml:space="preserve">
     <value>Notifications</value>
   </data>
+  <data name="Stp_PatientNotificationsTextBlock.Text" xml:space="preserve">
+  <value>Notifications des patients</value>
+</data>
+<data name="Stp_DoctorNotificationsTextBlock.Text" xml:space="preserve">
+  <value>Notifications des médecins</value>
+</data>
+<data name="Stp_DeliveryMethodTextBlock.Text" xml:space="preserve">
+  <value>Méthode d'envoi</value>
+</data>
   <data name="Stp_NotifyPatient24hCheckBox.Content" xml:space="preserve">
     <value>Envoyer une notification au patient 24h avant le rendez-vous</value>
   </data>
@@ -2651,11 +2737,20 @@
   <data name="Stp_NotifyDoctorCheckBox.Content" xml:space="preserve">
     <value>Activer les notifications pour le médecin</value>
   </data>
+  <data name="Stp_NotifyDoctorDescriptionTextBlock.Text" xml:space="preserve">
+  <value>Envoyer des rappels selon le jour de présence planifié du médecin.</value>
+</data>
+<data name="Stp_NotifyDoctorWithPatientsOnlyCheckBox.Content" xml:space="preserve">
+  <value>Envoyer des rappels uniquement aux médecins ayant des patients programmés</value>
+</data>
+<data name="Stp_NotifyDoctorWithPatientsDescriptionTextBlock.Text" xml:space="preserve">
+  <value>Envoyer des rappels uniquement lorsque le médecin a des rendez-vous de patients programmés, y compris les heures de rendez-vous et les noms des patients.</value>
+</data>
   <data name="Stp_SendViaTelegramCheckBox.Content" xml:space="preserve">
     <value>Envoyer via Telegram</value>
   </data>
   <data name="Stp_NavigateConfigPageButton.Content" xml:space="preserve">
-    <value>Aller à l’assistant de configuration</value>
+    <value>Ouvrir la configuration des notifications</value>
   </data>
   <data name="Stp_BackupTitle.Text" xml:space="preserve">
     <value>Sauvegarde</value>
@@ -2747,6 +2842,22 @@
 </data>
 <data name="Stp_StatusMessageLogFolderOpenFailed" xml:space="preserve">
   <value>Échec de l'ouverture du dossier des journaux</value>
+</data>
+<data name="Stp_ErrorTimerSettingsOutOfRange" xml:space="preserve">
+  <value>Les valeurs des minuteries de notification doivent être comprises entre 1 et 15 minutes. Les valeurs par défaut ont été rétablies.</value>
+  <comment>Message d'erreur affiché lorsque les paramètres des minuteries de notification sont hors de la plage autorisée.</comment>
+</data>
+<data name="Stp_ErrorTimerStartTimesEqual" xml:space="preserve">
+  <value>Les heures de démarrage des notifications des patients et des médecins ne peuvent pas être identiques. Les valeurs par défaut ont été rétablies.</value>
+  <comment>Message d'erreur affiché lorsque les délais de démarrage des notifications des patients et des médecins sont identiques.</comment>
+</data>
+<data name="Stp_StatusMessageTimerChangesAppliedSuccessfully" xml:space="preserve">
+  <value>Les paramètres des minuteries de notification ont été appliqués avec succès.</value>
+  <comment>Affiché lorsque les paramètres des minuteries de notification sont enregistrés avec succès.</comment>
+</data>
+<data name="Stp_TimerStatusMessageErrorLogCheck" xml:space="preserve">
+  <value>Échec de l'enregistrement des paramètres des minuteries. Veuillez consulter le journal des erreurs.</value>
+  <comment>Affiché lorsque les paramètres des minuteries ne peuvent pas être enregistrés.</comment>
 </data>
   <data name="SPNV_Theme.Content" xml:space="preserve">
     <value>Thème</value>
@@ -2874,15 +2985,18 @@
   <data name="UrLp_ExistingRolesLabel.Text" xml:space="preserve">
     <value>Rôles existants</value>
   </data>
-  <data name="UrLp_HeaderId.Text" xml:space="preserve">
+  <data name="UrLp_HeaderId.HeaderText" xml:space="preserve">
     <value>ID</value>
   </data>
-  <data name="UrLp_HeaderRoleName.Text" xml:space="preserve">
+  <data name="UrLp_HeaderRoleName.HeaderText" xml:space="preserve">
     <value>Nom du rôle</value>
   </data>
-  <data name="UrLp_HeaderPermissions.Text" xml:space="preserve">
+  <data name="UrLp_HeaderPermissions.HeaderText" xml:space="preserve">
     <value>Autorisations</value>
   </data>
+  <data name="UrLp_HeaderDeactivated.HeaderText" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>  
   <data name="UrLp_AddShortcut.Text" xml:space="preserve">
     <value>Ajouter = F1</value>
   </data>
@@ -3024,37 +3138,37 @@
   <data name="Usrp_AddUserRoleButton.Content" xml:space="preserve">
     <value>Ajouter un rôle utilisateur</value>
   </data>
-  <data name="Usrp_Column_Auto.Header" xml:space="preserve">
+  <data name="Usrp_Column_Auto.HeaderText" xml:space="preserve">
     <value>Auto</value>
   </data>
-  <data name="Usrp_Column_UserId.Header" xml:space="preserve">
+  <data name="Usrp_Column_UserId.HeaderText" xml:space="preserve">
     <value>ID utilisateur</value>
   </data>
-  <data name="Usrp_Column_Username.Header" xml:space="preserve">
+  <data name="Usrp_Column_Username.HeaderText" xml:space="preserve">
     <value>Nom d’utilisateur</value>
   </data>
-  <data name="Usrp_Column_FullName.Header" xml:space="preserve">
+  <data name="Usrp_Column_FullName.HeaderText" xml:space="preserve">
     <value>Nom complet</value>
   </data>
-  <data name="Usrp_Column_Email.Header" xml:space="preserve">
+  <data name="Usrp_Column_Email.HeaderText" xml:space="preserve">
     <value>Email</value>
   </data>
-  <data name="Usrp_Column_PhoneNumber.Header" xml:space="preserve">
+  <data name="Usrp_Column_PhoneNumber.HeaderText" xml:space="preserve">
     <value>Téléphone portable</value>
   </data>
-  <data name="Usrp_Column_LandLineNumber.Header" xml:space="preserve">
+  <data name="Usrp_Column_LandLineNumber.HeaderText" xml:space="preserve">
     <value>Téléphone fixe</value>
   </data>
-  <data name="Usrp_Column_Language.Header" xml:space="preserve">
+  <data name="Usrp_Column_Language.HeaderText" xml:space="preserve">
     <value>Langue</value>
   </data>
-  <data name="Usrp_Column_Role.Header" xml:space="preserve">
+  <data name="Usrp_Column_Role.HeaderText" xml:space="preserve">
     <value>Rôle</value>
   </data>
-  <data name="Usrp_Column_RoleName.Header" xml:space="preserve">
+  <data name="Usrp_Column_RoleName.HeaderText" xml:space="preserve">
     <value>Nom du rôle</value>
   </data>
-  <data name="Usrp_Column_IsActive.Header" xml:space="preserve">
+  <data name="Usrp_Column_IsActive.HeaderText" xml:space="preserve">
     <value>Actif</value>
   </data>
   <data name="Usrp_Cell_IsActiveCheckBox.Content" xml:space="preserve">

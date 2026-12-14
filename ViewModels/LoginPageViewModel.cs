@@ -48,11 +48,25 @@ namespace LiteClinic.ViewModels
         public TelegramBotClient? BotClient { get; private set; }
         public ICommand? Btn_LoginCommand { get; }
 
+        public int StartupPatientsTimer => App.GlobalState.PatientNotificationStartDelayMinutes;
+
+        public int StartupDoctorsTimer => App.GlobalState.DoctorNotificationStartDelayMinutes;
+
         public LoginPageViewModel()
         {
 
             _backgroundService = App.GlobalState.BackgroundService;
             Btn_LoginCommand = new RelayCommand(async () => await CheckLoginUserAsync());
+
+            App.GlobalState.PropertyChanged += (s, e) =>
+            {
+
+                //Status messge and Status color
+                if (e.PropertyName == nameof(AppState.PatientNotificationStartDelayMinutes))
+                    OnPropertyChanged(nameof(StartupPatientsTimer));
+                if (e.PropertyName == nameof(AppState.DoctorNotificationStartDelayMinutes))
+                    OnPropertyChanged(nameof(StartupDoctorsTimer));
+            };
 
         }
 
@@ -103,6 +117,9 @@ namespace LiteClinic.ViewModels
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
+
+        protected void OnPropertyChanged(string propertyName) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
         protected void SetProperty<T>(ref T storage, T value, [CallerMemberName] string? propertyName = null)
         {
@@ -301,7 +318,7 @@ namespace LiteClinic.ViewModels
                 var patientsRepo = new PatientsRepository();
                 var doctorsRepo = new DoctorsRepository();
                 _patientService = new PatientNotificationService(patientsRepo, this);
-                _doctorService = new DoctorNotificationService(doctorsRepo, this);
+                _doctorService = new DoctorNotificationService(doctorsRepo, patientsRepo, this);
 
                 await Task.Delay(TimeSpan.FromMinutes(1));
 
@@ -311,12 +328,12 @@ namespace LiteClinic.ViewModels
                     Logger.LogInfo($"Starting notification services at: {now:HH:mm tt}");
                     _ = Task.Run(async () =>
                     {
-                        await Task.Delay(TimeSpan.FromMinutes(3));
+                        await Task.Delay(TimeSpan.FromMinutes(StartupPatientsTimer));
                         if (_patientService != null) await _patientService.RunNotifications();
                     });
                     _ = Task.Run(async () =>
                     {
-                        await Task.Delay(TimeSpan.FromMinutes(9));
+                        await Task.Delay(TimeSpan.FromMinutes(StartupDoctorsTimer));
                         if (_doctorService != null) await _doctorService.RunNotifications();
                     });
                 }
@@ -574,6 +591,11 @@ namespace LiteClinic.ViewModels
 
                 Logger.LogInfo($"BotClient disposed cleanly.| BotClinet: {client}");
             }
+            catch(TaskCanceledException)
+            {
+                // Ignore if the task was canceled
+                return;
+            }   
             catch (Exception ex)
             {
                 Logger.LogError(ex, $"Error disposing BotClient. | {GetType().Name}");

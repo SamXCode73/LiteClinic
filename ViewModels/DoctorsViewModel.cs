@@ -599,18 +599,27 @@ namespace LiteClinic.ViewModels
 
         }
 
+        //public string GenerateNextDoctorId()
+        //{
+        //    var doctors = _doctorsRepository.GetAllDoctors();
+        //    var lastId = doctors
+        //        .Select(u => u.DoctorCode)
+        //        .Where(id => id!.StartsWith("Dr"))
+        //        .Select(id => int.Parse(id!.Substring(2)))
+        //        .DefaultIfEmpty(0)
+        //        .Max();
+
+        //    int nextId = lastId + 1;
+        //    return $"Dr{nextId:D4}"; // D4 for zero-padded to 4 digits like LC0001
+        //}
+
         public string GenerateNextDoctorId()
         {
-            var doctors = _doctorsRepository.GetAllDoctors();
-            var lastId = doctors
-                .Select(u => u.DoctorCode)
-                .Where(id => id!.StartsWith("Dr"))
-                .Select(id => int.Parse(id!.Substring(2)))
-                .DefaultIfEmpty(0)
-                .Max();
+            var doctors = _doctorsRepository.GetLastDoctorID();
+            var lastId = doctors.DoctorId;
 
             int nextId = lastId + 1;
-            return $"Dr{nextId:D4}"; // D4 for zero-padded to 4 digits like LC0001
+            return $"Dr{nextId:D4}"; // D4 for zero-padded to 4 digits like Dr0001
         }
 
         public void OnNavigatedFrom()

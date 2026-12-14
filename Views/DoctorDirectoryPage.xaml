@@ -18,6 +18,7 @@
         <services:ProfilePictureConverter x:Key="ProfilePictureConverter"/>
     </Page.Resources>
 
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
         <Grid x:Name="RootGrid">
             <Grid.RowDefinitions>
                 <!-- Top navigation -->
@@ -30,7 +31,7 @@
 
             <!-- Header -->
             <StackPanel Grid.Row="0" Background="#F8F9FA" Padding="20" VerticalAlignment="Top" x:Name="SearchSection">
-                <TextBlock x:Uid="DDP_DoctorDirectory" Text="Doctor Directory" FontSize="28" FontWeight="Bold"/>
+                <TextBlock x:Uid="DDP_DoctorDirectory" Text="Doctor Directory" FontSize="28" FontWeight="Bold" FontFamily="{StaticResource CurrentAppFont}"/>
                 <TextBox x:Uid="DDP_SearchBox" PlaceholderText="Search by name or specialty"
                      Margin="0,10,0,0"
                      Text="{Binding SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
@@ -100,7 +101,7 @@
             </StackPanel>
 
             <!-- Doctor Cards Grid -->
-            <Grid Margin="15" Grid.Row="1" x:Name="DoctorCardGrid">
+            <Grid Margin="15" Grid.Row="1" x:Name="DoctorCardGrid" MaxWidth="1080">
                 <GridView  x:Name="DoctorGrid" ItemsSource="{Binding DoctorCards}" Margin="5">
                     <GridView.ItemTemplate>
                         <DataTemplate x:DataType="models:DoctorCardModel">
@@ -149,13 +150,13 @@
                                                     <DataTemplate>
                                                         <StackPanel Margin="0,4,0,0">
                                                             <!-- Day name in bold -->
-                                                        <TextBlock Text="{Binding DaySelected}" 
+                                                            <TextBlock Text="{Binding DaySelected}" 
                                                                    FontSize="13"
                                                                    Padding="15,0,0,0"
                                                                    Foreground="{Binding DayForeground, FallbackValue=Black}"
                                                                    FontWeight="{Binding DayFontWeight}"/>
 
-                                                        <!-- Time slots under the day -->
+                                                            <!-- Time slots under the day -->
                                                             <ItemsControl ItemsSource="{Binding SlotsSelected}">
                                                                 <ItemsControl.ItemTemplate>
                                                                     <DataTemplate>
@@ -241,8 +242,8 @@
 
 
             <!-- Pupop Doctor Infor-->
-        <Grid x:Name="PopupGridRoot" VerticalAlignment="Top" Margin="15">
-            <Popup x:Name="DoctorProfilePopup"
+            <Grid x:Name="PopupGridRoot" VerticalAlignment="Top" Margin="15">
+                <Popup x:Name="DoctorProfilePopup"
                    VerticalOffset="0" 
                    HorizontalOffset="0"
                    IsLightDismissEnabled="True"
@@ -252,7 +253,7 @@
                    PlacementTarget="{Binding ElementName=PopupGridRoot}">
 
 
-                <Border Background="White"
+                    <Border Background="White"
                         CornerRadius="12"
                         Padding="20"
                         BorderBrush="LightGray"
@@ -260,51 +261,51 @@
                         Width="{Binding PopupActualWidth}"
                         Height="{Binding PopupActualHeight}">
 
-                    <StackPanel Spacing="15">
+                        <StackPanel Spacing="9">
 
-                        <!-- Top row: Name + Avatar -->
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <!-- Left: Doctor name + specialization -->
-                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding SelectedDoctor.FullName}"
+                            <!-- Top row: Name + Avatar -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <!-- Left: Doctor name + specialization -->
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding SelectedDoctor.FullName}"
                                FontSize="24"
                                FontWeight="Bold"/>
-                                <TextBlock Text="{Binding SelectedDoctor.Specialization}"
+                                    <TextBlock Text="{Binding SelectedDoctor.Specialization}"
                                FontSize="16"
                                Foreground="DarkMagenta"/>
-                            </StackPanel>
+                                </StackPanel>
 
-                            <!-- Right: Avatar -->
-                            <Ellipse Grid.Column="1"
+                                <!-- Right: Avatar -->
+                                <Ellipse Grid.Column="1"
                          Width="100" Height="100"
                          Stroke="Gray" StrokeThickness="1"
                          Margin="20,0,0,0">
-                                <Ellipse.Fill>
-                                    <ImageBrush Stretch="UniformToFill"
+                                    <Ellipse.Fill>
+                                        <ImageBrush Stretch="UniformToFill"
                                     ImageSource="{Binding SelectedDoctor.ProfilePicturePath, Converter={StaticResource ProfilePictureConverter}}"/>
-                                </Ellipse.Fill>
-                            </Ellipse>
-                        </Grid>
+                                    </Ellipse.Fill>
+                                </Ellipse>
+                            </Grid>
 
-                        <!-- Details section -->
-                        <StackPanel Spacing="8">
-                            <TextBlock x:Uid="DDP_GenderLabel" Text="Gender:" FontWeight="Bold"/>
-                            <TextBlock Text="{Binding SelectedDoctor.Gender}" Margin="20,0,0,0"/>
+                            <!-- Details section -->
+                            <StackPanel Spacing="8">
+                                <TextBlock x:Uid="DDP_GenderLabel" Text="Gender:" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding SelectedDoctor.Gender}" Margin="20,0,0,0"/>
 
-                            <TextBlock x:Uid="DDP_MobilePhoneLabel" Text="Mobile Phone:" FontWeight="Bold"/>
-                            <TextBlock Text="{Binding SelectedDoctor.PhoneNumber}" Margin="20,0,0,0"/>
+                                <TextBlock x:Uid="DDP_MobilePhoneLabel" Text="Mobile Phone:" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding SelectedDoctor.PhoneNumber}" Margin="20,0,0,0"/>
 
-                            <TextBlock x:Uid="DDP_LandlineLabel" Text="Landline:" FontWeight="Bold"/>
-                            <TextBlock Text="{Binding SelectedDoctor.LandLineNumber}" Margin="20,0,0,0"/>
-                        </StackPanel>
+                                <TextBlock x:Uid="DDP_LandlineLabel" Text="Landline:" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding SelectedDoctor.LandLineNumber}" Margin="20,0,0,0"/>
+                            </StackPanel>
 
-                        <!-- Bottom buttons -->
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="0,20,0,0">
-                            <Button x:Uid="DDP_SendEmergencyCallBtn" 
+                            <!-- Bottom buttons -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10" Margin="0,20,0,25">
+                                <Button x:Uid="DDP_SendEmergencyCallBtn" 
                                     Content="Send Emergency Alert"
                                     Background="Red"
                                     Foreground="White"
@@ -312,19 +313,20 @@
                                     Command="{Binding Btn_SendEmergencycall}"
                                     CommandParameter="{Binding SelectedDoctor}"/>
 
-                            <Button x:Uid="DDP_CloseBtn"
+                                <Button x:Uid="DDP_CloseBtn"
                                     Content="Close" 
                                     Background="LightGray" 
                                     Foreground="Black" 
                                     Command="{Binding Btn_CloseProfilePage}"/>
+                            </StackPanel>
                         </StackPanel>
-                    </StackPanel>
-                </Border>
-            </Popup>
+                    </Border>
+                </Popup>
+            </Grid>
+
+
+
+            <!--Root Gird Closed -->
         </Grid>
-
-
-
-        <!--Root Gird Closed -->
-        </Grid>
+    </ScrollViewer>
 </Page>

@@ -48,7 +48,7 @@ namespace LiteClinic
 
         public App()
         {
-            SyncfusionLicenseProvider.RegisterLicense("Ngo9BigBOggjHTQxAR8/V1JAaF5cXmNCd1p/TH5YfUNzdUVEY1ZUTXxaS1ZhSXxVdkJiXH9ddXVQQWRdU0d9XEY=");
+            SyncfusionLicenseProvider.RegisterLicense("Ngo9BigBOggjHTQxAR8/V1JBaF5cXmpCd1p/TH5YfUNzdUVEY1ZUTXxaS1ZhSXxVd0ViXX5cdXVRQmNVUEV9XEc=");
 
             var savedLang = ApplicationData.Current.LocalSettings.Values["SelectedLanguage"] as string;
             if (!string.IsNullOrEmpty(savedLang))

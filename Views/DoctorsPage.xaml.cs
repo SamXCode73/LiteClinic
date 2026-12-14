@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using Syncfusion.UI.Xaml.DataGrid;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -51,13 +52,29 @@ namespace LiteClinic.Views
             }
         }
 
-        private void ListView_DoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
+        //private void DoctorsDataGrid_CellDoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
+        //{
+        //    if (DataContext is DoctorsViewModel vm && vm.SelectedDisplayDoctor != null)
+        //    {
+        //        // Populate fields from SelectedDoctor
+
+        //        vm.FullName = vm.SelectedDisplayDoctor.FullName;     
+        //        vm.Specialization = vm.SelectedDisplayDoctor.Specialization;
+        //        vm.PhoneNumber = vm.SelectedDisplayDoctor.PhoneNumber;
+        //        vm.LandLineNumber = vm.SelectedDisplayDoctor.LandLineNumber;
+        //        vm.IsActive = vm.SelectedDisplayDoctor.IsActive;
+        //        vm.Gender = vm.SelectedDisplayDoctor.Gender;
+        //        vm.DoctorId = vm.SelectedDisplayDoctor.DoctorId;
+        //        vm.ProfilePicturePath = vm.SelectedDisplayDoctor.ProfilePicturePath;
+        //        vm.DoctorCode = vm.SelectedDisplayDoctor.DoctorCode;
+        //    }
+        //}
+
+        private void DoctorsDataGrid_CellDoubleTapped(object sender, GridCellDoubleTappedEventArgs e)
         {
             if (DataContext is DoctorsViewModel vm && vm.SelectedDisplayDoctor != null)
             {
-                // Populate fields from SelectedDoctor
-
-                vm.FullName = vm.SelectedDisplayDoctor.FullName;     
+                vm.FullName = vm.SelectedDisplayDoctor.FullName;
                 vm.Specialization = vm.SelectedDisplayDoctor.Specialization;
                 vm.PhoneNumber = vm.SelectedDisplayDoctor.PhoneNumber;
                 vm.LandLineNumber = vm.SelectedDisplayDoctor.LandLineNumber;

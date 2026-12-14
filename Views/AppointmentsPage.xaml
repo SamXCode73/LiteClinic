@@ -6,6 +6,7 @@
     xmlns:local="using:LiteClinic.Views"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.DataGrid"
     xmlns:services="using:LiteClinic.Services"
     xmlns:viewmodels="using:LiteClinic.ViewModels"   
     d:DataContext="{d:DesignInstance Type=viewmodels:AppointmentsViewModel, IsDesignTimeCreatable=True}"
@@ -227,109 +228,189 @@
                                 <TextBlock x:Uid="AppP_SearchPatientListLabel"
                                        Text=" Search Patient List" 
                                        HorizontalAlignment="Left" 
-                                       Margin="10"
+                                       Margin="10, 15, 10,15"
                                        FontFamily="{StaticResource CurrentAppFont}" 
                                        FontWeight="Bold" FontSize="14"
                                            VerticalAlignment="Center"/>
 
+                                <!-- Disable for using Datagrid -->
                                 <TextBox x:Uid="AppP_SearchPatientBox" 
-                                     PlaceholderText="Search Patient" 
-                                     Width="200" 
-                                     HorizontalAlignment="Right"
-                                     Margin="10"
-                                     Text="{Binding SearchQueryPatient, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                         VerticalAlignment="Center"/>
+                                         PlaceholderText="Search Patient" 
+                                         Width="200" 
+                                         HorizontalAlignment="Right"
+                                         Margin="10"
+                                         Text="{Binding SearchQueryPatient, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         VerticalAlignment="Center" Visibility="Collapsed"/>
                             </StackPanel>
 
-                            <ListView Grid.Row="1" 
-                                      x:Name="ListViewPatientInAppointment"
-                                      SelectionMode="Single"
-                                      ItemsSource="{Binding PatientsList}"
-                                      SelectedItem="{Binding SelectedPatient, Mode=TwoWay}"
-                                      DoubleTapped="ListView_DoubleTappedPatient"
-                                      ScrollViewer.HorizontalScrollMode="Enabled"
-                                      ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                      ScrollViewer.VerticalScrollMode="Enabled"
-                                      ScrollViewer.VerticalScrollBarVisibility="Auto">
+                            <!-- Patients Datagrid -->
 
-                                <!-- Column headers -->
-                                <ListView.Header>
-                                    <Grid ColumnDefinitions="100,200,270,240,240,240,250,150,150" 
-                                              Background="LightGray" Height="35" HorizontalAlignment="Center">
-                                        <TextBlock Text="Auto" Grid.Column="0"
-                                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                        <TextBlock Text="Patient Code" Grid.Column="1"
-                                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                        <TextBlock Text="Full Name" Grid.Column="2"
-                                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                        <TextBlock Text="First Name" Grid.Column="3"
-                                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                        <TextBlock Text="Middle Name" Grid.Column="4"
-                                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                        <TextBlock Text="Last Name" Grid.Column="5"
-                                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                        <TextBlock Text="Mother's Name" Grid.Column="6"
-                                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                        <TextBlock Text="DOB" Grid.Column="7"
-                                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                        <TextBlock Text="Age" Grid.Column="8"
-                                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                    </Grid>
-                                </ListView.Header>
+                            <syncfusion:SfDataGrid
+                                x:Name="PatientAppointmentDataGrid"
+                                Grid.Row="1"
+                                ItemsSource="{Binding PatientsList}"
+                                SelectedItem="{Binding SelectedPatient, Mode=TwoWay}"
+                                SelectionMode="Single"
+                                CellDoubleTapped="PatientAppointmentDataGrid_CellDoubleTapped"
+                                AutoGenerateColumnsMode="None"
+                                RowHeight="40"
+                                HeaderRowHeight="40"
+                                AllowFiltering="True"
+                                AllowSorting="True"
+                                AllowResizingColumns="True" Margin="5,5,5,20">
 
-                                <!-- Row template -->
-                                <ListView.ItemTemplate>
-                                    <DataTemplate>
-                                        <Grid ColumnDefinitions="100,200,270,240,240,240,250,150,150" Height="40"
-                                              HorizontalAlignment="Center" Margin="0,1,0,9">
-                                            <!-- Auto -->
-                                            <TextBlock Text="{Binding PatientAutoId}"
-                                                           Grid.Column="0"
-                                                           Style="{StaticResource CustomCellStyle}" Margin="0,0,0,10"/>
+                                    <syncfusion:SfDataGrid.Columns>
 
-                                            <!-- Patient Code -->
-                                            <TextBlock Text="{Binding PatientId, Mode=TwoWay}"
-                                                           Grid.Column="1"
-                                                           Style="{StaticResource CustomCellStyle}" Margin="0,0,0,10"/>
+                                        <!-- Auto -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Auto"
+                                            x:Uid="AppP_PatientAutoIdColumn"
+                                            MappingName="PatientAutoId"
+                                            Width="100" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding PatientAutoId}"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        FontWeight="Bold"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+                                        </syncfusion:GridTemplateColumn>
 
-                                            <!-- Full Name -->
-                                            <TextBlock Text="{Binding PatientFullName, Mode=TwoWay}"
-                                                           Grid.Column="2"
-                                                           Style="{StaticResource CustomCellStyle}" Margin="0,0,0,10"/>
+                                        <!-- Patient Code -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Patient Code"
+                                            x:Uid="AppP_PatientCodeColumn"
+                                            MappingName="PatientId"
+                                            Width="200" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding PatientId}"
+                                                        HorizontalAlignment="Center"
+                                                        VerticalAlignment="Center"
+                                                        FontWeight="Bold"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+                                        </syncfusion:GridTemplateColumn>
 
-                                            <!-- First Name -->
-                                            <TextBlock Text="{Binding FirstName, Mode=TwoWay}"
-                                                           Grid.Column="3"
-                                                           Style="{StaticResource CustomCellStyle}" Margin="0,0,0,10"/>
+                                        <!-- Full Name -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Full Name"
+                                            x:Uid="AppP_FullNameColumn"
+                                            MappingName="PatientFullName"
+                                            Width="270" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding PatientFullName}"
+                                                        HorizontalAlignment="Center"
+                                                        TextAlignment="Center"
+                                                        VerticalAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+                                        </syncfusion:GridTemplateColumn>
 
-                                            <!-- Middle Name -->
-                                            <TextBlock Text="{Binding MiddleName, Mode=TwoWay}"
-                                                           Grid.Column="4"
-                                                           Style="{StaticResource CustomCellStyle}" Margin="0,0,0,10"/>
+                                        <!-- First Name -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="First Name"
+                                            x:Uid="AppP_FirstNameColumn"
+                                            MappingName="FirstName"
+                                            Width="240" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding FirstName}"
+                                                        HorizontalAlignment="Center"
+                                                        TextAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+                                        </syncfusion:GridTemplateColumn>
 
-                                            <!-- Last Name -->
-                                            <TextBlock Text="{Binding LastName, Mode=TwoWay}"
-                                                           Grid.Column="5"
-                                                           Style="{StaticResource CustomCellStyle}" Margin="0,0,0,10"/>
+                                        <!-- Middle Name -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Middle Name"
+                                            x:Uid="AppP_MiddleNameColumn"
+                                            MappingName="MiddleName"
+                                            Width="240" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding MiddleName}"
+                                                        HorizontalAlignment="Center"
+                                                        TextAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+                                        </syncfusion:GridTemplateColumn>
 
-                                            <!-- Mother's Name -->
-                                            <TextBlock Text="{Binding FullMotherName, Mode=TwoWay}"
-                                                           Grid.Column="6"
-                                                           Style="{StaticResource CustomCellStyle}" Margin="0,0,0,10"/>
+                                        <!-- Last Name -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Last Name"
+                                            x:Uid="AppP_LastNameColumn"
+                                            MappingName="LastName"
+                                            Width="240" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding LastName}"
+                                                        HorizontalAlignment="Center"
+                                                        TextAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+                                        </syncfusion:GridTemplateColumn>
 
-                                            <!-- Date of Birth -->
-                                            <TextBlock Text="{Binding DateOfBirth, Mode=TwoWay}"
-                                                           Grid.Column="7"
-                                                           Style="{StaticResource CustomCellStyle}" Margin="0,0,0,10"/> 
+                                        <!-- Mother's Name -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Mother's Name"
+                                            x:Uid="AppP_MotherNameColumn"
+                                            MappingName="FullMotherName"
+                                            Width="250" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding FullMotherName}"
+                                                        HorizontalAlignment="Center"
+                                                        TextAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+                                        </syncfusion:GridTemplateColumn>
 
-                                            <!-- Age -->
-                                            <TextBlock Text="{Binding PatientAge, Mode=TwoWay}"
-                                                           Grid.Column="8"
-                                                           Style="{StaticResource CustomCellStyle}" Margin="0,0,0,10"/>
-                                        </Grid>
-                                    </DataTemplate>
-                                </ListView.ItemTemplate>
-                            </ListView>
+                                        <!-- DOB -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="DOB"
+                                            x:Uid="AppP_DOBColumn"
+                                            MappingName="DateOfBirth"
+                                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                    <DataTemplate>
+                                                        <TextBlock
+                                                            Text="{Binding DateOfBirth}"
+                                                            HorizontalAlignment="Center"
+                                                            TextAlignment="Center"/>
+                                                    </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+                                        </syncfusion:GridTemplateColumn>
+    
+                                        <!-- Age -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Age"
+                                            x:Uid="AppP_AgeColumn"
+                                            MappingName="PatientAge"
+                                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding PatientAge}"
+                                                        HorizontalAlignment="Center"
+                                                        TextAlignment="Center" />
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+                                        </syncfusion:GridTemplateColumn>
+
+                                    </syncfusion:SfDataGrid.Columns>
+
+                            </syncfusion:SfDataGrid>
 
                         </Grid>
                     </TabViewItem>
@@ -348,7 +429,7 @@
                                 <!-- Appointment List Label -->
                                 <TextBlock x:Uid="AppP_AppointmentListLabel" 
                                            Text="Appointment List"
-                                           Margin="10"
+                                           Margin="10,15,10,15"
                                            FontFamily="{StaticResource CurrentAppFont}"
                                            FontWeight="Bold"
                                            FontSize="14"
@@ -371,7 +452,7 @@
                                               FontSize="14"
                                               FontWeight="Bold"
                                               HorizontalAlignment="Left"
-                                              x:Name="DrAppoitnemtForSearch"/>
+                                              x:Name="DrAppoitnemtForSearch" Visibility="Collapsed"/>
 
                                     <!-- Today's Appointments Toggle -->
                                     <CheckBox x:Uid="AppP_TodayAppointmentsCheckBox"
@@ -381,7 +462,7 @@
                                               FontFamily="{StaticResource CurrentAppFontItalic}"
                                               FontSize="14"
                                               FontWeight="Bold"
-                                              HorizontalAlignment="Left"/>
+                                              HorizontalAlignment="Left" Visibility="Collapsed"/>
 
                                     <!-- Search Box -->
                                     <TextBox x:Uid="AppP_SearchAppointmentBox"
@@ -391,114 +472,237 @@
                                              Text="{Binding SearchQueryAppointment, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                              FontSize="14"
                                              Height="30"
-                                             HorizontalAlignment="Left"/>
+                                             HorizontalAlignment="Left" Visibility="Collapsed"/>
 
                                 </StackPanel>
                             </StackPanel>
 
+                            <!-- Appointments Grid -->
+                            <syncfusion:SfDataGrid
+                                x:Name="AppointmentsDataGrid"
+                                Grid.Row="4"
+                                ItemsSource="{Binding DisplayedScheduledAppointmentsList}"
+                                SelectedItem="{Binding SelectedScheduledAppointmentDisplay, Mode=TwoWay}"
+                                SelectionMode="Single"
+                                CellDoubleTapped="AppointmentsDataGrid_CellDoubleTapped"
+                                AutoGenerateColumnsMode="None"
+                                RowHeight="40"
+                                HeaderRowHeight="40"
+                                AllowFiltering="True"
+                                AllowSorting="True"
+                                AllowResizingColumns="True" Margin="5,5,5,20">
 
-                                <ListView x:Name="ListViewAppointment"
-                                          Grid.Row="4"
-                                          SelectionMode="Single"
-                                          ItemsSource="{Binding DisplayedScheduledAppointmentsList}"
-                                          SelectedItem="{Binding SelectedScheduledAppointmentDisplay, Mode=TwoWay}"
-                                          DoubleTapped="ListView_DoubleTappedAppointment"
-                                          ScrollViewer.HorizontalScrollMode="Enabled"
-                                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                                          ScrollViewer.VerticalScrollMode="Enabled"
-                                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                                    <syncfusion:SfDataGrid.Columns>
 
-                                    <!-- Column headers -->
-                                    <ListView.Header>
-                                        <Grid ColumnDefinitions="270,150,150,200,150,150,150,150,150,150,150,150,150"
-                                              Background="LightGray" Height="35" HorizontalAlignment="Center">
-                                            
-                                            <TextBlock Text="Patient Name" Grid.Column="0" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                            <TextBlock Text="Date" Grid.Column="1" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                            <TextBlock Text="Time" Grid.Column="2" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                            <TextBlock Text="Dr. Name" Grid.Column="3" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                            <TextBlock Text="Specialization" Grid.Column="4" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                            <TextBlock Text="Appointment Type" Grid.Column="5" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                            <TextBlock Text="Dr. ID" Grid.Column="6" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                            <TextBlock Text="Auto" Grid.Column="7" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                            <TextBlock Text="Appointment ID" Grid.Column="8" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                        <TextBlock Text="Patient ID" Grid.Column="9" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                        <TextBlock Text="Is Active" Grid.Column="10" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                        <TextBlock Text="Status" Grid.Column="11" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                        </Grid>
-                                    </ListView.Header>
+                                    <!-- Patient Name -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Patient Name"
+                                            x:Uid="AppP_PatientNameColumn"
+                                            MappingName="PatientName"
+                                            Width="270" HorizontalAlignment="Center" VerticalAlignment="Center">
 
-                                    <!-- Row template -->
-                                    <ListView.ItemTemplate>
-                                        <DataTemplate>
-                                            <Grid ColumnDefinitions="270,150,150,200,150,150,150,150,150,150,150,150,150" Height="50"
-                                                  HorizontalAlignment="Center" Margin="0,1,0,9">
-                                                <!-- Patient Name -->
-                                                <TextBlock Text="{Binding PatientName, Mode=TwoWay}"
-                                                           Foreground="{Binding AttendStatus, Converter={StaticResource AttendStatusToColorConverter}}"
-                                                           Grid.Column="0" Style="{StaticResource CustomCellStyle}"
-                                                           ToolTipService.ToolTip="{Binding AttendStatus, Converter={StaticResource AttendStatusToColorConverterToolTip}}"/>
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding PatientName}"
+                                                        Foreground="{Binding AttendStatus, Converter={StaticResource AttendStatusToColorConverter}}"
+                                                        ToolTipService.ToolTip="{Binding AttendStatus, Converter={StaticResource AttendStatusToColorConverterToolTip}}" 
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
 
-                                                <!-- Date -->
-                                                <TextBlock Text="{Binding AppointmentDateFormatted, Mode=TwoWay}"
-                                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                                           Grid.Column="1" Style="{StaticResource CustomCellStyle}"/>
+                                        </syncfusion:GridTemplateColumn>
+    
+                                        <!-- Date -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Date"
+                                            x:Uid="AppP_DateColumn"
+                                            MappingName="AppointmentDateFormatted"
+                                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
 
-                                                <!-- Time -->
-                                                <TextBlock Text="{Binding AppointmentTimeFormatted, Mode=TwoWay}"
-                                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                                           Grid.Column="2" Style="{StaticResource CustomCellStyle}"/>
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding AppointmentDateFormatted}"
+                                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}" 
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
 
-                                                <!-- Doctor Name -->
-                                                <TextBlock Text="{Binding DoctorName, Mode=TwoWay}"
-                                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                                           Grid.Column="3" Style="{StaticResource CustomCellStyle}"/>
+                                        </syncfusion:GridTemplateColumn>
 
-                                                <!-- Specialty -->
-                                                <TextBlock Text="{Binding Specialty, Mode=TwoWay}"
-                                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                                           Grid.Column="4" Style="{StaticResource CustomCellStyle}"/>
+                                        <!-- Time -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Time"
+                                            x:Uid="AppP_TimeColumn"
+                                            MappingName="AppointmentTimeFormatted"
+                                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
 
-                                                <!-- Appointment Type -->
-                                                <TextBlock Text="{Binding AppointmentType, Mode=TwoWay}"
-                                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                                           Grid.Column="5" Style="{StaticResource CustomCellStyle}"/>
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding AppointmentTimeFormatted}"
+                                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}" 
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
 
-                                                <!-- Doctor ID -->
-                                                <TextBlock Text="{Binding DoctorId, Mode=TwoWay}"
-                                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                                           Grid.Column="6" Style="{StaticResource CustomCellStyle}"/>
+                                        </syncfusion:GridTemplateColumn>
 
-                                                <!-- Schedule ID -->
-                                                <TextBlock Text="{Binding ScheduleId}"
-                                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                                           Grid.Column="7" Style="{StaticResource CustomCellStyle}"/>
+                                        <!-- Doctor Name -->
+                                            <syncfusion:GridTemplateColumn
+                                                HeaderText="Dr. Name"
+                                                x:Uid="AppP_DoctorNameColumn"
+                                                MappingName="DoctorName"
+                                                Width="200" HorizontalAlignment="Center" VerticalAlignment="Center">
 
-                                                <!-- Appointment ID -->
-                                                <TextBlock Text="{Binding AppointmentID, Mode=TwoWay}"
-                                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                                           Grid.Column="8" Style="{StaticResource CustomCellStyle}"/>
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding DoctorName}"
+                                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}" 
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
 
-                                                <!-- Patient ID -->
-                                            <TextBlock Text="{Binding PatientId, Mode=TwoWay}"
-                                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                                           Grid.Column="9" Style="{StaticResource CustomCellStyle}" Margin="25,0,25,0"/>
+                                        </syncfusion:GridTemplateColumn>
 
-                                            <!-- Is Active -->
-                                                <CheckBox IsChecked="{Binding IsActive, Mode=TwoWay}"
-                                                          Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                                          Margin="50,0,0,0"
-                                                          Grid.Column="10"/>
+                                        <!-- Specialization -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Specialization"
+                                            x:Uid="AppP_SpecializationColumn"
+                                            MappingName="Specialty"
+                                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
 
-                                                <!-- Status -->
-                                                <TextBlock Text="{Binding AttendStatus}"
-                                                           Foreground="{Binding AttendStatus, Converter={StaticResource AttendStatusToColorConverter}}"
-                                                           Margin="25,0,0,0"
-                                                           Grid.Column="11" Style="{StaticResource CustomCellStyle}"/>
-                                            </Grid>
-                                        </DataTemplate>
-                                    </ListView.ItemTemplate>
-                                </ListView>
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding Specialty}"
+                                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}" 
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+
+                                        </syncfusion:GridTemplateColumn>
+
+                                        <!-- Appointment Type -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Appointment Type"
+                                            x:Uid="AppP_AppointmentTypeColumn"
+                                            MappingName="AppointmentType"
+                                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding AppointmentType}"
+                                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+
+                                        </syncfusion:GridTemplateColumn>
+
+                                        <!-- Doctor ID -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Dr. ID"
+                                            x:Uid="AppP_DoctorIdColumn"
+                                            MappingName="DoctorId"
+                                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding DoctorId}"
+                                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+
+                                        </syncfusion:GridTemplateColumn>
+
+                                        <!-- Auto -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Auto"
+                                            x:Uid="AppP_ScheduleIdColumn"
+                                            MappingName="ScheduleId"
+                                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding ScheduleId}"
+                                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+
+                                        </syncfusion:GridTemplateColumn>
+
+                                        <!-- Appointment ID -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Appointment ID"
+                                            x:Uid="AppP_AppointmentIdColumn"
+                                            MappingName="AppointmentID"
+                                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding AppointmentID}"
+                                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}" 
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+
+                                        </syncfusion:GridTemplateColumn>
+
+                                        <!-- Patient ID -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Patient ID"
+                                            x:Uid="AppP_PatientIdColumn"
+                                            MappingName="PatientId"
+                                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding PatientId}"
+                                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+
+                                        </syncfusion:GridTemplateColumn>
+
+                                        <!-- Active -->
+                                        <syncfusion:GridCheckBoxColumn
+                                            HeaderText="Is Active"
+                                            x:Uid="AppP_IsActiveColumn"
+                                            MappingName="IsActive"
+                                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                                        <!-- Status -->
+                                        <syncfusion:GridTemplateColumn
+                                            HeaderText="Status"
+                                            x:Uid="AppP_StatusColumn"
+                                            MappingName="AttendStatus"
+                                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock
+                                                        Text="{Binding AttendStatus}"
+                                                        Foreground="{Binding AttendStatus, Converter={StaticResource AttendStatusToColorConverter}}"
+                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                            </DataTemplate>
+                                            </syncfusion:GridTemplateColumn.CellTemplate>
+
+                                        </syncfusion:GridTemplateColumn>
+
+                                    </syncfusion:SfDataGrid.Columns>
+
+                                </syncfusion:SfDataGrid>
 
                         </Grid>
 

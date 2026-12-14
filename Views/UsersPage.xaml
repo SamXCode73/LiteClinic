@@ -6,6 +6,7 @@
     xmlns:local="using:LiteClinic.Views"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.DataGrid"
     xmlns:viewmodels="using:LiteClinic.ViewModels"
     xmlns:services="using:LiteClinic.Services"
     d:DataContext="{d:DesignInstance Type=viewmodels:UsersViewModel}"
@@ -221,10 +222,10 @@
                            FontFamily="{StaticResource CurrentAppFont}"
                            FontWeight="Bold"
                            FontSize="16"
-                           Margin="15, 20, 5, 5"/>
+                           Margin="15, 20, 5, 15"/>
 
                 <Button x:Uid="Usrp_AddUserRoleButton" Grid.Column="1" Content="Add User's Role"
-                        Margin="5, 5, 20, 5"
+                        Margin="5, 5, 20, 15"
                         Background="RoyalBlue"
                         Foreground="White" 
                         HorizontalAlignment="Right"
@@ -232,104 +233,218 @@
                         FontFamily="{StaticResource CurrentAppFont}"
                         FontWeight="Bold"/>
             </Grid>
-            
+                        
             <!-- User Manager -->
-            <ListView x:Name="ListViewUsers"
-          Grid.Row="0"
-          Grid.Column="1"
-          Margin="50"
-          SelectionMode="Single"
-          ItemsSource="{Binding Users}"
-          SelectedItem="{Binding SelectedUser, Mode=TwoWay}"
-          DoubleTapped="ListView_DoubleTapped"
-          ScrollViewer.HorizontalScrollMode="Enabled"
-          ScrollViewer.HorizontalScrollBarVisibility="Auto"
-          ScrollViewer.VerticalScrollMode="Enabled"
-          ScrollViewer.VerticalScrollBarVisibility="Auto"
-          HorizontalContentAlignment="Left">
 
-                <!-- Column headers -->
-                <ListView.Header>
-                    <Grid ColumnDefinitions="100,150,200,220,200,150,150,110,100,140,150"
-                          Background="LightGray" Height="30">
-                        <TextBlock Text="Auto" Grid.Column="0" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                        <TextBlock Text="User ID" Grid.Column="1" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                        <TextBlock Text="Username" Grid.Column="2" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                        <TextBlock Text="Full Name" Grid.Column="3" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                        <TextBlock Text="Email" Grid.Column="4" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                        <TextBlock Text="Mobile Phone" Grid.Column="5" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                        <TextBlock Text="Land Line Phone" Grid.Column="6" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                        <TextBlock Text="Language" Grid.Column="7" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                        <TextBlock Text="Role" Grid.Column="8" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                        <TextBlock Text="Role Name" Grid.Column="9" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                        <TextBlock Text="Active" Grid.Column="10" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                    </Grid>
-                </ListView.Header>
+            <syncfusion:SfDataGrid
+                x:Name="UsersDataGrid"
+                Grid.Row="0"
+                Grid.Column="1"
+                Margin="15,50,15,20"
+                ItemsSource="{Binding Users}"
+                SelectedItem="{Binding SelectedUser, Mode=TwoWay}"
+                SelectionMode="Single"
+                CellDoubleTapped="UsersDataGrid_CellDoubleTapped"
+                AutoGenerateColumnsMode="None"
+                RowHeight="40"
+                HeaderRowHeight="35"
+                AllowFiltering="True"
+                AllowSorting="True"
+                AllowResizingColumns="True">
 
-                <!-- Row template -->
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <Grid ColumnDefinitions="100,150,200,220,200,150,150,110,100,140,150" Height="30">
-                            <!-- Auto -->
-                            <TextBlock Text="{Binding UserAutoId}" Grid.Column="0"
-                                       Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                       Style="{StaticResource CustomCellStyle}"/>
+                <syncfusion:SfDataGrid.Columns>
 
-                            <!-- User ID -->
-                            <TextBlock Text="{Binding UserId}" Grid.Column="1"
-                                       Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                       Style="{StaticResource CustomCellStyle}"/>
+                    <!-- Auto -->
+                    <syncfusion:GridTemplateColumn
+                        HeaderText="Auto"
+                        x:Uid="Usrp_Column_Auto"
+                        MappingName="UserAutoId"
+                        Width="100" HorizontalAlignment="Center" VerticalAlignment="Center">
 
-                            <!-- Username -->
-                            <TextBlock Text="{Binding Username}" Grid.Column="2"
-                                       Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                       Style="{StaticResource CustomCellStyle}"/>
+                        <syncfusion:GridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                        Text="{Binding UserAutoId}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        FontWeight="Bold"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </syncfusion:GridTemplateColumn.CellTemplate>
 
-                            <!-- Full Name -->
-                            <TextBlock Text="{Binding FullName}" Grid.Column="3"
-                                       Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                       Style="{StaticResource CustomCellStyle}"/>
+                    </syncfusion:GridTemplateColumn>
 
-                            <!-- Email -->
-                            <TextBlock Text="{Binding Email}" Grid.Column="4"
-                                       Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                       Style="{StaticResource CustomCellStyle}"/>
+                    <!-- User ID -->
+                    <syncfusion:GridTemplateColumn
+                            HeaderText="User ID"
+                            x:Uid="Usrp_Column_UserId"
+                            MappingName="UserId"
+                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
 
-                            <!-- Mobile Phone -->
-                            <TextBlock Text="{Binding PhoneNumber}" Grid.Column="5"
-                                       Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                       Style="{StaticResource CustomCellStyle}"/>
+                        <syncfusion:GridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                        Text="{Binding UserId}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}" 
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </syncfusion:GridTemplateColumn.CellTemplate>
 
-                            <!-- Land Line Phone -->
-                            <TextBlock Text="{Binding LandLineNumber}" Grid.Column="6"
-                                       Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                       Style="{StaticResource CustomCellStyle}"/>
+                    </syncfusion:GridTemplateColumn>
 
-                            <!-- Language -->
-                            <TextBlock Text="{Binding Language}" Grid.Column="7"
-                                       Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                       Style="{StaticResource CustomCellStyle}"/>
+                    <!-- Username -->
+                    <syncfusion:GridTemplateColumn
+                            HeaderText="Username"
+                            x:Uid="Usrp_Column_Username"
+                            MappingName="Username"
+                            Width="200" HorizontalAlignment="Center" VerticalAlignment="Center">
 
-                            <!-- Role -->
-                            <TextBlock Text="{Binding RoleId}" Grid.Column="8"
-                                       Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                       Style="{StaticResource CustomCellStyle}"/>
+                        <syncfusion:GridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                        Text="{Binding Username}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}" 
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </syncfusion:GridTemplateColumn.CellTemplate>
 
-                            <!-- Role Name -->
-                            <TextBlock Text="{Binding RoleName}" Grid.Column="9"
-                                       Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                       Style="{StaticResource CustomCellStyle}"/>
+                    </syncfusion:GridTemplateColumn>
 
-                            <!-- Active -->
-                            <CheckBox IsChecked="{Binding IsActive, Mode=TwoWay}" Grid.Column="10"
-                                      Content="Active"
-                                      Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                      HorizontalAlignment="Center"
-                                      Margin="20,0,0,0"/>
-                        </Grid>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
+                    <!-- Full Name -->
+                    <syncfusion:GridTemplateColumn
+                            HeaderText="Full Name"
+                            x:Uid="Usrp_Column_FullName"
+                            MappingName="FullName"
+                            Width="220" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                        <syncfusion:GridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                        Text="{Binding FullName}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}" 
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </syncfusion:GridTemplateColumn.CellTemplate>
+
+                    </syncfusion:GridTemplateColumn>
+
+                    <!-- Email -->
+                    <syncfusion:GridTemplateColumn
+                            HeaderText="Email"
+                            x:Uid="Usrp_Column_Email"
+                            MappingName="Email"
+                            Width="200" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                        <syncfusion:GridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                        Text="{Binding Email}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}" 
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </syncfusion:GridTemplateColumn.CellTemplate>
+
+                    </syncfusion:GridTemplateColumn>
+
+                    <!-- Mobile Phone -->
+                    <syncfusion:GridTemplateColumn
+                            HeaderText="Mobile Phone"
+                            x:Uid="Usrp_Column_PhoneNumber"
+                            MappingName="PhoneNumber"
+                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                        <syncfusion:GridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                        Text="{Binding PhoneNumber}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}" 
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </syncfusion:GridTemplateColumn.CellTemplate>
+
+                    </syncfusion:GridTemplateColumn>
+
+                    <!-- Land Line Phone -->
+                    <syncfusion:GridTemplateColumn
+                            HeaderText="Land Line Phone"
+                            x:Uid="Usrp_Column_LandLineNumber"
+                            MappingName="LandLineNumber"
+                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                        <syncfusion:GridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                        Text="{Binding LandLineNumber}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}" 
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </syncfusion:GridTemplateColumn.CellTemplate>
+
+                    </syncfusion:GridTemplateColumn>
+
+                    <!-- Language -->
+                    <syncfusion:GridTemplateColumn
+                            HeaderText="Language"
+                            x:Uid="Usrp_Column_Language"
+                            MappingName="Language"
+                            Width="110" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                        <syncfusion:GridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                        Text="{Binding Language}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}" 
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </syncfusion:GridTemplateColumn.CellTemplate>
+
+                    </syncfusion:GridTemplateColumn>
+
+                    <!-- Role -->
+                    <syncfusion:GridTemplateColumn
+                            HeaderText="Role"
+                            x:Uid="Usrp_Column_Role"
+                            MappingName="RoleId"
+                            Width="100" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                        <syncfusion:GridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                        Text="{Binding RoleId}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </DataTemplate>
+                        </syncfusion:GridTemplateColumn.CellTemplate>
+
+                    </syncfusion:GridTemplateColumn>
+
+                    <!-- Role Name -->
+                    <syncfusion:GridTemplateColumn
+                            HeaderText="Role Name"
+                            x:Uid="Usrp_Column_RoleName"
+                            MappingName="RoleName"
+                            Width="140" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                        <syncfusion:GridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                        Text="{Binding RoleName}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}" />
+                            </DataTemplate>
+                        </syncfusion:GridTemplateColumn.CellTemplate>
+
+                    </syncfusion:GridTemplateColumn>
+
+                    <!-- Active -->
+                    <syncfusion:GridCheckBoxColumn
+                            HeaderText="Active"
+                            x:Uid="Usrp_Column_IsActive"
+                            MappingName="IsActive"
+                            Width="150"/>
+
+                </syncfusion:SfDataGrid.Columns>
+
+            </syncfusion:SfDataGrid>
+
 
         </Grid>
 

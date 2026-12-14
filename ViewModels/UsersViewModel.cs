@@ -680,19 +680,29 @@ namespace LiteClinic.ViewModels
             return Convert.ToBase64String(hash);
         }
 
+        //public string GenerateNextUserId()
+        //{
+        //    var users = _userRepository.GetAllUsers(); // Or query only IDs
+        //    var lastId = users
+        //        .Select(u => u.UserId)
+        //        .Where(id => id!.StartsWith("LC"))
+        //        .Select(id => int.Parse(id![2..]))
+        //        .DefaultIfEmpty(0)
+        //        .Max();
+
+        //    int nextId = lastId + 1;
+        //    return $"LC{nextId:D4}"; // D4 for zero-padded to 4 digits like LC0001
+        //}
+
         public string GenerateNextUserId()
         {
-            var users = _userRepository.GetAllUsers(); // Or query only IDs
-            var lastId = users
-                .Select(u => u.UserId)
-                .Where(id => id!.StartsWith("LC"))
-                .Select(id => int.Parse(id![2..]))
-                .DefaultIfEmpty(0)
-                .Max();
+            var users = _userRepository.GetLastUser(); // Or query only IDs
+            var lastId = users.UserAutoId;
 
             int nextId = lastId + 1;
             return $"LC{nextId:D4}"; // D4 for zero-padded to 4 digits like LC0001
         }
+
 
         private void OnNavigatedFrom()
         {

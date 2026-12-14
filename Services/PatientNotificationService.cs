@@ -23,6 +23,8 @@ namespace LiteClinic.Services
         private readonly PatientsRepository _patientRepo = patientRepo;
         private readonly AppState? _appState = App.GlobalState; // inject or pass in your AppState
 
+        private int repeatePatientsTimer => _appState!.PatientNotificationIntervalMinutes;
+
         private CancellationTokenSource _cts = new();
         private bool Due2h { get; set; }
         private bool Due24h { get; set; }
@@ -219,7 +221,7 @@ namespace LiteClinic.Services
                     }
 
                     Logger.LogInfo($"{this.GetType().Name} cycle {counter} complete. Sleeping for 10 minutes {this.GetType().Name}.");
-                    await Task.Delay(TimeSpan.FromMinutes(10), _cts.Token);
+                    await Task.Delay(TimeSpan.FromMinutes(repeatePatientsTimer), _cts.Token);
                 }
             }
             catch (TaskCanceledException)

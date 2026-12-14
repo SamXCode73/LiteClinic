@@ -957,15 +957,24 @@ public partial class PatientsViewModel : INotifyPropertyChanged
         LoadPatients();
     }
 
+    //private string GenerateNextPatientId()
+    //{
+    //    var patient = _patientsRepository.GetAllPatients();
+    //    var lastId = patient
+    //        .Select(u => u.PatientId)
+    //        .Where(id => id!.StartsWith("PT"))
+    //        .Select(id => int.Parse(id!.Substring(2)))
+    //        .DefaultIfEmpty(0)
+    //        .Max();
+
+    //    int nextId = lastId + 1;
+    //    return $"PT{nextId:D6}"; // D4 for zero-padded to 4 digits like LC0001
+    //}
+
     private string GenerateNextPatientId()
     {
-        var patient = _patientsRepository.GetAllPatients();
-        var lastId = patient
-            .Select(u => u.PatientId)
-            .Where(id => id!.StartsWith("PT"))
-            .Select(id => int.Parse(id!.Substring(2)))
-            .DefaultIfEmpty(0)
-            .Max();
+        var patient = _patientsRepository.GetLastPatient();
+        var lastId = patient.PatientAutoId;
 
         int nextId = lastId + 1;
         return $"PT{nextId:D6}"; // D4 for zero-padded to 4 digits like LC0001

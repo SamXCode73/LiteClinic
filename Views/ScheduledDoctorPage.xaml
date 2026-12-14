@@ -6,6 +6,7 @@
     xmlns:local="using:LiteClinic.Views"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.DataGrid"
     xmlns:services="using:LiteClinic.Services"
     xmlns:viewmodels="using:LiteClinic.ViewModels"
     d:DataContext="{d:DesignInstance Type=viewmodels:ScheduledDoctorViewModel, IsDesignTimeCreatable=True}"    
@@ -296,7 +297,7 @@
                              Height="10"
                              Text="{Binding ScheduleFilter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              FontFamily="{StaticResource CurrentAppFont}"
-                             FontWeight="Bold"/>
+                             FontWeight="Bold" Visibility="Collapsed"/>
                     
                     <!-- Back To doctro's Page Button-->
                     <Button Grid.Column="2" 
@@ -312,115 +313,230 @@
 
                 </Grid>
 
-            <!-- Doctor List View -->
-                <ListView x:Name="ListViewSchedule"
-                          Grid.Row="1"
-                          Margin="15"
-                          Padding="10"
-                          SelectionMode="Single"
-                          ItemsSource="{Binding ScheduledDisplayList}"
-                          SelectedItem="{Binding SelectedScheduledDisplay, Mode=TwoWay}"
-                          DoubleTapped="ListView_DoubleTapped"
-                          ScrollViewer.HorizontalScrollMode="Enabled"
-                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                          ScrollViewer.VerticalScrollMode="Enabled"
-                          ScrollViewer.VerticalScrollBarVisibility="Auto"
-                          HorizontalContentAlignment="Left">
+                <!--  Scheduled Display List  -->
+                <Grid Grid.Row="1" Height="Auto" Margin="5">
+                    <syncfusion:SfDataGrid
+                    x:Name="ScheduleDataGrid"                    
+                    ItemsSource="{Binding ScheduledDisplayList}"
+                    SelectedItem="{Binding SelectedScheduledDisplay, Mode=TwoWay}"
+                    SelectionMode="Single"
+                    CellDoubleTapped="DoctorsDataGridSchedule_DoubleTapped"
+                    AutoGenerateColumnsMode="None"
+                    RowHeight="35"
+                    AllowFiltering="True"
+                    AllowSorting="True"
+                    AllowResizingColumns="True">
 
-                    <!-- Column headers -->
-                    <ListView.Header>
-                        <Grid ColumnDefinitions="120,220,220,150,150,150,150,150,120,120,120"
-                              Background="LightGray" Height="30" HorizontalAlignment="Center">
-                            <TextBlock Text="Doctor's ID" Grid.Column="0" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Doctor's Name" Grid.Column="1" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Day of the Week" Grid.Column="2" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Day Of the Week" Grid.Column="3" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Time" Grid.Column="4" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Weeks of Month" Grid.Column="5" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Mobile Phone" Grid.Column="6" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Notify" Grid.Column="7" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Active" Grid.Column="8" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Auto" Grid.Column="9" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Schdled Id" Grid.Column="10" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                        </Grid>
-                    </ListView.Header>
+                        <syncfusion:SfDataGrid.Columns>
 
-                    <!-- Row template -->
-                    <ListView.ItemTemplate>
-                        <DataTemplate>
-                            <Grid ColumnDefinitions="120,220,220,150,150,150,150,150,120,120,120" 
-                                  Height="40" HorizontalAlignment="Center">
-                                <!-- Doctor's ID -->
-                                <TextBlock Text="{Binding DoctorIdDis, Mode=TwoWay}"
-                                           Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="0" Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Auto"
+                            x:Uid="SchDp_AutoColumn"
+                            MappingName="ScheduleAutoIdDis"
+                            Width="100"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
 
-                                <!-- Doctor's Name -->
-                                <TextBlock Text="{Binding FullNameDis, Mode=TwoWay}"
-                                           Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="1" Style="{StaticResource CustomCellStyle}"/>
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding ScheduleAutoIdDis}"
+                                        Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" FontWeight="Bold"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
 
-                                <!-- Specialization / Day of the Week -->
-                                <TextBlock Text="{Binding SpecializationDis, Mode=TwoWay}"
-                                           Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="2" Style="{StaticResource CustomCellStyle}"/>
+                            </syncfusion:GridTemplateColumn>
 
-                                <!-- Day Of the Week -->
-                                <TextBlock Text="{Binding DayOfWeekDis, Mode=TwoWay}"
-                                           Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="3" Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Scheduled ID"
+                            x:Uid="SchDp_ScheduledIdColumn"
+                            MappingName="ScheduleIdDis"
+                            Width="120"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
 
-                                <!-- Time -->
-                                <TextBlock Text="{Binding TimeDis, Mode=TwoWay}"
-                                           Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="4" Style="{StaticResource CustomCellStyle}"/>
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding ScheduleIdDis}"
+                                        Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
 
-                                <!-- Weeks of Month -->
-                                <TextBlock Text="{Binding WeekNumbersDis, Mode=TwoWay}"
-                                           Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="5" Style="{StaticResource CustomCellStyle}"/>
+                            </syncfusion:GridTemplateColumn>
 
-                                <!-- Mobile Phone -->
-                                <TextBlock Text="{Binding PhoneNumberDis, Mode=TwoWay}"
-                                           Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="6" Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Doctor's ID"
+                            x:Uid="SchDp_DoctorIdColumn"
+                            MappingName="DoctorIdDis"
+                            Width="150"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
 
-                                <!-- Notify -->
-                                <CheckBox IsChecked="{Binding NotifyDis, Mode=TwoWay}"
-                                          Content="Active"
-                                          Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
-                                          HorizontalAlignment="Center"
-                                          Margin="20,0,0,0"
-                                          Grid.Column="7"/>
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding DoctorIdDis}"
+                                        Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
 
-                                <!-- Active -->
-                                <CheckBox IsChecked="{Binding IsScheduleActiveDis, Mode=TwoWay}"
-                                          Content="Active"
-                                          Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
-                                          HorizontalAlignment="Center"
-                                          Margin="20,0,0,0"
-                                          Grid.Column="8"/>
+                            </syncfusion:GridTemplateColumn>
 
-                                <!-- Auto -->
-                                <TextBlock Text="{Binding ScheduleAutoIdDis}"
-                                           Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="9" Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Doctor's Name"
+                            x:Uid="SchDp_DoctorNameColumn"
+                            MappingName="FullNameDis"
+                            Width="220"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
 
-                                <!-- Scheduled Id -->
-                                <TextBlock Text="{Binding ScheduleIdDis, Mode=TwoWay}"
-                                           Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="10" Style="{StaticResource CustomCellStyle}"/>
-                                
-                            </Grid>
-                        </DataTemplate>
-                    </ListView.ItemTemplate>
-                </ListView>
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding FullNameDis}"
+                                        Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        Margin="5,0,0,0 "/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+
+                            </syncfusion:GridTemplateColumn>
+
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Specialization"
+                            x:Uid="SchDp_SpecializationColumn"
+                            MappingName="SpecializationDis"
+                            Width="150"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding SpecializationDis}"
+                                        Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Margin="5,0,0,0 "/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+
+                            </syncfusion:GridTemplateColumn>
+
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Day Of Week"
+                            x:Uid="SchDp_DayOfWeekColumn"
+                            MappingName="DayOfWeekDis"
+                            Width="130"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding DayOfWeekDis}"
+                                        Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+
+                            </syncfusion:GridTemplateColumn>
+
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Time"
+                            x:Uid="ScheduleP_TimeColumn"
+                            MappingName="TimeDis"
+                            Width="150"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding TimeDis}"
+                                        Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+
+                            </syncfusion:GridTemplateColumn>
+
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Weeks Of Month"
+                            x:Uid="SchDp_WeeksColumn"
+                            MappingName="WeekNumbersDis"
+                            Width="150"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding WeekNumbersDis}"
+                                        Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+
+                            </syncfusion:GridTemplateColumn>
+
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Mobile Phone"
+                            x:Uid="SchDp_PhoneColumn"
+                            MappingName="PhoneNumberDis"
+                            Width="150"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding PhoneNumberDis}"
+                                        Foreground="{Binding IsScheduleActiveDis, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+
+                            </syncfusion:GridTemplateColumn>
+
+                            <syncfusion:GridCheckBoxColumn
+                            HeaderText="Notify"
+                            x:Uid="SchDp_NotifyColumn"
+                            MappingName="NotifyDis"
+                            Width="100"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+
+                            <syncfusion:GridCheckBoxColumn
+                            HeaderText="Active"
+                            x:Uid="SchDp_ActiveColumn"
+                            MappingName="IsScheduleActiveDis"
+                            Width="100"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+
+                        </syncfusion:SfDataGrid.Columns>
+
+                    </syncfusion:SfDataGrid>
+                </Grid>
 
 
-                <ScrollViewer Grid.Row="2"  HorizontalScrollBarVisibility="Auto" Margin="15"
+                <ScrollViewer Grid.Row="2"  HorizontalScrollBarVisibility="Auto" Margin="5"
                                   VerticalScrollBarVisibility="Disabled"
                                   HorizontalScrollMode="Enabled">
-                    <Grid Margin="3" HorizontalAlignment="Center">
+                    <Grid HorizontalAlignment="Center">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>

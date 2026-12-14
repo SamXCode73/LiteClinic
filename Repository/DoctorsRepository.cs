@@ -450,6 +450,35 @@ public async Task<List<NotificationDataDoctor>> GetSchedulesWithServices()
 #pragma warning disable CsWinRT1030 // Project does not enable unsafe blocks
         return results;
 #pragma warning restore CsWinRT1030 // Project does not enable unsafe blocks
+
+
+    }
+
+    public DoctorsModel GetLastDoctorID()
+    {
+        try
+        {
+            using var conn = DatabaseHelper.GetConnection();
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = @"SELECT seq FROM sqlite_sequence WHERE name='Doctors';";
+            using var reader = cmd.ExecuteReader();
+            if (reader.Read())
+            {
+                return new DoctorsModel
+                {
+                    DoctorId = reader.IsDBNull(0) ? 0 : reader.GetInt32(0),
+                };
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Error retrieving Doctors Last ID.");
+        }
+        finally
+        {
+            DatabaseHelper.CloseConnection();
+        }
+        return new DoctorsModel { DoctorId = 0 };
     }
 }
 

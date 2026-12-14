@@ -88,7 +88,7 @@
 
 
                 <TextBlock Grid.Row="3"
-                           FontFamily="{StaticResource CurrentAppFontItalic}"
+                           FontFamily="{StaticResource CurrentAppFont}"
                            FontSize="12"
                            FontWeight="Bold"
                            HorizontalAlignment="Center"

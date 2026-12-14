@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using Syncfusion.UI.Xaml.DataGrid;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -54,7 +55,7 @@ namespace LiteClinic.Views
             }
         }
 
-        private void DataGrid_DoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
+        private void Patient_DataGrid_DoubleTapped(object sender, GridCellDoubleTappedEventArgs e)
         {
             if (DataContext is PatientsViewModel vm && vm.SelectedPatient != null)
             {

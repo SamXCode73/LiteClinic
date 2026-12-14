@@ -101,52 +101,12 @@ namespace LiteClinic.Repository
             }
         }
 
-        //public static async Task UpdateNotificationSettingsAsync(
-        //    bool sendViaTelegram,
-        //    bool notify24h,
-        //    bool notify2h,
-        //    bool notifyDoctor)
-        //{
-        //    string UpdatedAt = $"{Environment.UserName} - {App.GlobalState.LoggedUserName} - {DateTime.Now:F} | Update Telegram Notification";
-        //    try
-        //    {
-        //        using var conn = DatabaseHelper.GetConnection();
-        //        await conn.OpenAsync();
-
-        //        using var transaction = conn.BeginTransaction();
-        //        using var cmd = conn.CreateCommand();
-        //        cmd.Transaction = transaction;
-
-        //        cmd.CommandText = @"
-        //    UPDATE NotificationSettings
-        //    SET SendViaProvider = @SendViaProvider,
-        //        NotifyPatient24h = @NotifyPatient24h,
-        //        NotifyPatient2h = @NotifyPatient2h,
-        //        NotifyDoctor = @NotifyDoctor,
-        //        UpdatedAt = @UpdatedAt
-        //    WHERE Id = 1;";
-
-        //        cmd.Parameters.AddWithValue("@SendViaProvider", sendViaTelegram);
-        //        cmd.Parameters.AddWithValue("@NotifyPatient24h", notify24h);
-        //        cmd.Parameters.AddWithValue("@NotifyPatient2h", notify2h);
-        //        cmd.Parameters.AddWithValue("@NotifyDoctor", notifyDoctor);
-        //        cmd.Parameters.AddWithValue("@UpdatedAt", UpdatedAt);
-
-        //        await cmd.ExecuteNonQueryAsync();
-        //        await transaction.CommitAsync();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        //Console.WriteLine($"Error updating notification settings in DB: {ex.Message}");
-        //        Logger.LogError(ex, "Failed to update notification settings");
-        //    }
-        //}
-
         public static async Task UpdateNotificationSettingsAsync(
             bool sendViaTelegram,
             bool notify24h,
             bool notify2h,
             bool notifyDoctor,
+            bool notifyDoctorWithPatientsOnly,
             ProviderType providerType = ProviderType.Telegram)
         {
             string UpdatedAt = $"{Environment.UserName} - {App.GlobalState.LoggedUserName} - {DateTime.Now:F} | Update Telegram Notification";
@@ -171,9 +131,9 @@ namespace LiteClinic.Repository
                     // Insert new row
                     cmd.CommandText = @"
                 INSERT INTO NotificationSettings
-                    (Id, ProviderType, SendViaProvider, NotifyPatient24h, NotifyPatient2h, NotifyDoctor, UpdatedAt)
+                    (Id, ProviderType, SendViaProvider, NotifyPatient24h, NotifyPatient2h, NotifyDoctor, NotifyDoctorWithPatientsOnly, UpdatedAt)
                 VALUES
-                    (1, @ProviderType, @SendViaProvider, @NotifyPatient24h, @NotifyPatient2h, @NotifyDoctor, @UpdatedAt);";
+                    (1, @ProviderType, @SendViaProvider, @NotifyPatient24h, @NotifyPatient2h, @NotifyDoctor, @NotifyDoctorWithPatientsOnly, @UpdatedAt);";
                 }
                 else
                 {
@@ -184,6 +144,7 @@ namespace LiteClinic.Repository
                     NotifyPatient24h = @NotifyPatient24h,
                     NotifyPatient2h = @NotifyPatient2h,
                     NotifyDoctor = @NotifyDoctor,
+                    NotifyDoctorWithPatientsOnly = @NotifyDoctorWithPatientsOnly,
                     UpdatedAt = @UpdatedAt
                 WHERE Id = 1;";
                 }
@@ -193,6 +154,7 @@ namespace LiteClinic.Repository
                 cmd.Parameters.AddWithValue("@NotifyPatient24h", notify24h ? 1 : 0);
                 cmd.Parameters.AddWithValue("@NotifyPatient2h", notify2h ? 1 : 0);
                 cmd.Parameters.AddWithValue("@NotifyDoctor", notifyDoctor ? 1 : 0);
+                cmd.Parameters.AddWithValue("@NotifyDoctorWithPatientsOnly", notifyDoctorWithPatientsOnly ? 1 : 0);
                 cmd.Parameters.AddWithValue("@UpdatedAt", UpdatedAt);
 
                 await cmd.ExecuteNonQueryAsync();
@@ -202,6 +164,124 @@ namespace LiteClinic.Repository
             {
                 const string errorTag = "[ERR_NOTIFICATION_UPDATE]";
                 Logger.LogError(ex, $"{errorTag} Failed to update notification settings. UserId={App.GlobalState.LoggedUserId}");
+            }
+        }
+
+        public static async Task UpdateTimerNotificationSettingsAsync(
+            int startupPatients,
+            int repeatePatients,
+            int startupDoctors,
+            int repeateDoctors)
+        {
+            string UpdatedAt = $"{Environment.UserName} - {App.GlobalState.LoggedUserName} - {DateTime.Now:F} | Update Telegram Notification";
+            try
+            {
+                using var conn = DatabaseHelper.GetConnection();
+                await conn.OpenAsync();
+
+                using var transaction = conn.BeginTransaction();
+                using var cmd = conn.CreateCommand();
+                cmd.Transaction = transaction;
+
+                // Check if row exists
+                cmd.CommandText = "SELECT COUNT(*) FROM NotificationSettings WHERE Id = 1;";
+                var result = await cmd.ExecuteScalarAsync();
+                var count = (result == null || result == DBNull.Value) ? 0 : Convert.ToInt64(result);
+
+                cmd.Parameters.Clear();
+
+                if (count == 0)
+                {
+                    // Insert new row
+                    cmd.CommandText = @"
+                INSERT INTO NotificationSettings
+                    (Id, StartupPatientsTimer, RepeatPatientsTimer, StartupDoctorsTimer, RepeatDoctorsTimer)
+                VALUES
+                    (1, @StartupPatientsTimer, @RepeatPatientsTimer, @StartupDoctorsTimer, @RepeatDoctorsTimer);";
+                }
+                else
+                {
+                    // Update existing row
+                    cmd.CommandText = @"
+                UPDATE NotificationSettings
+                SET StartupPatientsTimer = @StartupPatientsTimer,
+                    RepeatPatientsTimer = @RepeatPatientsTimer,
+                    StartupDoctorsTimer = @StartupDoctorsTimer,
+                    RepeatDoctorsTimer = @RepeatDoctorsTimer,
+                    UpdatedAt = @UpdatedAt
+                WHERE Id = 1;";
+                }
+
+                cmd.Parameters.AddWithValue("@StartupPatientsTimer", startupPatients);
+                cmd.Parameters.AddWithValue("@RepeatPatientsTimer", repeatePatients);
+                cmd.Parameters.AddWithValue("@StartupDoctorsTimer", startupDoctors);
+                cmd.Parameters.AddWithValue("@RepeatDoctorsTimer", repeateDoctors);
+                cmd.Parameters.AddWithValue("@UpdatedAt", UpdatedAt);
+
+                await cmd.ExecuteNonQueryAsync();
+                await transaction.CommitAsync();
+            }
+            catch (Exception ex)
+            {
+                const string errorTag = "[ERR_TIMER_NOTIFICATION_UPDATE]";
+                Logger.LogError(ex, $"{errorTag} Failed to update timer notification settings. UserId={App.GlobalState.LoggedUserId}");
+            }
+        }
+
+        public static async Task UpdateDefaultTimerNotificationSettingsAsync()
+        {
+            string UpdatedAt = $"{Environment.UserName} - {App.GlobalState.LoggedUserName} - {DateTime.Now:F} | Update Telegram Notification";
+            try
+            {
+                using var conn = DatabaseHelper.GetConnection();
+                await conn.OpenAsync();
+
+                using var transaction = conn.BeginTransaction();
+                using var cmd = conn.CreateCommand();
+                cmd.Transaction = transaction;
+
+                // Check if row exists
+                cmd.CommandText = "SELECT COUNT(*) FROM NotificationSettings WHERE Id = 1;";
+                var result = await cmd.ExecuteScalarAsync();
+                var count = (result == null || result == DBNull.Value) ? 0 : Convert.ToInt64(result);
+
+                cmd.Parameters.Clear();
+
+                if (count == 0)
+                {
+                    // Insert new row
+                    cmd.CommandText = @"
+                INSERT INTO NotificationSettings
+                    (Id, StartupPatientsTimer, RepeatPatientsTimer, StartupDoctorsTimer, RepeatDoctorsTimer)
+                VALUES
+                    (1, @StartupPatientsTimer, @RepeatPatientsTimer, @StartupDoctorsTimer, @RepeatDoctorsTimer);";
+                }
+                else
+                {
+                    // Update existing row
+                    cmd.CommandText = @"
+                UPDATE NotificationSettings
+                SET StartupPatientsTimer = @StartupPatientsTimer,
+                    RepeatPatientsTimer = @RepeatPatientsTimer,
+                    StartupDoctorsTimer = @StartupDoctorsTimer,
+                    RepeatDoctorsTimer = @RepeatDoctorsTimer,
+                    UpdatedAt = @UpdatedAt
+                WHERE Id = 1;";
+                }
+
+                cmd.Parameters.AddWithValue("@StartupPatientsTimer", 3);
+                cmd.Parameters.AddWithValue("@RepeatPatientsTimer", 9);
+                cmd.Parameters.AddWithValue("@StartupDoctorsTimer", 5);
+                cmd.Parameters.AddWithValue("@RepeatDoctorsTimer", 9);
+                cmd.Parameters.AddWithValue("@UpdatedAt", UpdatedAt);
+
+                await cmd.ExecuteNonQueryAsync();
+                await transaction.CommitAsync();
+            }
+            catch (Exception ex)
+            {
+                const string errorTag = "[ERR_TIMER_NOTIFICATION_UPDATE]";
+                Logger.LogError(ex, $"{errorTag} Failed to update timer notification settings. UserId={App.GlobalState.LoggedUserId}");
             }
         }
 

@@ -16,6 +16,14 @@ namespace LiteClinic.Models
         public DateTime AppointmentTime { get; set; }
         public int PatientCount { get; set; }
 
+        public int AttendingNow { get; set; }
+        public int Attended { get; set; }
+        public int MissedAppointments { get; set; }
+
+        public bool IsAttendingNowVisible => AttendingNow > 0;
+        public bool IsAttendedVisible => Attended > 0;
+        public bool IsMissedAppointmentsVisible => MissedAppointments > 0;
+
         public string AppointmentDateFormatted => AppointmentDate.ToString("dddd, MMMM dd");
 
     }

@@ -6,6 +6,7 @@
     xmlns:local="using:LiteClinic.Views"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.DataGrid"
     xmlns:services="using:LiteClinic.Services"
     xmlns:viewmodels="using:LiteClinic.ViewModels"
     d:DataContext="{d:DesignInstance Type=viewmodels:DoctorsViewModel, IsDesignTimeCreatable=True}"
@@ -33,8 +34,6 @@
             <Setter Property="Foreground" Value="DarkSlateGray"/>
             <Setter Property="Padding" Value="3"/>
         </Style>
-
-
 
         <services:BoolToBrushConverter x:Key="BoolToBrushConverter"/>
         <services:ProfilePictureConverter x:Key="ProfilePictureConverter"/>
@@ -69,7 +68,7 @@
 
             </Grid.ColumnDefinitions>
             <!-- Main Content-->
-            
+
             <ScrollViewer Grid.Row="0" Grid.Column="0" 
                           VerticalScrollBarVisibility="Auto" 
                           HorizontalScrollBarVisibility="Auto"
@@ -186,7 +185,7 @@
                     </StackPanel>
 
                     <StackPanel Orientation="Horizontal">
-                        
+
                         <!-- Submit Buttons -->
                         <Button x:Uid="DrP_AddButton"
                                 Content="Add"  
@@ -199,7 +198,7 @@
                                 ToolTipService.ToolTip="Save New Doctor/F1"
                                 FontFamily="{StaticResource CurrentAppFont}"
                                 FontWeight="Bold"/>
-                        
+
                         <Button x:Uid="DrP_EditButton"
                                 Content="Edit"  
                                 Margin="10" 
@@ -226,7 +225,7 @@
                                 ToolTipService.ToolTip="Deactivate Doctro/F3"
                                 FontFamily="{StaticResource CurrentAppFont}"
                                 FontWeight="Bold"/>
-                        
+
                         <Button x:Uid="DrP_ClearButton"
                                 Content="Clear"  
                                 Margin="10" 
@@ -259,16 +258,18 @@
                 <Border Width="1" Background="Gray" Margin="5"/>
 
             </StackPanel>
+            
             <!-- Title and Data Grid -->
             <!-- Title -->
-            <Grid Column="1" HorizontalAlignment="Center">
+            <Grid Column="1" HorizontalAlignment="Center" Margin="10">
 
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Row="0" Margin="20" HorizontalAlignment="Center">
+                
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Row="0" Margin="10" HorizontalAlignment="Center">
                     <!-- Changed Fill color to dark orange -->
                     <Ellipse Width="15" Height="15" Fill="#FFFFBF00" Stroke="Gray" Margin="0,0,5,0"/>
                     <TextBlock x:Uid="DrP_ImportantNote" 
@@ -283,6 +284,7 @@
                                VerticalAlignment="Center"
                                TextAlignment="Center"/>
                 </StackPanel>
+                
                 <Grid Grid.Row="1">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
@@ -297,7 +299,7 @@
                                FontFamily="{StaticResource CurrentAppFont}"
                                FontWeight="Bold"                               
                                FontSize="16"
-                               Margin="15, 10, 5, 10"/>
+                               Margin="25, 10, 5, 30"/>
 
                     <TextBox Grid.Column="1" x:Uid="DrP_SearchBox"
                              PlaceholderText="Search"
@@ -308,12 +310,13 @@
                              Text="{Binding DoctorFilter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              ToolTipService.ToolTip="Search: ID, Code, Name, Phone, specialization"
                              ToolTipService.Placement="Top"
-                             FontFamily="{StaticResource CurrentAppFont}"/>
+                             FontFamily="{StaticResource CurrentAppFont}"
+                             Visibility="Collapsed"/>
 
-                    <StackPanel Grid.Column="2" Spacing="5">
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="0,0,0,10">
                         <Button x:Uid="DrP_OpenScheduledPageButton"
                                 Content="Open Schdeled Page"
-                                Margin="5, 5, 20, 5"
+                                Margin="0, 0, 20, 5"
                                 Background="Teal"
                                 Foreground="White" 
                                 HorizontalAlignment="Right"
@@ -329,7 +332,7 @@
                                 HorizontalAlignment="Right"
                                 Background="RoyalBlue"
                                 Foreground="AntiqueWhite"
-                                Margin="0,0,20,0"
+                                Margin="0,0,20,5"
                                 Width="180"
                                 Command="{Binding Btn_GotoServicePage}"
                                 IsEnabled="{Binding CanEditDoctor}"
@@ -339,105 +342,169 @@
 
                 </Grid>
 
-                <ListView Grid.Row="2" 
-                          SelectionMode="Single"
-                          ItemsSource="{Binding DisplayDoctorList}"
-                          SelectedItem="{Binding SelectedDisplayDoctor, Mode=TwoWay}"
-                          DoubleTapped="ListView_DoubleTapped"
-                          ScrollViewer.HorizontalScrollMode="Enabled"
-                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                          ScrollViewer.VerticalScrollMode="Enabled"
-                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <Grid Grid.Row="2" Height="Auto">
+                    <syncfusion:SfDataGrid 
+                    x:Name="DoctorsDataGrid"
+                    ItemsSource="{Binding DisplayDoctorList}"
+                    SelectedItem="{Binding SelectedDisplayDoctor, Mode=TwoWay}"
+                    SelectionMode="Single"
+                    CellDoubleTapped="DoctorsDataGrid_CellDoubleTapped"
+                    AutoGenerateColumnsMode="None"
+                    RowHeight="45"
+                    AllowFiltering="True"
+                    AllowSorting="True"
+                    FontWeight="Bold"
+                    AllowResizingColumns="True"
+                    ColumnWidthMode="SizeToCells"
+                    Margin="25">
 
-                    <!-- Column headers -->
-                    <ListView.Header>
-                        <Grid ColumnDefinitions="110,120,100,220,220,150,150,150"
-                                  Background="LightGray" Height="35" HorizontalAlignment="Center">
-                            <TextBlock Text="Auto" Grid.Column="0"
-                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Dr. ID" Grid.Column="1"
-                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Photo" Grid.Column="2"
-                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Full Name" Grid.Column="3"
-                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Specialization" Grid.Column="4"
-                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Mobile Phone" Grid.Column="5"
-                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Land Line Phone" Grid.Column="6"
-                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Active" Grid.Column="7"
-                                       Style="{StaticResource CustomColumnHeaderStyle}"/>
-                        </Grid>
-                    </ListView.Header>
+                        <syncfusion:SfDataGrid.Columns>
 
-                    <!-- Row template -->
-                    <ListView.ItemTemplate>
-                        <DataTemplate>
-                            <Grid ColumnDefinitions="110,120,100,220,220,150,150,150" Height="50"  Margin="0,1,0,10"
-                                  HorizontalAlignment="Center">
-                                <!-- Auto -->
-                                <TextBlock Text="{Binding DoctorId}"
-                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="0"
-                                           Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Auto"
+                            x:Uid="DrP_DoctorIdColumn"
+                            MappingName="DoctorId"
+                            Width="110" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding DoctorId}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" FontWeight="Bold"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                <!-- Dr. ID -->
-                                <TextBlock Text="{Binding DoctorCode, Mode=TwoWay}"
-                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="1"
-                                           Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Dr. ID"
+                            x:Uid="DrP_DoctorCodeColumn"
+                            MappingName="DoctorCode"
+                            Width="120" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding DoctorCode}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                <!-- Photo -->
-                                <Ellipse Width="40" Height="40" Grid.Column="2"
-                                         Stroke="Gray" StrokeThickness="1"
-                                         HorizontalAlignment="Center">
-                                    <Ellipse.Fill>
-                                        <ImageBrush Stretch="UniformToFill">
-                                            <ImageBrush.ImageSource>
-                                                <BitmapImage UriSource="{Binding ProfilePicturePath, Mode=TwoWay, Converter={StaticResource ProfilePictureConverter}}"
-                                                             CreateOptions="IgnoreImageCache"/>
-                                            </ImageBrush.ImageSource>
-                                        </ImageBrush>
-                                    </Ellipse.Fill>
-                                </Ellipse>
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Full Name"
+                            x:Uid="DrP_FullNameColumn"
+                            MappingName="FullName"
+                            Width="220" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding FullName}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        Margin="5,0,0,0"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                <!-- Full Name -->
-                                <TextBlock Text="{Binding FullName, Mode=TwoWay}"
-                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="3"
-                                           Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTemplateColumn
+                            x:Uid="DrP_PhotoColumn"
+                            HeaderText="Photo"
+                            Width="70"
+                            AllowFiltering="False"
+                            AllowSorting="False" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Ellipse Width="40"
+                                             Height="40"
+                                             Stroke="Gray"
+                                             StrokeThickness="1">
+                                            <Ellipse.Fill>
+                                                <ImageBrush Stretch="UniformToFill">
+                                                    <ImageBrush.ImageSource>
+                                                        <BitmapImage
+                                                        UriSource="{Binding ProfilePicturePath, Converter={StaticResource ProfilePictureConverter}}"
+                                                        CreateOptions="IgnoreImageCache"/>
+                                                    </ImageBrush.ImageSource>
+                                                </ImageBrush>
+                                            </Ellipse.Fill>
+                                        </Ellipse>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                <!-- Specialization -->
-                                <TextBlock Text="{Binding Specialization, Mode=TwoWay}"
-                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="4"
-                                           Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Specialization"
+                            x:Uid="DrP_SpecializationColumn"
+                            MappingName="Specialization"
+                            Width="120" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding Specialization}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"
+                                        Margin="5,0,0,0"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                <!-- Mobile Phone -->
-                                <TextBlock Text="{Binding PhoneNumber, Mode=TwoWay}"
-                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="5"
-                                           Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Gender"
+                            x:Uid="DrP_GenderColumn"
+                            MappingName="Gender"
+                            Width="100"
+                            AllowFiltering="False"
+                            AllowSorting="False" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding Gender}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                <!-- Land Line Phone -->
-                                <TextBlock Text="{Binding LandLineNumber, Mode=TwoWay}"
-                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                           Grid.Column="6"
-                                           Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Land Line Phone"
+                            x:Uid="DrP_LandLinePhoneColumn"
+                            MappingName="LandLineNumber"
+                            Width="150">
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                        Text="{Binding LandLineNumber}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                <!-- Active -->
-                                <CheckBox IsChecked="{Binding IsActive, Mode=TwoWay}"
-                                          Content="Active"
-                                          Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                          HorizontalAlignment="Center"
-                                          Margin="20,0,0,0"
-                                          Grid.Column="7"/>
-                            </Grid>
-                        </DataTemplate>
-                    </ListView.ItemTemplate>
-                </ListView>
+                            <syncfusion:GridTemplateColumn
+                            HeaderText="Active"
+                            x:Uid="DrP_ActiveColumn"
+                            MappingName="IsActive"
+                            Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox
+                                        IsChecked="{Binding IsActive}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
+                        </syncfusion:SfDataGrid.Columns>
+
+                    </syncfusion:SfDataGrid>
+                </Grid>
 
 
             </Grid>

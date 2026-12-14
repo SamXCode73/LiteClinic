@@ -13,6 +13,7 @@
 
     <Grid>
 
+
         <!-- Working Days -->
         <StackPanel Margin="20" HorizontalAlignment="Center">
 
@@ -67,7 +68,7 @@
                     Command="{Binding ApplyWorkingDaysCommand}"
                     Width="70"/>
         </StackPanel>
-            
-        
+
+
     </Grid>
 </Page>

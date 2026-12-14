@@ -6,6 +6,7 @@
     xmlns:local="using:LiteClinic.Views"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.DataGrid"
     xmlns:services="using:LiteClinic.Services"
     xmlns:viewmodels="using:LiteClinic.ViewModels"
     d:DataContext="{d:DesignInstance Type=viewmodels:PatientsViewModel, IsDesignTimeCreatable=True}"
@@ -209,12 +210,6 @@
                                      Width="80"                            
                                      Text="{Binding StringYear, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
 
-                            <!--
-                            <DatePicker Header="Date of Birth" 
-                                        Width="270"
-                                        Date="{Binding DateOfBirth, Mode=TwoWay}"
-                                        DateChanged="DatePicker_Control_DateChanged"
-                                        x:Name="DatePicker_Control"/>-->
                             <Ellipse Width="7" Height="7" Fill="#FFFF0000" Margin="10,5,0,0"/>
                         </StackPanel>
                     </StackPanel>
@@ -406,10 +401,13 @@
                         <TextBlock x:Uid="Ppg_PatientsListTitle"
                                    Text="Patients list"
                                    FontSize="16"
+                                   FontWeight="Bold"
                                    FontFamily="{StaticResource CurrentAppFont}"
                                    Margin="15"
                                    Grid.Row="0"
                                    Grid.Column="0"/>
+                        
+                        <!-- DDisabled for using Syncfusion Datagridd-->
                         <TextBox x:Uid="Ppg_SearchBox"
                                  HorizontalAlignment="Center"
                                  Width="250"
@@ -420,7 +418,8 @@
                                  Grid.Row="0"
                                  Grid.Column="1"
                                  x:Name="SearchBox"
-                                 Text="{Binding SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                 Text="{Binding SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                 Visibility="Collapsed"/>
 
                         <Button x:Uid="Ppg_AddServiceButton"
                                 Grid.Column="2"
@@ -437,188 +436,253 @@
 
 
                     </Grid>
+                    
+                    <!-- Patients List -->
 
-                    <!-- Patients ListView -->
-                    <ListView x:Name="ListViewPatients"
-                              Grid.Row="1"
-                              SelectionMode="Single"
-                              ItemsSource="{Binding PatientsList}"
-                              SelectedItem="{Binding SelectedPatient, Mode=TwoWay}"
-                              DoubleTapped="DataGrid_DoubleTapped"
-                              ScrollViewer.HorizontalScrollMode="Enabled"
-                              ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                              ScrollViewer.VerticalScrollMode="Enabled"
-                              ScrollViewer.VerticalScrollBarVisibility="Auto"
-                              HorizontalContentAlignment="Left">
+                    <syncfusion:SfDataGrid
+                        x:Name="PatientsDataGrid"
+                        Grid.Row="1"
+                        ItemsSource="{Binding PatientsList}"
+                        SelectedItem="{Binding SelectedPatient, Mode=TwoWay}"
+                        SelectionMode="Single"
+                        CellDoubleTapped="Patient_DataGrid_DoubleTapped"
+                        AutoGenerateColumnsMode="None"
+                        RowHeight="45"
+                        HeaderRowHeight="40"
+                        AllowFiltering="True"
+                        AllowSorting="True"
+                        AllowResizingColumns="True"
+                        Margin="5,5,5,20">      
 
-                        <!-- Column headers -->
-                        <ListView.Header>
-                            <Grid ColumnDefinitions="120,150,150,200,200,200,200,200,200,200,200,150,
-                                  250,250,100,120,120,120,120,120,120,120,200,130,100,100"
-                                  Background="LightGray" Height="30" HorizontalAlignment="Center">
-                                <TextBlock Text="Auto ID" Grid.Column="0" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Patient ID" Grid.Column="1" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Photo" Grid.Column="2" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="First Name" Grid.Column="3" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Middle Name" Grid.Column="4" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Last Name" Grid.Column="5" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Mother's Name" Grid.Column="6" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Civil Record" Grid.Column="7" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Gender" Grid.Column="8" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="DOB" Grid.Column="9" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Age" Grid.Column="10" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Mobile Phone" Grid.Column="11" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Email" Grid.Column="12" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Address" Grid.Column="13" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="City" Grid.Column="14" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="GotInsurance" Grid.Column="15" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Insurance Name" Grid.Column="16" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Insurance #" Grid.Column="17" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="GOTNSN" Grid.Column="18" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="NSN Name" Grid.Column="19" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="NSN #" Grid.Column="20" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="BloodType" Grid.Column="21" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Allergies" Grid.Column="22" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="MedicalHistory" Grid.Column="23" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Language" Grid.Column="24" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                                <TextBlock Text="Active" Grid.Column="25" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            </Grid>
-                        </ListView.Header>
+                        <syncfusion:SfDataGrid.Columns>
 
-                        <!-- Row template -->
-                        <ListView.ItemTemplate>
-                            <DataTemplate>
-                                <Grid ColumnDefinitions="120,150,150,200,200,200,200,200,200,200,200,150,
-                                      250,250,100,120,120,120,120,120,120,120,200,130,100,100" Height="50"
-                                      HorizontalAlignment="Center" Margin="0,1,0,10">
-                                    <!-- Auto ID -->
-                                    <TextBlock Text="{Binding PatientAutoId}" Grid.Column="0"
-                                               Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Auto ID -->
+                            <syncfusion:GridTemplateColumn HeaderText="Auto ID"
+                                       x:Uid="Ppg_AutoIdColumn"
+                                       MappingName="PatientAutoId"
+                                       Width="120" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding PatientAutoId}"
+                                                   Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                   FontWeight="Bold"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                    <!-- Patient ID -->
-                                    <TextBlock Text="{Binding PatientId}" Grid.Column="1"
-                                               Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Patient ID -->
+                            <syncfusion:GridTemplateColumn HeaderText="Patient ID"
+                                                           x:Uid="Ppg_PatientIdColumn"
+                                                           MappingName="PatientId"
+                                                           Width="150" HorizontalAlignment="Center" VerticalAlignment="Center">     
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding PatientId}"
+                                                   Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                    <!-- Photo -->
-                                    <Ellipse Width="40" Height="40" Grid.Column="2"
-                                         Stroke="Gray" StrokeThickness="1"
-                                         HorizontalAlignment="Center">
-                                        <Ellipse.Fill>
-                                            <ImageBrush Stretch="UniformToFill">
-                                                <ImageBrush.ImageSource>
-                                                    <BitmapImage UriSource="{Binding ProfilePicturePath, Mode=TwoWay, Converter={StaticResource ProfilePictureConverter}}"
-                                                             CreateOptions="IgnoreImageCache"/>
-                                                </ImageBrush.ImageSource>
-                                            </ImageBrush>
-                                        </Ellipse.Fill>
-                                    </Ellipse>
+                            <!-- Photo -->
+                            <syncfusion:GridTemplateColumn HeaderText="Photo"
+                                                           x:Uid="Ppg_PhotoColumn"
+                                                           MappingName="ProfilePicturePath"
+                                                           Width="70"
+                                                           AllowFiltering="False"
+                                                           AllowSorting="False" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Ellipse Width="40"
+                                                 Height="40"
+                                                 Stroke="Gray"
+                                                 StrokeThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <Ellipse.Fill>
+                                                <ImageBrush Stretch="UniformToFill">
+                                                    <ImageBrush.ImageSource>
+                                                        <BitmapImage UriSource="{Binding ProfilePicturePath, Converter={StaticResource ProfilePictureConverter}}"
+                                                                     CreateOptions="IgnoreImageCache"/>
+                                                    </ImageBrush.ImageSource>
+                                                </ImageBrush>
+                                            </Ellipse.Fill>
+                                        </Ellipse>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                    <!-- First Name -->
-                                    <TextBlock Text="{Binding FirstName}" Grid.Column="3"
-                                               Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- First Name -->
+                            <syncfusion:GridTemplateColumn HeaderText="First Name"
+                                                           x:Uid="Ppg_FirstNameColumn"
+                                                           MappingName="FirstName"
+                                                           Width="200" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding FirstName}"
+                                                   Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                    <!-- Middle Name -->
-                                    <TextBlock Text="{Binding MiddleName}" Grid.Column="4"
-                                               Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Middle Name -->
+                            <syncfusion:GridTemplateColumn HeaderText="Middle Name"
+                                                           x:Uid="Ppg_MiddleNameColumn"
+                                                           MappingName="MiddleName"
+                                                           Width="200" HorizontalAlignment="Center" VerticalAlignment="Center">  
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding MiddleName}"
+                                                   Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                    <!-- Last Name -->
-                                    <TextBlock Text="{Binding LastName}" Grid.Column="5"
-                                               Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Last Name -->
+                            <syncfusion:GridTemplateColumn HeaderText="Last Name"
+                                                           x:Uid="Ppg_LastNameColumn"
+                                                           MappingName="LastName"
+                                                           Width="200" HorizontalAlignment="Center" VerticalAlignment="Center">  
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding LastName}"
+                                                   Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                    <!-- Mother's Name -->
-                                    <TextBlock Text="{Binding FullMotherName}" Grid.Column="6"
-                                               Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                               FontWeight="Bold" Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Mother's Name -->
+                            <syncfusion:GridTemplateColumn HeaderText="Mother's Name"
+                                                           x:Uid="Ppg_MotherNameColumn"
+                                                           MappingName="FullMotherName"
+                                                           Width="200" HorizontalAlignment="Center" VerticalAlignment="Center">  
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding FullMotherName}"
+                                                   Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+                            </syncfusion:GridTemplateColumn>
 
-                                    <!-- Civil Record -->
-                                    <TextBlock Text="{Binding CivilRecord}" Grid.Column="7" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Civil Record -->
+                            <syncfusion:GridTextColumn HeaderText="Civil Record"
+                                                       x:Uid="Ppg_CivilRecordColumn"
+                                                       MappingName="CivilRecord"
+                                                       Width="200"/> 
 
-                                    <!-- Gender -->
-                                    <TextBlock Text="{Binding Gender}" Grid.Column="8" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Gender -->
+                            <syncfusion:GridTextColumn HeaderText="Gender"
+                                                       x:Uid="Ppg_GenderColumn"
+                                                       MappingName="Gender"
+                                                       Width="150"/>
 
-                                    <!-- DOB -->
-                                    <TextBlock Text="{Binding DateOfBirth}" Grid.Column="9" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- DOB -->
+                            <syncfusion:GridTextColumn HeaderText="DOB"
+                                                       x:Uid="Ppg_DobColumn"
+                                                       MappingName="DateOfBirth"
+                                                       Width="200"/>
 
-                                    <!-- Age -->
-                                    <TextBlock Text="{Binding PatientAge}" Grid.Column="10" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Age -->
+                            <syncfusion:GridTextColumn HeaderText="Age"
+                                                       x:Uid="Ppg_AgeColumn"
+                                                       MappingName="PatientAge"
+                                                       Width="120"/>
 
-                                    <!-- Mobile Phone -->
-                                    <TextBlock Text="{Binding PhoneNumber}" Grid.Column="11" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Mobile Phone -->
+                            <syncfusion:GridTextColumn HeaderText="Mobile Phone"
+                                                       x:Uid="Ppg_MobilePhoneColumn"
+                                                       MappingName="PhoneNumber"
+                                                       Width="150"/>
 
-                                    <!-- Email -->
-                                    <TextBlock Text="{Binding Email}" Grid.Column="12" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Email -->
+                            <syncfusion:GridTextColumn HeaderText="Email"
+                                                       x:Uid="Ppg_EmailColumn"
+                                                       MappingName="Email"
+                                                       Width="250"/>
 
-                                    <!-- Address -->
-                                    <TextBlock Text="{Binding Address}" Grid.Column="13" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Address -->
+                            <syncfusion:GridTextColumn HeaderText="Address"
+                                                       x:Uid="Ppg_AddressColumn"
+                                                       MappingName="Address"
+                                                       Width="250"/>
 
-                                    <!-- City -->
-                                    <TextBlock Text="{Binding City}" Grid.Column="14" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- City -->
+                            <syncfusion:GridTextColumn HeaderText="City"
+                                                       x:Uid="Ppg_CityColumn"
+                                                       MappingName="City"
+                                                       Width="100"/>
 
-                                    <!-- GotInsurance -->
-                                    <TextBlock Text="{Binding GotInsurance}" Grid.Column="15"
-                                               Style="{StaticResource CustomCellStyle}" Visibility="Collapsed"/>
+                            <!-- Insurance -->
+                            <syncfusion:GridCheckBoxColumn HeaderText="Got Insurance"
+                                                           x:Uid="Ppg_GotInsuranceColumn"
+                                                           MappingName="GotInsurance"
+                                                           Width="120"/>
 
-                                    <!-- Insurance Name -->
-                                    <TextBlock Text="{Binding InsuranceName}" Grid.Column="16" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTextColumn HeaderText="Insurance Name"
+                                                       x:Uid="Ppg_InsuranceNameColumn"
+                                                       MappingName="InsuranceName"
+                                                       Width="200"/>
 
-                                    <!-- Insurance # -->
-                                    <TextBlock Text="{Binding InsuranceNumber}" Grid.Column="17" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTextColumn HeaderText="Insurance #"
+                                                       x:Uid="Ppg_InsuranceNumberColumn"
+                                                       MappingName="InsuranceNumber"
+                                                       Width="120"/>
 
-                                    <!-- GOTNSN -->
-                                    <TextBlock Text="{Binding GotNSN}" Grid.Column="18"
-                                               Style="{StaticResource CustomCellStyle}" Visibility="Collapsed"/>
+                            <!-- NSN -->
+                            <syncfusion:GridCheckBoxColumn HeaderText="Got NSN"
+                                                           x:Uid="Ppg_GotNSNColumn"
+                                                           MappingName="GotNSN"
+                                                           Width="120"/>
 
-                                    <!-- NSN Name -->
-                                    <TextBlock Text="{Binding NSNName}" Grid.Column="19" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTextColumn HeaderText="NSN Name"
+                                                       x:Uid="Ppg_NSNNameColumn"
+                                                       MappingName="NSNName"
+                                                       Width="120"/>
 
-                                    <!-- NSN # -->
-                                    <TextBlock Text="{Binding NSNNumber}" Grid.Column="20" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <syncfusion:GridTextColumn HeaderText="NSN #"
+                                                       x:Uid="Ppg_NSNNumberColumn"
+                                                       MappingName="NSNNumber"
+                                                       Width="120"/>
 
-                                    <!-- BloodType -->
-                                    <TextBlock Text="{Binding BloodType}" Grid.Column="21" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Blood Type -->
+                            <syncfusion:GridTextColumn HeaderText="Blood Type"
+                                                       x:Uid="Ppg_BloodTypeColumn"
+                                                       MappingName="BloodType"
+                                                       Width="120"/>
 
-                                    <!-- Allergies -->
-                                    <TextBlock Text="{Binding Allergies}" Grid.Column="22" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Allergies -->
+                            <syncfusion:GridTextColumn HeaderText="Allergies"
+                                                       x:Uid="Ppg_AllergiesColumn"
+                                                       MappingName="Allergies"
+                                                       Width="200"/>
 
-                                    <!-- MedicalHistory -->
-                                    <TextBlock Text="{Binding MedicalHistory}" Grid.Column="23" 
-                                               Style="{StaticResource CustomCellStyle}" TextWrapping="Wrap"/>
+                            <!-- Medical History -->
+                            <syncfusion:GridTextColumn HeaderText="Medical History"
+                                                       x:Uid="Ppg_MedicalHistoryColumn"
+                                                       MappingName="MedicalHistory"
+                                                       Width="200"/>
 
-                                    <!-- Language -->
-                                    <TextBlock Text="{Binding Language}" Grid.Column="24" 
-                                               Style="{StaticResource CustomCellStyle}"/>
+                            <!-- Language -->
+                            <syncfusion:GridTextColumn HeaderText="Language"
+                                                       x:Uid="Ppg_LanguageColumn"
+                                                       MappingName="Language"
+                                                       Width="130"/>
 
-                                    <!-- Active -->
-                                    <CheckBox IsChecked="{Binding IsActive}" Grid.Column="25"
-                                              Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                              FontWeight="Bold" Margin="25,0,0,0"/>
-                                </Grid>
-                            </DataTemplate>
-                        </ListView.ItemTemplate>
-                    </ListView>
+                            <!-- Active -->
+                            <syncfusion:GridCheckBoxColumn HeaderText="Active"
+                                                           x:Uid="Ppg_ActiveColumn"
+                                                           MappingName="IsActive"
+                                                           Width="100"/>
 
+                        </syncfusion:SfDataGrid.Columns>
 
+                    </syncfusion:SfDataGrid>
 
                 </Grid>
+                
                 <ScrollViewer Grid.Row="2"  HorizontalScrollBarVisibility="Auto" Margin="15"
                                   VerticalScrollBarVisibility="Disabled"
                                   HorizontalScrollMode="Enabled">

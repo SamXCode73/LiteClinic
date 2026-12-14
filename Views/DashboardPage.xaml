@@ -78,9 +78,7 @@
                         <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
 
-                    <!-- New Design Line:85~158 -->
-                    <!-- Scrollable main content area (Row 0).
-                    Holds the dashboard’s dynamic content so users can scrollwhen data exceeds the visible space. -->
+                    <!-- Clinic Calinder Dashboard -->
                     <ScrollViewer Grid.Row="0"
                                   VerticalScrollBarVisibility="Auto"
                                   HorizontalScrollBarVisibility="Auto">
@@ -146,8 +144,23 @@
                                                             <TextBlock Text="{Binding DoctorName}" FontWeight="SemiBold"/>
                                                             <TextBlock Text=" - " Margin="5,0"/>
                                                             <TextBlock Text="{Binding PatientCount}" Foreground="Gray"/>
-                                                            <TextBlock Text="patients" Foreground="Gray" Margin="0,0,0,3"
+                                                            <TextBlock Text="patients" Foreground="Gray" Margin="2,0,0,3"
                                                                        x:Uid="Db_PatientsLabel"/>
+                                                            
+                                                            <!-- ccHECK THE ATTENDDED COUT FFFOR EACH DDOCTOR HER TOO-->
+
+                                                            <TextBlock Foreground="Green" Margin="5,0,0,0" FontWeight="Bold"
+                                                                       Visibility="{Binding IsAttendingNowVisible, Converter={StaticResource BoolToVisibilityConverter}}">                                                                
+                                                                    <Underline>
+                                                                        <Run Text="{Binding AttendingNow}"/>
+                                                                    </Underline>
+                                                            </TextBlock>
+
+                                                            <TextBlock Text="{Binding Attended}" Foreground="RoyalBlue" Margin="5,0,0,0" FontWeight="Bold"
+                                                                       Visibility="{Binding IsAttendedVisible, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+                                                            <TextBlock Text="{Binding MissedAppointments}" Foreground="IndianRed" Margin="5,0,0,0" FontWeight="Bold"
+                                                                       Visibility="{Binding IsMissedAppointmentsVisible, Converter={StaticResource BoolToVisibilityConverter}}"/>
                                                         </StackPanel>
                                                     </DataTemplate>
                                                 </ListView.ItemTemplate>
@@ -394,14 +407,31 @@
                 </Grid>
 
 
-                <StackPanel Grid.Row="3" Margin="10" Orientation="Vertical" Spacing="5">
+                <StackPanel Grid.Row="3" Margin="5" Orientation="Vertical" Spacing="3">
                     <!-- Header -->
-                    <TextBlock x:Uid="Db_TodaySummaryLabel"
-                               Text="📊 Today Summary"
-                               FontSize="16"
-                               FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold"
-                               Margin="0,0,0,10"
-                               HorizontalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <TextBlock x:Uid="Db_TodaySummaryLabel"
+                                   Text="📊 Today Summary"
+                                   FontSize="16"
+                                   FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold"
+                                   Margin="0,0,0,10"
+                                   HorizontalAlignment="Center"/>
+                        
+                        <TextBlock x:Name="DashSummery"
+                                   Text=" - "
+                                   FontSize="16"
+                                   FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold"
+                                   Margin="0,0,0,10"
+                                   HorizontalAlignment="Center"
+                                   Visibility="{Binding IsListVisible}"/>
+                        <TextBlock x:Uid="DB_TodaySummaryLabel_Detail"
+                                   Text="{Binding SelectedDoctorName}"
+                                   FontSize="16"
+                                   FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold"
+                                   Margin="0,0,0,10"
+                                   HorizontalAlignment="Center"/>                                   
+                        
+                    </StackPanel>
 
                     <!-- Summary Grid -->
                     <Grid>
@@ -416,7 +446,9 @@
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock x:Uid="Db_DoctorsSummaryLabel" Text="👥 Doctors:" FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold" Grid.Column="0"/>
+                                <TextBlock x:Uid="Db_DoctorsSummaryLabel" 
+                                           Text="👥 Doctors:" FontFamily="{StaticResource CurrentAppFont}" 
+                                           FontWeight="Bold" Grid.Column="0"/>
                                 <TextBlock Text="{Binding TotalDoctors}" FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold" Grid.Column="1" Margin="5,0,0,0"/>
                             </Grid>
 
@@ -431,7 +463,9 @@
                                            FontWeight="Bold"/>
                                 <TextBlock Text="{Binding TotalPatients}" 
                                            Grid.Column="1" Margin="5,0,0,0"
-                                           FontFamily="{StaticResource CurrentAppFont}" FontWeight="SemiBold"/>
+                                           FontFamily="{StaticResource CurrentAppFont}" FontWeight="SemiBold"
+                                           x:Name="TotalPatientsTextBox"
+                                           IsHitTestVisible="{Binding IsTotalVisible}"/>
                             </Grid>
                             
                             <Grid>
@@ -439,10 +473,15 @@
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock x:Uid="Db_AttendingSummaryLabel" Text="🩺 Attending:" FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold" Grid.Column="0"/>
-                                <TextBlock Text="{Binding AttendingNow}" FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold" Grid.Column="1" Margin="5,0,0,0"/>
+                                <TextBlock x:Uid="Db_AttendingSummaryLabel" Text="🩺 Attending:" FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold" 
+                                           Grid.Column="0"
+                                           Foreground="Teal"/>
+                                <TextBlock Text="{Binding AttendingNow}" FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold" Grid.Column="1" Margin="5,0,0,0"
+                                           x:Name="AttendingNowNumBox"
+                                           Visibility="Visible"/>
                             </Grid>
                         </StackPanel>
+                        
                         <!-- Right Column -->
                         <StackPanel Grid.Column="1" Spacing="8">
 
@@ -451,8 +490,12 @@
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock x:Uid="Db_AttendedSummaryLabel" Text="✅ Attended:" FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold" Grid.Column="0"/>
-                                <TextBlock Text="{Binding Attended}" FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold" Grid.Column="1" Margin="5,0,0,0"/>
+                                <TextBlock x:Uid="Db_AttendedSummaryLabel" Text="✅ Attended:" FontFamily="{StaticResource CurrentAppFont}" 
+                                           FontWeight="Bold" Grid.Column="0"
+                                           Foreground="RoyalBlue"/>
+                                <TextBlock Text="{Binding Attended}" FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold" Grid.Column="1" Margin="5,0,0,0"
+                                           x:Name="AttendedNumBox"
+                                           Visibility="Visible"/>
                             </Grid>
 
                             <Grid>
@@ -460,8 +503,12 @@
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <TextBlock x:Uid="Db_MissedSummaryLabel" Text="❌ Missed:" FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold" Grid.Column="0"/>
-                                <TextBlock Text="{Binding MissedAppointments}" FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold" Grid.Column="1" Margin="5,0,0,0"/>
+                                <TextBlock x:Uid="Db_MissedSummaryLabel" Text="❌ Missed:" FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold" 
+                                           Grid.Column="0"
+                                           Foreground="Red"/>
+                                <TextBlock Text="{Binding MissedAppointments}" FontFamily="{StaticResource CurrentAppFont}" FontWeight="Bold" Grid.Column="1" Margin="5,0,0,0"
+                                           x:Name="MissedAppointmentsNumBox"
+                                           Visibility="Visible"/>
                             </Grid>
                         </StackPanel>
                     </Grid>

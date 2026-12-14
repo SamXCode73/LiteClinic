@@ -267,7 +267,8 @@ namespace LiteClinic.Repository
             SELECT DoctorId, FullName, Specialization, DayOfWeek, TimeFromTo, Gender, ProfilePicturePath, 
                     PhoneNumber, LandLineNumber, ServiceId,	NotifyEn, NotifyAr, NotifyFr
             FROM DoctorScheduleView
-            WHERE ScheduleIsActive = 1 AND DoctorIsActive = 1;";
+            WHERE ScheduleIsActive = 1 AND DoctorIsActive = 1
+            ORDER BY DoctorId;";
 
                 using var reader = cmd.ExecuteReader();
                 while (reader.Read())
@@ -324,6 +325,34 @@ namespace LiteClinic.Repository
 
             return first + last;
         }
+
+        public ScheduledDoctor GetLastScheduledDoctor()
+        {
+            try
+            {
+                using var conn = DatabaseHelper.GetConnection();
+                using var cmd = conn.CreateCommand();
+                cmd.CommandText = @"SELECT seq FROM sqlite_sequence WHERE name='DoctorSchedule';";
+                using var reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    return new ScheduledDoctor
+                    {
+                        ScheduleAutoId = reader.IsDBNull(0) ? 0 : reader.GetInt32(0),
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Error retrieving DoctorSchedule.");
+            }
+            finally
+            {
+                DatabaseHelper.CloseConnection();
+            }
+            return new ScheduledDoctor { ScheduleAutoId = 0 };
+        }
+
 
 
     }

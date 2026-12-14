@@ -43,7 +43,7 @@ namespace LiteClinic.ViewModels
         //public bool CanEditAppoitment => PermissionHelper.CanEditRecords; // Edit existing Record
         //public bool CanDeactivateApppoitment => PermissionHelper.CanEditRecords; // Deactivate Record
 
-        public DashboardViewModel() 
+        public DashboardViewModel()
         {
             _backgroundService = App.GlobalState.BackgroundService;
             Btn_refresh = new AsyncRelayCommand(RefreshDashboardAsync);
@@ -80,6 +80,7 @@ namespace LiteClinic.ViewModels
         private int _missedAppointments;
         private string? _statusMessage;
         private bool _isBusy;
+        private bool _isVisible = false;
         private bool _isMissed;
         private bool _isAttending;
         private ScheduledAppointmentDisplay? _selectedDisplayPatient;
@@ -121,15 +122,16 @@ namespace LiteClinic.ViewModels
                 UpdatedAt = display.UpdatedAt ?? DateTimeOffset.Now,
                 IsAttending = display.IsAttending,
                 IsMissed = display.IsMissed,
-                AttendStatus = display.AttendStatus 
+                AttendStatus = display.AttendStatus
             };
         }
         public ScheduledAppointmentDisplay? SelectedDisplayPatient
-        { 
+        {
             get => _selectedDisplayPatient;
-            set {
+            set
+            {
                 _selectedDisplayPatient = value;
-                OnPropertyChanged(nameof(SelectedDisplayPatient)); 
+                OnPropertyChanged(nameof(SelectedDisplayPatient));
             }
         }
 
@@ -155,7 +157,7 @@ namespace LiteClinic.ViewModels
         public string? Specialty
         {
             get => _specialty;
-            set { _specialty  = value; OnPropertyChanged(nameof(Specialty)); }
+            set { _specialty = value; OnPropertyChanged(nameof(Specialty)); }
         }
 
         public string? SelectedDoctorName
@@ -276,7 +278,12 @@ namespace LiteClinic.ViewModels
             set { _statusColor = value; OnPropertyChanged(nameof(StatusColor)); }
         }
 
-        
+        public bool IsVisible
+        {
+            get => _isVisible;
+            set { _isVisible = value; OnPropertyChanged(nameof(IsVisible)); }
+        }
+
         private bool _isListVisible = false;
         public bool IsListVisible
         {
@@ -288,6 +295,18 @@ namespace LiteClinic.ViewModels
             }
         }
 
+        private bool _isTotalVisible = false;
+        public bool IsTotalVisible
+        {
+            get => _isTotalVisible;
+            set
+            {
+                _isTotalVisible = value;
+                OnPropertyChanged(nameof(IsTotalVisible));
+            }
+        }
+
+
         private AttendStatus _selectedStatus;
         public AttendStatus SelectedStatus
         {
@@ -298,7 +317,7 @@ namespace LiteClinic.ViewModels
                 {
                     _selectedStatus = value;
                     OnPropertyChanged(nameof(SelectedStatus));
-                    FilterAppointmentsByStatus();
+                    _ = FilterAppointmentsByStatus();
                 }
             }
         }
@@ -383,6 +402,7 @@ namespace LiteClinic.ViewModels
             ScheduledAppointmentDisplay.Clear();
             ScheduledAppointmentDisplayForPatients.Clear();
 
+            IsTotalVisible = false;
             var today = DateTime.Now;
 
             try
@@ -394,7 +414,7 @@ namespace LiteClinic.ViewModels
                 foreach (var appointment in _scheduledAppointments)
                 {
                     ScheduledAppointmentDisplay.Add(appointment);
-                    
+
                 }
 
                 foreach (var apptPatientsFilter in _scheduledAppointmentsForPatientFilters)
@@ -405,6 +425,7 @@ namespace LiteClinic.ViewModels
                 GenerateWeeklyDoctorSummaries();
                 await Task.Delay(1000); // Slight delay to ensure UI updates
                 ClearAppointmentFields();
+                IsTotalVisible = true;
 
             }
             catch (TaskCanceledException)
@@ -415,7 +436,7 @@ namespace LiteClinic.ViewModels
             catch (Exception ex)
             {
                 StatusColor = new SolidColorBrush(Colors.Red);
-                StatusMessage = string.Format(_loader.GetString("Db_StatusErrorLoadingAppointments"),ex.Message);
+                StatusMessage = string.Format(_loader.GetString("Db_StatusErrorLoadingAppointments"), ex.Message);
                 Logger.LogError(ex, "Error loading appointments | DashboardViewModel");
             }
             finally
@@ -478,12 +499,12 @@ namespace LiteClinic.ViewModels
             {
                 _fullAppointments = await Task.Run(() => _appointmentsRepository.GetAllAppointments());
                 foreach (var appointment in _fullAppointments)
-                    Appointments.Add(appointment);                
+                    Appointments.Add(appointment);
             }
             catch (Exception ex)
             {
                 StatusColor = new SolidColorBrush(Colors.Red);
-                StatusMessage = string.Format(_loader.GetString("Db_StatusErrorLoadingFullAppointments"),ex.Message);
+                StatusMessage = string.Format(_loader.GetString("Db_StatusErrorLoadingFullAppointments"), ex.Message);
                 //Logger.LogError(ex, "Error loading full appointments | DashboardViewModel");
             }
             finally
@@ -504,11 +525,11 @@ namespace LiteClinic.ViewModels
                 foreach (var doctor in loadedDoctors)
                     Doctors.Add(doctor);
             }
-            
+
             catch (Exception ex)
             {
                 StatusColor = new SolidColorBrush(Colors.Red);
-                StatusMessage = string.Format(_loader.GetString("Db_StatusErrorLoadingDoctors"),ex.Message);
+                StatusMessage = string.Format(_loader.GetString("Db_StatusErrorLoadingDoctors"), ex.Message);
                 Logger.LogError(ex, "Error loading doctors | DashboardViewModel");
             }
             finally
@@ -531,13 +552,36 @@ namespace LiteClinic.ViewModels
 
         private void GenerateWeeklyDoctorSummaries()
         {
+            IsTotalVisible = false;
+            UpdateWeeklyDoctorSummaries(ScheduledAppointmentDisplay);
+            IsTotalVisible = true;
+        }
+
+        private async Task ReloadWeeklyDoctorSummaries()
+        {
+            var appointments = await Task.Run(
+                () => _appointmentsRepository.GetAppointmentsForWeek(DateTime.Now));
+
+            _scheduledAppointments = appointments;
+            _scheduledAppointmentsForPatientFilters = [.. appointments];
+            UpdateWeeklyDoctorSummaries(appointments);
+        }
+
+        private void UpdateWeeklyDoctorSummaries(IEnumerable<ScheduledAppointmentDisplay> appointments)
+        {
             WeeklyDoctorSummaries.Clear();
 
-            var grouped = ScheduledAppointmentDisplay
-                .GroupBy(a =>new {a.DoctorId, a.DoctorName, a.AppointmentDate.Date});            
+            var grouped = appointments
+                .GroupBy(a => new { a.DoctorId, a.DoctorName, a.AppointmentDate.Date })
+                .OrderBy(g => g.Key.DoctorId);
 
             foreach (var group in grouped)
             {
+                var attendingNow = group.Count(a => a.AttendStatus == AttendStatus.CurrentlyAttending);
+                var attended = group.Count(a => a.AttendStatus == AttendStatus.Attended);
+                var missedAppointments = group.Count(a => a.AttendStatus == AttendStatus.Missed);
+
+                IsVisible = attendingNow > 0 || attended > 0 || missedAppointments > 0;
                 WeeklyDoctorSummaries.Add(new DoctorWeeklySummary
                 {
                     DoctorId = group.Key.DoctorId,
@@ -545,16 +589,19 @@ namespace LiteClinic.ViewModels
                     AppointmentDate = group.Key.Date,
                     PatientCount = group.Count(),
                     DoctorSpecialty = group.First()?.Specialty ?? "N/A",
+                    AttendingNow = attendingNow,
+                    Attended = attended,
+                    MissedAppointments = missedAppointments
                 });
-
             }
+
             LoadGroupedSummaries();
         }
-
 
         private void CalculateSummaryMetrics()
         {
             var today = DateTime.Today;
+            IsTotalVisible = false;
 
             // Filter appointments for today
             var todaysAppointments = ScheduledAppointmentDisplay
@@ -566,10 +613,40 @@ namespace LiteClinic.ViewModels
             MissedAppointments = todaysAppointments.Count(a => a.AttendStatus == AttendStatus.Missed);
             AttendingNow = todaysAppointments.Count(a => a.AttendStatus == AttendStatus.CurrentlyAttending);
             Attended = todaysAppointments.Count(a => a.AttendStatus == AttendStatus.Attended);
+
+            IsTotalVisible = true;
         }
 
-        // TODO: Calculating Patient Metrics after update the patient status
 
+        public async Task CalculateSummaryMetricsByDoctor(int doctorId, DateTimeOffset selectedDate)
+        {
+            IsTotalVisible = false;
+            var doctorAppointments = ScheduledAppointmentDisplay
+                .Where(a =>
+                    a.DoctorId == doctorId &&
+                    a.AppointmentDate.Date == selectedDate.Date)
+                .ToList();
+
+            TotalPatients = doctorAppointments.Count;
+
+            MissedAppointments =
+                doctorAppointments.Count(a =>
+                    a.AttendStatus == AttendStatus.Missed);
+
+            AttendingNow =
+                doctorAppointments.Count(a =>
+                    a.AttendStatus == AttendStatus.CurrentlyAttending);
+
+            Attended =
+                doctorAppointments.Count(a =>
+                    a.AttendStatus == AttendStatus.Attended);
+
+            OnPropertyChanged(nameof(TotalPatients));
+            OnPropertyChanged(nameof(MissedAppointments));
+            OnPropertyChanged(nameof(AttendingNow));
+            OnPropertyChanged(nameof(Attended));           
+            IsTotalVisible = true;
+        }
 
         public void LoadGroupedSummaries()
         {
@@ -618,7 +695,7 @@ namespace LiteClinic.ViewModels
                     IsAttending = a.IsAttending,
                     AttendStatus = a.AttendStatus,
                     Visuals = new AttendDisplayViewModel { Status = a.AttendStatus }, // This is the key
-                    
+
 
                     // Add only fields needed for display
 
@@ -626,20 +703,24 @@ namespace LiteClinic.ViewModels
                 .ToList();
 
             ScheduledAppointmentDisplay.Clear();
+
             foreach (var item in filtered)
                 ScheduledAppointmentDisplay.Add(item);
+
             await Task.Delay(200, _cts.Token); // Small delay to ensure UI updates
             foreach (var appointment in ScheduledAppointmentDisplay)
             {
                 appointment.Visuals!.RefreshVisuals();
             }
+
+            await CalculateSummaryMetricsByDoctor(doctorId, date);
         }
 
 
         public async Task RefreshDashboardAsync()
         {
-            
-            IsBusy = true;            
+
+            IsBusy = true;
             IsListVisible = false; // Collapse before refresh
             IsLoadingPatients = true;
             StartDots(); // Start the dot animation
@@ -652,6 +733,7 @@ namespace LiteClinic.ViewModels
             IsBusy = false;
             IsLoadingPatients = false;
             StopDots(); // Stop the dot animation   
+
         }
 
         public async Task InitializeAsync()
@@ -692,7 +774,7 @@ namespace LiteClinic.ViewModels
 
             if (success)
             {
-                //await LoadDisplayAppointmentsAsync();
+                await ReloadWeeklyDoctorSummaries();
                 StatusColor = new SolidColorBrush(Colors.RoyalBlue);
                 StatusMessage = _loader.GetString("Db_StatusAppointmentUpdated");
             }
@@ -706,7 +788,7 @@ namespace LiteClinic.ViewModels
             {
 
                 await Task.Delay(3000, _cts.Token);
-                ClearAppointmentFields();                
+                ClearAppointmentFields();
             }
             catch (TaskCanceledException)
             {
@@ -719,13 +801,51 @@ namespace LiteClinic.ViewModels
                 StatusMessage = _loader.GetString("Db_StatusUnexpectedError");
             }
 
-            OnPropertyChanged(nameof(StatusMessage));            
+            OnPropertyChanged(nameof(StatusMessage));
         }
 
-        private void FilterAppointmentsByStatus()
+        //private async Task FilterAppointmentsByStatus()
+        //{
+        //    try
+        //    {
+
+        //        if (_scheduledAppointments == null || _scheduledAppointments.Count == 0)
+        //            return;
+
+        //        await Task.Delay(500, _cts.Token);
+
+        //        var filtered = _scheduledAppointments
+        //            .Where(a => a.AttendStatus == SelectedStatus)
+        //            .ToList();
+
+        //        ScheduledAppointmentDisplay.Clear();
+        //        foreach (var item in filtered)
+        //            ScheduledAppointmentDisplay.Add(item);
+
+        //    }
+        //    catch (TaskCanceledException)
+        //    {
+        //        Logger.LogInfo($"{this.GetType().Name} - Filter service task was canceled.");
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Logger.LogError(ex, $"Unexpected error in {this.GetType().Name} Filters service.");
+        //    }
+        //}
+
+
+        public async Task FilterAppointmentsByStatusAsync()
         {
+            await FilterAppointmentsByStatus();
+        }
+
+        private async Task FilterAppointmentsByStatus()
+        {
+
             if (_scheduledAppointments == null || _scheduledAppointments.Count == 0)
                 return;
+
+            await Task.Delay(500, _cts.Token);
 
             var filtered = _scheduledAppointments
                 .Where(a => a.AttendStatus == SelectedStatus)
@@ -734,6 +854,7 @@ namespace LiteClinic.ViewModels
             ScheduledAppointmentDisplay.Clear();
             foreach (var item in filtered)
                 ScheduledAppointmentDisplay.Add(item);
+
         }
 
 
@@ -754,14 +875,15 @@ namespace LiteClinic.ViewModels
             try
             {
                 StatusColor = new SolidColorBrush(Colors.IndianRed);
-                StatusMessage = string.Format(_loader.GetString("Db_StatusGreetingMessage"),args.GreetingText);
+                StatusMessage = string.Format(_loader.GetString("Db_StatusGreetingMessage"), args.GreetingText);
                 await Task.Delay(3000, _cts.Token); // Keep the message for 3 seconds
                 StatusColor = new SolidColorBrush(Colors.Black);
                 StatusMessage = string.Empty;
             }
-            catch (TaskCanceledException) { 
+            catch (TaskCanceledException)
+            {
                 Logger.LogInfo("Greeting message display canceled", "DashboardViewModel - OnGreetingStarted");
-                return; 
+                return;
             }
             catch (Exception ex)
             {

@@ -926,18 +926,27 @@ namespace LiteClinic.ViewModels
         }
 
 
+        //public string GenerateNextSchedeledID()
+        //{
+        //    var Schedled = _scheduledDoctorRepository.GetAllScheduledDoctors();
+        //    var lastId = Schedled
+        //        .Select(u => u.ScheduleId)
+        //        .Where(id => id!.StartsWith("SCHDL"))
+        //        .Select(id => int.Parse(id!.Substring(5)))
+        //        .DefaultIfEmpty(0)
+        //        .Max();
+
+        //    int nextId = lastId + 1;
+        //    return $"SCHDL{nextId:D4}"; // D4 for zero-padded to 4 digits like LC0001
+        //}
+
         public string GenerateNextSchedeledID()
         {
-            var Schedled = _scheduledDoctorRepository.GetAllScheduledDoctors();
-            var lastId = Schedled
-                .Select(u => u.ScheduleId)
-                .Where(id => id!.StartsWith("SCHDL"))
-                .Select(id => int.Parse(id!.Substring(5)))
-                .DefaultIfEmpty(0)
-                .Max();
+            var Schedled = _scheduledDoctorRepository.GetLastScheduledDoctor();
+            var lastId = Schedled.ScheduleAutoId;
 
             int nextId = lastId + 1;
-            return $"SCHDL{nextId:D4}"; // D4 for zero-padded to 4 digits like LC0001
+            return $"SCHDL{nextId:D4}"; // D4 for zero-padded to 4 digits like SCHDL0001
         }
 
         public void OnNavigatedFrom()

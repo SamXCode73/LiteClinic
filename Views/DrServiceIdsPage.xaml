@@ -6,6 +6,7 @@
     xmlns:local="using:LiteClinic.Views"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.DataGrid"
     xmlns:services="using:LiteClinic.Services"
     xmlns:models="using:LiteClinic.Models"   
     xmlns:viewmodels="using:LiteClinic.ViewModels" 
@@ -53,10 +54,29 @@
 
         <!-- Main content -->
 
-        <Grid Grid.Row="0" HorizontalAlignment="Center" Margin="10">
-            <TextBlock x:Uid="DrSp_PageTitle"
+        <Grid Grid.Row="0" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="2*"/>
+            </Grid.ColumnDefinitions>
+            
+            <TextBlock Grid.Column="0" x:Uid="DrSp_PageTitle"
                        FontFamily="{StaticResource CurrentAppFont}"
-                       FontSize="24"/>
+                       FontSize="24" HorizontalAlignment="Left"/>
+
+            <!-- Back To doctro's Page Button-->
+            <Button Grid.Column="2" 
+                            x:Uid="SchDp_BackButton"
+                            Content="Back to Doctor's Page"
+                            Margin="5"
+                            Background="RoyalBlue"
+                            Foreground="White" 
+                            HorizontalAlignment="Right"
+                            Click="Button_Click_BackToDoctorPage"
+                            FontFamily="{StaticResource CurrentAppFont}"
+                            FontWeight="Bold"/>
+
+
 
         </Grid>
 
@@ -116,7 +136,8 @@
                                 <TextBlock x:Uid="DrSp_DoctorCodeLabel" 
                                            Text="Doctor Code:" 
                                            Width="120"
-                                           FontWeight="Bold"/>
+                                           FontWeight="Bold"
+                                           FontFamily="{StaticResource CurrentAppFont}"/>
 
                                 <TextBox x:Uid="DrSp_DoctorCodeTextBox" 
                                          x:Name="DoctorCodeTextBox"
@@ -213,7 +234,7 @@
 
                                         <TextBlock x:Uid="DrSp_NotificationEnglishLabel" 
                                                    Text="English" Width="130"
-                                                   FontWeight="Bold"/>
+                                                   FontWeight="Bold" FontFamily="{StaticResource CurrentAppFont}"/>
 
                                         <CheckBox x:Uid="DrSp_NotificationEnglishCheckBox" 
                                                   x:Name="EnNotification"
@@ -226,7 +247,7 @@
 
                                         <TextBlock x:Uid="DrSp_NotificationFrenchLabel" 
                                                    Text="French" Width="130"
-                                                   FontWeight="Bold"/>
+                                                   FontWeight="Bold" FontFamily="{StaticResource CurrentAppFont}"/>
 
                                         <CheckBox x:Uid="DrSp_NotificationFrenchCheckBox" 
                                                   x:Name="FrNotification"
@@ -296,12 +317,12 @@
             <!-- Doctors DataGrid (manages its own scrollbars) -->
             <Grid Grid.Column="1" Height="Auto" Margin="0,0,0,20">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
                     <!-- for search box -->
-                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
                     <!-- for DataGrid -->
+                    <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
-                
+
                 <TextBox Grid.Row="0"
                          Text="{Binding DoctorFilter, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                          Width="250"
@@ -309,118 +330,162 @@
                          x:Uid="DrSp_SearchBox"                         
                          PlaceholderText="Search Service/Doctor Id" 
                          Margin="0,0,0,15"
-                         FontFamily="{StaticResource CurrentAppFont}"/>
+                         FontFamily="{StaticResource CurrentAppFont}" Visibility="Collapsed"/>
+
+                <!-- Doctor Servie Syncfusion DataGrid -->
+                
+                <syncfusion:SfDataGrid
+                    x:Name="DoctorServicesDataGrid"
+                    Grid.Row="1"
+                    Margin="7"
+                    ItemsSource="{Binding DoctorServicesDisplay}"
+                    SelectedItem="{Binding SelectedDoctorServiceIdsDisplay, Mode=TwoWay}"
+                    SelectionMode="Single"
+                    CellDoubleTapped="DoctorServicesDataGrid_CellDoubleTapped"
+                    AutoGenerateColumnsMode="None"
+                    RowHeight="35"
+                    AllowFiltering="True"
+                    AllowSorting="True"
+                    AllowResizingColumns="True">
+
+                    <syncfusion:SfDataGrid.Columns>
+
+                        <syncfusion:GridTemplateColumn
+                            HeaderText="Auto"
+                            x:Uid="DrSp_ServiceIdAutoColumn"
+                            MappingName="DoctorServiceId"
+                            Width="120"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Text="{Binding DoctorServiceId}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" FontWeight="Bold"/>
+                                </DataTemplate>
+                            </syncfusion:GridTemplateColumn.CellTemplate>
+
+                        </syncfusion:GridTemplateColumn>
+
+                        <syncfusion:GridTemplateColumn
+                            HeaderText="Doctor ID"
+                            x:Uid="DrSp_DoctorIdColumn"
+                            MappingName="DoctorAutoId"
+                            Width="120"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Text="{Binding DoctorAutoId}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </syncfusion:GridTemplateColumn.CellTemplate>
+
+                        </syncfusion:GridTemplateColumn>
+
+                        <syncfusion:GridTemplateColumn
+                            HeaderText="Code"
+                            x:Uid="DrSp_DoctorCodeColumn"
+                            MappingName="DoctorCodeText"
+                            Width="120"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Text="{Binding DoctorCodeText}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </syncfusion:GridTemplateColumn.CellTemplate>
+
+                        </syncfusion:GridTemplateColumn>
+
+                        <syncfusion:GridTemplateColumn
+                            HeaderText="Service Name"
+                            x:Uid="DrSp_ServiceNameColumn"
+                            MappingName="ServiceName"
+                            Width="180"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Text="{Binding ServiceName}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </syncfusion:GridTemplateColumn.CellTemplate>
+
+                        </syncfusion:GridTemplateColumn>
+
+                        <syncfusion:GridTemplateColumn
+                            HeaderText="Service ID"
+                            x:Uid="DrSp_ServiceIdColumn"
+                            MappingName="ServiceId"
+                            Width="120"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center">
+
+                            <syncfusion:GridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock
+                                        Text="{Binding ServiceId}"
+                                        Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"/>
+                                </DataTemplate>
+                            </syncfusion:GridTemplateColumn.CellTemplate>
+
+                        </syncfusion:GridTemplateColumn>
+
+                        <syncfusion:GridCheckBoxColumn
+                            HeaderText="En Notify"
+                            x:Uid="DrSp_NotifyEnColumn"
+                            MappingName="NotifyEn"
+                            Width="120"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+
+                        <syncfusion:GridCheckBoxColumn
+                            HeaderText="Fr Notify"
+                            x:Uid="DrSp_NotifyFrColumn"
+                            MappingName="NotifyFr"
+                            Width="120"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+
+                        <syncfusion:GridCheckBoxColumn
+                            HeaderText="Ar Notify"
+                            x:Uid="DrSp_NotifyArColumn"
+                            MappingName="NotifyAr"
+                            Width="120"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+
+                        <syncfusion:GridCheckBoxColumn
+                            HeaderText="Active"
+                            x:Uid="DrSp_ActiveColumn"
+                            MappingName="IsActive"
+                            Width="120"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
 
 
-                <!-- Doctor Servie ListView -->
-                <ListView x:Name="ListViewDoctorServices"
-                          Grid.Row="1"
-                          Margin="5"
-                          SelectionMode="Single"
-                          ItemsSource="{Binding DoctorServicesDisplay}"
-                          SelectedItem="{Binding SelectedDoctorServiceIdsDisplay, Mode=TwoWay}"
-                          DoubleTapped="ListView_DoubleTapped"
-                          ScrollViewer.HorizontalScrollMode="Enabled"
-                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                          ScrollViewer.VerticalScrollMode="Enabled"
-                          ScrollViewer.VerticalScrollBarVisibility="Auto"
-                          HorizontalContentAlignment="Left">
+                    </syncfusion:SfDataGrid.Columns>
 
-                    <!-- Column headers -->
-                    <ListView.Header>
-                        <Grid ColumnDefinitions="120,120,120,120,120,120,120,120,120,120"
-                              Background="LightGray" Height="30">
-                            <TextBlock Text="Service ID Auto" Grid.Column="0" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Doctor ID" Grid.Column="1" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Code" Grid.Column="2" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Service Name" Grid.Column="3" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Service ID" Grid.Column="4" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Active" Grid.Column="5" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="En Notify" Grid.Column="6" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Fr Notify" Grid.Column="7" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                            <TextBlock Text="Ar Notify" Grid.Column="8" Style="{StaticResource CustomColumnHeaderStyle}"/>
-                        </Grid>
-                    </ListView.Header>
-
-                    <!-- Row template -->
-                    <ListView.ItemTemplate>
-                        <DataTemplate>
-                            <Grid ColumnDefinitions="120,120,120,120,120,120,120,120,120" Height="40">
-                                <!-- Service ID Auto -->
-                                <TextBlock Text="{Binding DoctorServiceId}"
-                                           FontStyle="Italic"
-                                           FontWeight="SemiBold"
-                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                           FontFamily="{StaticResource CurrentAppFont}"
-                                           Grid.Column="0" Style="{StaticResource CustomCellStyle}"/>
-
-                                <!-- Doctor ID -->
-                                <TextBlock Text="{Binding DoctorAutoId}"
-                                           FontStyle="Italic"
-                                           FontWeight="SemiBold"
-                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                           FontFamily="{StaticResource CurrentAppFont}"
-                                           Grid.Column="1" Style="{StaticResource CustomCellStyle}"/>
-
-                                <!-- Code -->
-                                <TextBlock Text="{Binding DoctorCodeText}"
-                                           FontStyle="Italic"
-                                           FontWeight="SemiBold"
-                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                           FontFamily="{StaticResource CurrentAppFont}"
-                                           Grid.Column="2" Style="{StaticResource CustomCellStyle}"/>
-
-                                <!-- Service Name -->
-                                <TextBlock Text="{Binding ServiceName}"
-                                           FontStyle="Italic"
-                                           FontWeight="SemiBold"
-                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                           FontFamily="{StaticResource CurrentAppFont}"
-                                           Grid.Column="3" Style="{StaticResource CustomCellStyle}"/>
-
-                                <!-- Service ID -->
-                                <TextBlock Text="{Binding ServiceId}"
-                                           FontStyle="Italic"
-                                           FontWeight="SemiBold"
-                                           Foreground="{Binding IsActive, Converter={StaticResource BoolToBrushConverter}}"
-                                           FontFamily="{StaticResource CurrentAppFont}"
-                                           Grid.Column="4" Style="{StaticResource CustomCellStyle}"/>
-
-                                <!-- Active -->
-                                <CheckBox IsChecked="{Binding IsActive}"
-                                          Margin="10,0,0,0"
-                                          FontStyle="Italic"
-                                          FontWeight="SemiBold"
-                                          FontFamily="{StaticResource CurrentAppFont}"
-                                          Grid.Column="5"/>
-
-                                <!-- En Notify -->
-                                <CheckBox IsChecked="{Binding NotifyEn}"
-                                          Margin="10,0,0,0"
-                                          FontStyle="Italic"
-                                          FontWeight="SemiBold"
-                                          FontFamily="{StaticResource CurrentAppFont}"
-                                          Grid.Column="6"/>
-
-                                <!-- Fr Notify -->
-                                <CheckBox IsChecked="{Binding NotifyFr}"
-                                          Margin="10,0,0,0"
-                                          FontStyle="Italic"
-                                          FontWeight="SemiBold"
-                                          FontFamily="{StaticResource CurrentAppFont}"
-                                          Grid.Column="7"/>
-
-                                <!-- Ar Notify -->
-                                <CheckBox IsChecked="{Binding NotifyAr}"
-                                          Margin="10,0,0,0"
-                                          FontStyle="Italic"
-                                          FontWeight="SemiBold"
-                                          FontFamily="{StaticResource CurrentAppFont}"
-                                          Grid.Column="8"/>
-                            </Grid>
-                        </DataTemplate>
-                    </ListView.ItemTemplate>
-                </ListView>
+                </syncfusion:SfDataGrid>
 
             </Grid>
         </Grid>

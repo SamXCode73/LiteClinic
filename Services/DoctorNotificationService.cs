@@ -16,21 +16,28 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Telegram.Bot;
+using Telegram.Bot.Types;
 using Windows.ApplicationModel;
 using Windows.Media.AppBroadcasting;
 
 namespace LiteClinic.Services
 {
-    public class DoctorNotificationService(DoctorsRepository doctorRepo, LoginPageViewModel loginPageViewModel)
+    public class DoctorNotificationService(DoctorsRepository doctorRepo, PatientsRepository patientsRepo, LoginPageViewModel loginPageViewModel)
     {
         
         private readonly LoginPageViewModel? _loginPageViewModel = loginPageViewModel;
         private readonly DoctorsRepository _doctorRepo = doctorRepo;
+
+        private readonly PatientsRepository _patientsRepo = patientsRepo;
         private readonly AppState? _appState = App.GlobalState;
 
-        private CancellationTokenSource _cts = new();
+        private int repeateDoctorsTimer => _appState!.DoctorNotificationIntervalMinutes;
 
-        private bool NotifyDoctor { get; set; }
+        private readonly CancellationTokenSource _cts = new();
+
+        private bool NotifyDoctor { get; set; } // Notifay flag onlyn not setting
+
+        private bool NotifyDoctorWithPatientsOnly { get; set; } // Notifay flag onlyn not setting
         private DateTime DueDate { get; set; }
         string DueDateString => DueDate.ToString("d", CultureInfo.CurrentCulture);
 
@@ -74,7 +81,8 @@ namespace LiteClinic.Services
         {
             try
             {
-                if (!App.GlobalState.NotifyDoctor)
+                // Check first check boxes 
+                if (!App.GlobalState.NotifyDoctor && !App.GlobalState.NotifyDoctorWithPatientsOnly)
                 {
                     NotificationHelper.ShowNotification(
                         "Doctors Notifications Stopped",
@@ -94,6 +102,7 @@ namespace LiteClinic.Services
                     if (now.Date > lastRestDate)
                     {
                         NotifyDoctor = false;
+                        NotifyDoctorWithPatientsOnly = false;
                         lastRestDate = now.Date;
                         Logger.LogInfo($"{this.GetType().Name} cycle counter reset, midnight reached.");
                     }
@@ -101,7 +110,7 @@ namespace LiteClinic.Services
                     counter++;
                     NotificationHelper.ShowNotification("Doctor Notification Service", $"Doctor notification service is running.");
 
-                    bool online = await CheckInternetAsync();                   
+                    bool online = await CheckInternetAsync();
 
                     var targetDate = now.AddDays(1); // notify for tomorrow
                     if (online)
@@ -115,12 +124,29 @@ namespace LiteClinic.Services
                         foreach (var group in groupedSchedules)
                         {
                             // Combine all intervals for this doctor/day/week
-                            string allIntervals = string.Join(Environment.NewLine,
+                            string allIntervals = string.Join(
+                                Environment.NewLine,
                                 group.Select(g =>
                                 {
                                     var parts = (g.TimeFromTo ?? string.Empty).Split('-');
+
                                     if (parts.Length >= 2)
-                                        return $"From {parts[0].Trim()} To {parts[1].Trim()}";
+                                    {
+                                        if (g.NotifyAr)
+                                        {
+                                            return $"من {parts[0].Trim()} إلى {parts[1].Trim()}";
+                                        }
+
+                                        else if (g.NotifyFr)
+                                        {
+                                            return $"De {parts[0].Trim()} À {parts[1].Trim()}";
+                                        }
+                                        else
+                                        {
+                                            return $"From {parts[0].Trim()} To {parts[1].Trim()}";
+                                        }
+                                    }
+
                                     return g.TimeFromTo;
                                 })
                                 .Where(t => !string.IsNullOrWhiteSpace(t)));
@@ -128,103 +154,39 @@ namespace LiteClinic.Services
                             // Use one schedule as representative, overwrite TimeFromTo with combined string
                             var representative = group.First();
                             representative.TimeFromTo = allIntervals;
+                        
 
                             if (IsNotificationDue(representative))
                             {
                                 try
                                 {
-                                    // 1. Send Telegram message once per doctor/day/week
-                                    await SendNotificationAsync(representative);
+                                    bool sendAttendanceReminder = App.GlobalState.NotifyDoctor;
 
-                                    // 2. Open database connection to log history
-                                    using var conn = DatabaseHelper.GetConnection();
-                                    conn.Open();
+                                    bool sendAppointmentReminder = App.GlobalState.NotifyDoctorWithPatientsOnly;
 
-                                    // Step 1: Check if record already exists for today
-                                    using var checkCmd = conn.CreateCommand();
-                                    checkCmd.CommandText = @"
-                            SELECT COUNT(*) 
-                            FROM DoctorNotificationHistory
-                            WHERE ScheduleId = @ScheduleId 
-                              AND DoctorId = @DoctorId
-                              AND targetDate = @targetDate
-                              AND NotifyFlag = 2;";
-
-                                    checkCmd.Parameters.AddWithValue("@ScheduleId", representative.ScheduleAutoId);
-                                    checkCmd.Parameters.AddWithValue("@DoctorId", representative.DoctorId);
-                                    checkCmd.Parameters.AddWithValue("@targetDate", targetDate);
-
-                                    var scalarResult = checkCmd.ExecuteScalar();
-                                    long existsCount = (scalarResult == null || scalarResult == DBNull.Value) ? 0 : Convert.ToInt64(scalarResult);
-                                    bool exists = existsCount > 0;
-
-                                    if (exists)
+                                    // 1. Send Notification bothe for attended day of week with time
+                                    if (sendAttendanceReminder)
                                     {
-                                        
-                                        try
-                                        {
-                                            // Step 2: Update existing record in cse of somthign wrong is happen adn recored idnot updte proberly
-                                            // example power outage or something else, we will update the record for today  
-                                            using var updateCmd = conn.CreateCommand();
-                                            updateCmd.CommandText = @"
-                                    UPDATE DoctorNotificationHistory
-                                    SET ProviderType = @ProviderType,
-                                        NotifyFlag = @NotifyFlag,
-                                        NotifyDoctor = @NotifyDoctor,
-                                        SentAt = @SentAt,
-                                        LoggedInUser = @LoggedInUser,
-                                        targetDate = @targetDate
-                                    WHERE ScheduleId = @ScheduleId
-                                      AND DoctorId = @DoctorId
-                                      AND strftime('%Y-%m-%d', LogDate) = strftime('%Y-%m-%d','now');";
-
-                                            updateCmd.Parameters.AddWithValue("@ScheduleId", representative.ScheduleAutoId);
-                                            updateCmd.Parameters.AddWithValue("@DoctorId", representative.DoctorId);
-                                            updateCmd.Parameters.AddWithValue("@ProviderType", ProviderType.Telegram.ToString());
-                                            updateCmd.Parameters.AddWithValue("@NotifyFlag", (int)NotifyFlag.SentForDoctor);
-                                            updateCmd.Parameters.AddWithValue("@NotifyDoctor", NotifyDoctor ? 1 : 0);
-                                            updateCmd.Parameters.AddWithValue("@SentAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
-                                            updateCmd.Parameters.AddWithValue("@LoggedInUser", $"Logged Username: {_appState?.LoggedUserName} - Window Username: {Environment.UserName}" ?? Environment.UserName);
-                                            updateCmd.Parameters.AddWithValue("@targetDate", targetDate.ToString("yyyy-MM-dd"));
-
-                                            updateCmd.ExecuteNonQuery();
-                                        }
-                                        catch (Exception ex)
-                                        {
-                                            string key = "FAILED_TO_UPDATE_DOCTOR_NOTIFICATION_SETTING_TABLE";
-                                            Logger.LogError(ex, $" {key} | Failed to update logging for Dr. {representative.DoctorFullName} | {this.GetType().Name}");
-                                        }
+                                        if (!NotifyDoctor)
+                                        await SendNotificationAsync(representative);
+                                        //await Task.Delay(800);
                                     }
-                                    else
+
+                                    // 2. Send only patient appointment list to this doctor
+
+                                    if (sendAppointmentReminder)
                                     {
-                                        try
-                                        {
-                                            // Step 3: Insert new record
-                                            using var insertCmd = conn.CreateCommand();
-                                            insertCmd.CommandText = @"
-                                    INSERT INTO DoctorNotificationHistory
-                                        (ScheduleId, DoctorId, ProviderType, NotifyFlag, NotifyDoctor, SentAt, LogDate, LoggedInUser, targetDate)
-                                    VALUES
-                                        (@ScheduleId, @DoctorId, @ProviderType, @NotifyFlag, @NotifyDoctor, @SentAt, @LogDate, @LoggedInUser, @targetDate);";
-
-                                            insertCmd.Parameters.AddWithValue("@ScheduleId", representative.ScheduleAutoId);
-                                            insertCmd.Parameters.AddWithValue("@DoctorId", representative.DoctorId);
-                                            insertCmd.Parameters.AddWithValue("@ProviderType", ProviderType.Telegram.ToString());
-                                            insertCmd.Parameters.AddWithValue("@NotifyFlag", (int)NotifyFlag.SentForDoctor);
-                                            insertCmd.Parameters.AddWithValue("@NotifyDoctor", NotifyDoctor ? 1 : 0);
-                                            insertCmd.Parameters.AddWithValue("@SentAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
-                                            insertCmd.Parameters.AddWithValue("@LogDate", DateTime.Now.ToString("yyyy-MM-dd"));
-                                            insertCmd.Parameters.AddWithValue("@LoggedInUser", $"Logged Username: {_appState?.LoggedUserName} - Window Username: {Environment.UserName}" ?? Environment.UserName);
-                                            insertCmd.Parameters.AddWithValue("@targetDate", targetDate.ToString("yyyy-MM-dd"));
-
-                                            insertCmd.ExecuteNonQuery();
-                                        }
-                                        catch (Exception ex)
-                                        {
-                                            string key = "FAILED_TO_INSERT_DOCTOR_NOTIFICATION_SETTING_TABLE";
-                                            Logger.LogError(ex, $" {key} | Failed to insert logging for Dr. {representative.DoctorFullName} | {this.GetType().Name}");
-                                        }
+                                        if (!NotifyDoctorWithPatientsOnly)
+                                            await SendDoctorAppointmentNotificationAsync(representative);
+                                        //await Task.Delay(800);
                                     }
+
+                                    // Apply the log Notification.
+                                    // after applying it will jsut run but it will not send anymore notifcation
+                                    // for this doctor for this day of week and week number
+                                    await ApplyNotificationLog(representative);
+
+
                                 }
                                 catch (Exception ex)
                                 {
@@ -233,8 +195,7 @@ namespace LiteClinic.Services
                                 finally
                                 {
                                     NotifyDoctor = false;
-                                    DatabaseHelper.CloseConnection();
-
+                                    NotifyDoctorWithPatientsOnly = false;
                                     //Slightly Delay to avoid overwhelming the system if multiple notifications are sent in quick succession
                                     await Task.Delay(800);
                                 }
@@ -247,7 +208,7 @@ namespace LiteClinic.Services
                     }
 
                     Logger.LogInfo($"{this.GetType().Name} cycle {counter} complete. Sleeping for 15 minutes (Doctors).");
-                    await Task.Delay(TimeSpan.FromMinutes(12), _cts.Token);
+                    await Task.Delay(TimeSpan.FromMinutes(repeateDoctorsTimer), _cts.Token);
                 }
             }
             catch (TaskCanceledException)
@@ -259,7 +220,6 @@ namespace LiteClinic.Services
                 Logger.LogError(ex, $"Unexpected error in DoctorNotificationService.RunNotifications. {this.GetType().Name}");
             }
         }
-
 
         private bool IsNotificationDue(NotificationDataDoctor schedule)
         {
@@ -320,7 +280,7 @@ AND targetDate = @targetDate;";
             bool inWindow = now.TimeOfDay >= startWindow && now.TimeOfDay <= endWindow;
 
             // Respect doctor toggle
-            bool notifyToggle = _appState!.NotifyDoctor && inWindow;
+            bool notifyToggle = (_appState!.NotifyDoctor || _appState.NotifyDoctorWithPatientsOnly) && inWindow;
 
             // Day-of-week match (for tomorrow)
             bool matchesDay = string.Equals(schedule.DayOfWeek, targetDate.DayOfWeek.ToString(), StringComparison.OrdinalIgnoreCase);
@@ -389,11 +349,19 @@ AND targetDate = @targetDate;";
             // Final decision
             if (notifyToggle && matchesDay && matchesWeek && isWorkingDay)
             {
-                NotifyDoctor = true;
-                return true;
-            }
 
-            NotifyDoctor = false;
+                return true;
+            }            
+            
+            // In Case NotifyDoctor is false
+            //if (!notifyToggle && matchesDay && matchesWeek && isWorkingDay)
+            //{
+            //    NotifyDoctorWithPatientsOnly = true;
+            //    return true;
+            //}
+
+            //NotifyDoctor = false;
+            //NotifyDoctorWithPatientsOnly = false;
             return false;
         }
 
@@ -416,9 +384,8 @@ AND targetDate = @targetDate;";
                     return;
                 }
 
-
-                // Step 3: Build reminder texts based on NotifyEn / NotifyAr flags
-                var messages = new List<string>();
+                    // Step 3: Build reminder texts based on NotifyEn flag / NotifyAr flags / NotifyFr flags
+                    var messages = new List<string>();
 
                 // English Notifiction
                 if (schedule.NotifyEn)
@@ -507,6 +474,278 @@ LiteClinic est une version gratuite — téléchargez-la dès aujourd'hui depuis
                 string key = "TELEGRAM_ERROR_EX";
                 Logger.LogError(ex, $"{key}: Error sending Telegram notification to Doctor {schedule.DoctorFullName}.");
                 // Optional: fallback to SMS/email here
+            }
+        }
+
+        private async Task SendDoctorAppointmentNotificationAsync(
+            NotificationDataDoctor schedule)
+        {
+            try
+            {
+                var targetDate = DateTime.Now.Date.AddDays(1);                
+
+                var v = Package.Current.Id.Version;
+                string fullVersion = $"{v.Major}.{v.Minor}.{v.Build}.{v.Revision}";
+
+                // Get tomorrow appointments for this doctor only
+                var doctorAppointments = (await _patientsRepo.GetAppointmentsWithServices())
+                    .Where(a =>
+                        a.DoctorId == schedule.DoctorId &&
+                        a.AppointmentDate.Date == targetDate.Date)
+                    .OrderBy(a => a.AppointmentTime)
+                    .ToList();
+
+                //Debug.WriteLine($"Target Date: {targetDate}");
+
+                //foreach (var a in doctorAppointments)
+                //{
+                //    Debug.WriteLine($"{a.AppointmentDate:yyyy-MM-dd} | {a.AppointmentTime} |{a.PatientFullName}");
+                //}
+
+                // No appointments tomorrow
+                if (doctorAppointments.Count == 0)
+                    return;                
+
+                // Telegram token
+                var vm = new MessagingIntegrationPageViewModel();
+                var result = vm.DecryptFromBase64(ProviderType.Telegram);
+                string token = result.Token;
+
+                // Doctor chat id already comes from the schedule
+                string chatId = schedule.ServiceId ?? string.Empty;
+
+                if (string.IsNullOrWhiteSpace(token) ||
+                    string.IsNullOrWhiteSpace(chatId))
+                {
+                    return;
+                }
+
+                // Build reminder texts based on NotifyEn flag / NotifyAr flags / NotifyFr flags
+
+                var messages = new List<string>();
+
+                // English Notifiction
+                if (schedule.NotifyEn)
+                {
+                    string appointmentLines = string.Join(
+                        Environment.NewLine,
+                        doctorAppointments.Select(a =>
+                            $"{a.AppointmentTime:hh\\:mm} - {a.FirstName} {a.LastName}")
+                    );
+                    string reminderEn =
+@$"{_appState?.ClinicName} - Doctor Reminder
+Hello Dr. {schedule.DoctorFullName},
+
+You have scheduled patient appointments tomorrow.
+• Day: {schedule.DayOfWeek}
+• Date: {DueDateString}
+
+Appointments:
+{appointmentLines}
+----------------------------------
+
+LiteClinic V{fullVersion}
+---
+LiteClinic is free — download it today from the Microsoft Store!";
+
+                    messages.Add(reminderEn);
+                }
+
+                // Arabic Notification
+                if (schedule.NotifyAr)
+                {
+                    string appointmentLines = string.Join(
+                        Environment.NewLine,
+                        doctorAppointments.Select(a =>
+                            $"{a.AppointmentTime:hh\\:mm} - {a.FirstName} {a.LastName}")
+                    );
+
+                    string reminderAr = @$"
+{_appState?.ClinicName} - تذكير الطبيب
+
+مرحباً د. {schedule.DoctorFullName}،
+
+لديك مواعيد مرضى مجدولة ليوم غد.
+• اليوم: {schedule.DayOfWeek}
+• التاريخ: {DueDateString}
+
+المواعيد:
+{appointmentLines}
+----------------------------------
+
+LiteClinic V{fullVersion}
+---
+لايت كلينك مجاني — قم بتنزيله اليوم من متجر Microsoft Store!";
+
+                    messages.Add(reminderAr);
+                }
+
+                // French Notification
+                if (schedule.NotifyFr)
+                {
+                    string appointmentLines = string.Join(
+                        Environment.NewLine,
+                        doctorAppointments.Select(a =>
+                            $"{a.AppointmentTime:hh\\:mm} - {a.FirstName} {a.LastName}")
+                    );
+
+                    string reminderFr = @$"
+{_appState?.ClinicName} - Rappel du médecin
+
+Bonjour Dr. {schedule.DoctorFullName},
+
+Vous avez des rendez-vous de patients programmés pour demain.
+• Jour : {schedule.DayOfWeek}
+• Date : {DueDateString}
+
+Rendez-vous :
+{appointmentLines}
+----------------------------------
+
+LiteClinic V{fullVersion}
+---
+LiteClinic est gratuit — téléchargez-le dès aujourd'hui depuis le Microsoft Store !";
+
+                    messages.Add(reminderFr);
+                }
+            
+                if (messages.Count == 0)
+                    {
+                        // You can dedbug here to see if this is expected or if there's a configuration issue
+                        // For Example:"[SendNotificationAsync] No messages prepared (NotifyEn/NotifyAr both false). Skipping send.")
+                        return;
+                    }
+
+            // Step 4: Send one or both messages
+                foreach (var msg in messages)
+                {
+                    try
+                    {
+                        // You add Logger infor if you need
+                        // Logger.LogInfo($"Sending Telegram message to Dr. {schedule.DoctorFullName} (ChatId: {chatId})", $"Message: {msg}");
+                        if (_loginPageViewModel!.BotClient != null)
+                            await _loginPageViewModel.BotClient.SendMessage(
+                            chatId: chatId,
+                            text: msg
+                        );
+                        // You can add LoggerInfor here to check if message sent successfully                        
+                        Logger.LogInfo($"Telegram message sent to Dr. {schedule.DoctorFullName} (ChatId: {chatId}), with patients details.");
+                    }
+                    catch (Exception exInner)
+                    {
+                        string key = "TELEGRAM_ERROR_EX";
+                        Logger.LogError(exInner, $"{key}: Error sending Telegram message to Dr. {schedule.DoctorFullName}");
+                    }
+                }           
+            }
+            catch (Exception ex)
+            {
+                string key = "TELEGRAM_ERROR_EX";
+                Logger.LogError(ex, $"{key}: Error sending Telegram notification to Doctor {schedule.DoctorFullName}.");
+                // Optional: fallback to SMS/email here
+            }
+
+        }
+
+        private async Task ApplyNotificationLog(NotificationDataDoctor schedule)
+        {
+
+            // Apply log file will check if the log is exsist first adn update the flag (NotifyFlag) to 2
+            // (SentForDoctor) and update the SentAt date and time.
+            // If no it will insert new recordd
+
+            var targetDate = DateTime.Now.Date.AddDays(1);
+            var loggedUser = 
+                $"Logged Username: {_appState?.LoggedUserName ?? "Unknown"} - Window Username: {Environment.UserName}";
+            // 3. Open database connection to log history
+            using var conn = DatabaseHelper.GetConnection();
+            await conn.OpenAsync();
+
+            // Step 1: Check if record already exists for today
+            using var checkCmd = conn.CreateCommand();
+            checkCmd.CommandText = @"
+                            SELECT COUNT(*) 
+                            FROM DoctorNotificationHistory
+                            WHERE ScheduleId = @ScheduleId 
+                              AND DoctorId = @DoctorId
+                              AND targetDate = @targetDate
+                              AND NotifyFlag = @NotifyFlag;";
+
+            checkCmd.Parameters.AddWithValue("@ScheduleId", schedule.ScheduleAutoId);
+            checkCmd.Parameters.AddWithValue("@DoctorId", schedule.DoctorId);
+            checkCmd.Parameters.AddWithValue("@targetDate", targetDate);
+            checkCmd.Parameters.AddWithValue("@NotifyFlag", 2);
+
+
+            var scalarResult = checkCmd.ExecuteScalar();
+            long existsCount = (scalarResult == null || scalarResult == DBNull.Value) ? 0 : Convert.ToInt64(scalarResult);
+            bool exists = existsCount > 0;
+
+            if (exists)
+            {
+                try
+                {
+                    // Step 2: Update existing record in case something went wrong and record was not updated properly
+                    // example power outage or something else, we will update the record for today  
+                    using var updateCmd = conn.CreateCommand();
+                    updateCmd.CommandText = @"
+                                    UPDATE DoctorNotificationHistory
+                                    SET ProviderType = @ProviderType,
+                                        NotifyFlag = @NotifyFlag,
+                                        NotifyDoctor = @NotifyDoctor,
+                                        SentAt = @SentAt,
+                                        LoggedInUser = @LoggedInUser,
+                                        targetDate = @targetDate
+                                    WHERE ScheduleId = @ScheduleId
+                                      AND DoctorId = @DoctorId
+                                      AND strftime('%Y-%m-%d', LogDate) = strftime('%Y-%m-%d','now');";
+
+                    updateCmd.Parameters.AddWithValue("@ScheduleId", schedule.ScheduleAutoId);
+                    updateCmd.Parameters.AddWithValue("@DoctorId", schedule.DoctorId);
+                    updateCmd.Parameters.AddWithValue("@ProviderType", ProviderType.Telegram.ToString());
+                    updateCmd.Parameters.AddWithValue("@NotifyFlag", (int)NotifyFlag.SentForDoctor);
+                    updateCmd.Parameters.AddWithValue("@NotifyDoctor", 1);
+                    updateCmd.Parameters.AddWithValue("@SentAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+                    updateCmd.Parameters.AddWithValue("@LoggedInUser", loggedUser);
+                    updateCmd.Parameters.AddWithValue("@targetDate", targetDate.ToString("yyyy-MM-dd"));
+
+                    await updateCmd.ExecuteNonQueryAsync();
+                }
+                catch (Exception ex)
+                {
+                    string key = "FAILED_TO_UPDATE_DOCTOR_NOTIFICATION_SETTING_TABLE";
+                    Logger.LogError(ex, $" {key} | Failed to update logging for Dr. {schedule.DoctorFullName} | {this.GetType().Name}");
+                }
+            }
+            else
+            {
+                try
+                {
+                    // Step 3: Insert new record
+                    using var insertCmd = conn.CreateCommand();
+                    insertCmd.CommandText = @"
+                                    INSERT INTO DoctorNotificationHistory
+                                        (ScheduleId, DoctorId, ProviderType, NotifyFlag, NotifyDoctor, SentAt, LogDate, LoggedInUser, targetDate)
+                                    VALUES
+                                        (@ScheduleId, @DoctorId, @ProviderType, @NotifyFlag, @NotifyDoctor, @SentAt, @LogDate, @LoggedInUser, @targetDate);";
+
+                    insertCmd.Parameters.AddWithValue("@ScheduleId", schedule.ScheduleAutoId);
+                    insertCmd.Parameters.AddWithValue("@DoctorId", schedule.DoctorId);
+                    insertCmd.Parameters.AddWithValue("@ProviderType", ProviderType.Telegram.ToString());
+                    insertCmd.Parameters.AddWithValue("@NotifyFlag", (int)NotifyFlag.SentForDoctor);
+                    insertCmd.Parameters.AddWithValue("@NotifyDoctor", 1);
+                    insertCmd.Parameters.AddWithValue("@SentAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+                    insertCmd.Parameters.AddWithValue("@LogDate", DateTime.Now.ToString("yyyy-MM-dd"));
+                    insertCmd.Parameters.AddWithValue("@LoggedInUser", loggedUser);
+                    insertCmd.Parameters.AddWithValue("@targetDate", targetDate.ToString("yyyy-MM-dd"));
+                    
+                    await insertCmd.ExecuteNonQueryAsync();
+                }
+                catch (Exception ex)
+                {
+                    string key = "FAILED_TO_INSERT_DOCTOR_NOTIFICATION_SETTING_TABLE";
+                    Logger.LogError(ex, $" {key} | Failed to insert logging for Dr. {schedule.DoctorFullName} | {this.GetType().Name}");
+                }
             }
         }
     }

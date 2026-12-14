@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Navigation;
+using Syncfusion.UI.Xaml.DataGrid;
 using System.Diagnostics;
 using Windows.System;
 
@@ -77,7 +78,7 @@ namespace LiteClinic.Views
             }
         }
 
-        private void ListView_DoubleTapped(object sender, DoubleTappedRoutedEventArgs e)
+        private void UsersDataGrid_CellDoubleTapped(object sender, GridCellDoubleTappedEventArgs e)
         {
             if (DataContext is UsersViewModel vm && vm.SelectedUser != null)
             {

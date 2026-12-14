@@ -9,6 +9,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using Syncfusion.UI.Xaml.DataGrid;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -62,7 +63,7 @@ namespace LiteClinic.Views
             }
         }
 
-        private void ListView_DoubleTappedPatient(object sender, DoubleTappedRoutedEventArgs e)
+        private void PatientAppointmentDataGrid_CellDoubleTapped(object sender, GridCellDoubleTappedEventArgs e)
         {
             if (DataContext is AppointmentsViewModel vm && vm.SelectedPatient != null)
             {
@@ -81,7 +82,7 @@ namespace LiteClinic.Views
             //}
         }
 
-        private void ListView_DoubleTappedAppointment(object sender, DoubleTappedRoutedEventArgs e)
+        private void AppointmentsDataGrid_CellDoubleTapped(object sender, GridCellDoubleTappedEventArgs e)
         {
             if (DataContext is AppointmentsViewModel vm && vm.SelectedScheduledAppointmentDisplay != null)
             {

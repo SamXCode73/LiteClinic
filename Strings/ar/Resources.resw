@@ -199,6 +199,68 @@
   <data name="PatientAddService" xml:space="preserve">
     <value>إضافة خدمة \ مريض</value>
   </data>
+  <data name="AP_Version112Title.Text" xml:space="preserve">
+  <value>الإصدار 1.0.12.0</value>
+</data>
+<data name="AP_AdvancedFiltering.Text" xml:space="preserve">
+  <value>• إضافة إمكانيات تصفية متقدمة</value>
+</data>
+<data name="AP_AdvancedFilteringDetails1.Text" xml:space="preserve">
+  <value>   - تمت إضافة التصفية المتقدمة للأطباء والمرضى والمواعيد والمستخدمين</value>
+</data>
+<data name="AP_AdvancedFilteringDetails2.Text" xml:space="preserve">
+  <value>   - توفر التصفية طريقة أسرع وأكثر كفاءة للعثور على السجلات ضمن مجموعات البيانات الكبيرة</value>
+</data>
+<data name="AP_LocalizationImprovements.Text" xml:space="preserve">
+  <value>• تحسين دعم تعدد اللغات</value>
+</data>
+<data name="AP_LocalizationImprovementsDetails1.Text" xml:space="preserve">
+  <value>   - تمت إضافة الترجمات المفقودة للغة العربية واللغة الفرنسية</value>
+</data>
+<data name="AP_LocalizationImprovementsDetails2.Text" xml:space="preserve">
+  <value>   - تحسين اتساق التسميات والرسائل وعناصر واجهة المستخدم المترجمة</value>
+</data>
+<data name="AP_DataGridEnhancements.Text" xml:space="preserve">
+  <value>• تحسين تجربة إدارة البيانات</value>
+</data>
+<data name="AP_DataGridEnhancementsDetails.Text" xml:space="preserve">
+  <value>   - استبدال العديد من القوائم بجداول Syncfusion DataGrid المحسنة لتحسين سهولة الاستخدام والتنقل</value>
+</data>
+<data name="AP_MinorFixes112.Text" xml:space="preserve">
+  <value>• إصلاحات وتحسينات طفيفة</value>
+</data>
+  <data name="AP_Version111Title.Text" xml:space="preserve">
+  <value>الإصدار 1.0.11.0</value>
+  <comment>عنوان الإصدار في صفحة المساعدة - عربي</comment>
+</data>
+<data name="AP_DashboardCounters.Text" xml:space="preserve">
+  <value>• تحسين عدادات ملخص لوحة التحكم</value>
+  <comment>صفحة المساعدة للإصدار 1.0.11.0 - عدادات ملخص لوحة التحكم</comment>
+</data>
+<data name="AP_DashboardCountersDetails.Text" xml:space="preserve">
+  <value>   - تعرض لوحة التحكم الآن إجماليات دقيقة للحالات لكل طبيب (يحضر، حضر، فات الموعد)</value>
+  <comment>صفحة المساعدة للإصدار 1.0.11.0 - تفاصيل عدادات لوحة التحكم</comment>
+</data>
+<data name="AP_DoctorCardCounters.Text" xml:space="preserve">
+  <value>• إضافة عدادات الحالات إلى بطاقات الأطباء</value>
+  <comment>صفحة المساعدة للإصدار 1.0.11.0 - عدادات بطاقات الأطباء</comment>
+</data>
+<data name="AP_DoctorCardCountersDetails.Text" xml:space="preserve">
+  <value>   - يتم عرض أعداد المواعيد (يحضر، حضر، فات الموعد) مع ألوان مميزة لكل حالة</value>
+  <comment>صفحة المساعدة للإصدار 1.0.11.0 - تفاصيل عدادات بطاقات الأطباء</comment>
+</data>
+<data name="AP_DoctorSorting.Text" xml:space="preserve">
+  <value>• تحسين ترتيب الأطباء</value>
+  <comment>صفحة المساعدة للإصدار 1.0.11.0 - ترتيب الأطباء</comment>
+</data>
+<data name="AP_DoctorSortingDetails.Text" xml:space="preserve">
+  <value>   - يتم الآن ترتيب الأطباء في تقويم العيادة ودليل الأطباء حسب رقم الطبيب</value>
+  <comment>صفحة المساعدة للإصدار 1.0.11.0 - تفاصيل ترتيب الأطباء</comment>
+</data>
+<data name="AP_MinorFixes111.Text" xml:space="preserve">
+  <value>• إصلاحات وتحسينات طفيفة</value>
+  <comment>صفحة المساعدة للإصدار 1.0.11.0 - إصلاحات طفيفة</comment>
+</data>
   <data name="AP_OverviewTitle.Text" xml:space="preserve">
     <value>نظرة عامة</value>
   </data>
@@ -802,75 +864,78 @@
   <data name="AppP_SearchAppointmentBox.PlaceholderText" xml:space="preserve">
     <value>ابحث عن موعد</value>
   </data>
-  <data name="AppP_PatientAutoIdColumn.Header" xml:space="preserve">
+  <data name="AppP_PatientAutoIdColumn.HeaderText" xml:space="preserve">
     <value>تلقائي</value>
   </data>
-  <data name="AppP_PatientCodeColumn.Header" xml:space="preserve">
+  <data name="AppP_PatientCodeColumn.HeaderText" xml:space="preserve">
     <value>رمز المريض</value>
   </data>
-  <data name="AppP_FullNameColumn.Header" xml:space="preserve">
+  <data name="AppP_FullNameColumn.HeaderText" xml:space="preserve">
     <value>الاسم الكامل</value>
   </data>
-  <data name="AppP_FirstNameColumn.Header" xml:space="preserve">
+  <data name="AppP_FirstNameColumn.HeaderText" xml:space="preserve">
     <value>الاسم الأول</value>
   </data>
-  <data name="AppP_MiddleNameColumn.Header" xml:space="preserve">
+  <data name="AppP_MiddleNameColumn.HeaderText" xml:space="preserve">
     <value>الاسم الأوسط</value>
   </data>
-  <data name="AppP_LastNameColumn.Header" xml:space="preserve">
+  <data name="AppP_LastNameColumn.HeaderText" xml:space="preserve">
     <value>اسم العائلة</value>
   </data>
-  <data name="AppP_MotherNameColumn.Header" xml:space="preserve">
+  <data name="AppP_MotherNameColumn.HeaderText" xml:space="preserve">
     <value>اسم الأم</value>
   </data>
-  <data name="AppP_DOBColumn.Header" xml:space="preserve">
+  <data name="AppP_DOBColumn.HeaderText" xml:space="preserve">
     <value>تاريخ الميلاد</value>
   </data>
-  <data name="AppP_AgeColumn.Header" xml:space="preserve">
+  <data name="AppP_AgeColumn.HeaderText" xml:space="preserve">
     <value>العمر</value>
   </data>
-  <data name="AppP_PatientNameColumn.Header" xml:space="preserve">
+  <data name="AppP_PatientNameColumn.HeaderText" xml:space="preserve">
     <value>اسم المريض</value>
   </data>
-  <data name="AppP_DateColumn.Header" xml:space="preserve">
+  <data name="AppP_DateColumn.HeaderText" xml:space="preserve">
     <value>التاريخ</value>
   </data>
-  <data name="AppP_TimeColumn.Header" xml:space="preserve">
+  <data name="AppP_TimeColumn.HeaderText" xml:space="preserve">
     <value>الوقت</value>
   </data>
-  <data name="AppP_DoctorNameColumn.Header" xml:space="preserve">
+  <data name="AppP_DoctorNameColumn.HeaderText" xml:space="preserve">
     <value>اسم الطبيب</value>
   </data>
-  <data name="AppP_SpecializationColumn.Header" xml:space="preserve">
+  <data name="AppP_SpecializationColumn.HeaderText" xml:space="preserve">
     <value>الاختصاص</value>
   </data>
-  <data name="AppP_AppointmentTypeColumn.Header" xml:space="preserve">
+  <data name="AppP_AppointmentTypeColumn.HeaderText" xml:space="preserve">
     <value>نوع الموعد</value>
   </data>
-  <data name="AppP_DoctorIdColumn.Header" xml:space="preserve">
+  <data name="AppP_DoctorIdColumn.HeaderText" xml:space="preserve">
     <value>معرّف الطبيب</value>
   </data>
-  <data name="AppP_ScheduleIdColumn.Header" xml:space="preserve">
+  <data name="AppP_ScheduleIdColumn.HeaderText" xml:space="preserve">
     <value>تلقائي</value>
   </data>
-  <data name="AppP_AppointmentIdColumn.Header" xml:space="preserve">
+  <data name="AppP_AppointmentIdColumn.HeaderText" xml:space="preserve">
     <value>معرّف الموعد</value>
   </data>
-  <data name="AppP_PatientIdColumn.Header" xml:space="preserve">
+  <data name="AppP_PatientIdColumn.HeaderText" xml:space="preserve">
     <value>معرّف المريض</value>
   </data>
-  <data name="AppP_PatientMotherNameColumn.Header" xml:space="preserve">
+  <data name="AppP_PatientMotherNameColumn.HeaderText" xml:space="preserve">
     <value>اسم الأم</value>
   </data>
-  <data name="AppP_PatientDOBColumn.Header" xml:space="preserve">
+  <data name="AppP_PatientDOBColumn.HeaderText" xml:space="preserve">
     <value>تاريخ الميلاد</value>
   </data>
-  <data name="AppP_IsActiveColumn.Header" xml:space="preserve">
+  <data name="AppP_IsActiveColumn.HeaderText" xml:space="preserve">
     <value>نشط</value>
   </data>
-  <data name="AppP_IsMissedColumn.Header" xml:space="preserve">
+  <data name="AppP_IsMissedColumn.HeaderText" xml:space="preserve">
     <value>تم التغيب</value>
   </data>
+  <data name="AppP_StatusColumn.HeaderText" xml:space="preserve">
+    <value>الحالة</value>
+  </data>  
   <data name="AppP_PatientsTab.Header" xml:space="preserve">
   <value>المرضى</value>
   <comment>Tab header for patients list in Arabic</comment>
@@ -1164,25 +1229,31 @@
   <data name="DrP_AddServiceButton.Content" xml:space="preserve">
     <value>إضافة خدمة</value>
   </data>
-  <data name="DrP_ColumnAuto.Header" xml:space="preserve">
+  <data name="DrP_DoctorIdColumn.HeaderText" xml:space="preserve">
     <value>تلقائي</value>
   </data>
-  <data name="DrP_ColumnDoctorId.Header" xml:space="preserve">
+  <data name="DrP_DoctorCodeColumn.HeaderText" xml:space="preserve">
     <value>رقم الطبيب</value>
   </data>
-  <data name="DrP_ColumnFullName.Header" xml:space="preserve">
+  <data name="DrP_FullNameColumn.HeaderText" xml:space="preserve">
     <value>الاسم الكامل</value>
   </data>
-  <data name="DrP_ColumnSpecialization.Header" xml:space="preserve">
+  <data name="DrP_PhotoColumn.HeaderText" xml:space="preserve">
+    <value>الصورة</value>
+  </data>  
+  <data name="DrP_SpecializationColumn.HeaderText" xml:space="preserve">
     <value>التخصص</value>
   </data>
-  <data name="DrP_ColumnMobilePhone.Header" xml:space="preserve">
+  <data name="DrP_GenderColumn.HeaderText" xml:space="preserve">
+    <value>الجنس</value>
+  </data>  
+  <data name="DrP_MobilePhoneColumn.HeaderText" xml:space="preserve">
     <value>الهاتف المحمول</value>
   </data>
-  <data name="DrP_ColumnLandLinePhone.Header" xml:space="preserve">
+  <data name="DrP_LandLinePhoneColumn.HeaderText" xml:space="preserve">
     <value>الهاتف الأرضي</value>
   </data>
-  <data name="DrP_ColumnActive.Header" xml:space="preserve">
+  <data name="DrP_ActiveColumn.HeaderText" xml:space="preserve">
     <value>نشط</value>
   </data>
   <data name="DrP_Status_LoadedUsers" xml:space="preserve">
@@ -1269,31 +1340,31 @@
   <data name="DrSp_SearchBox.PlaceholderText" xml:space="preserve">
     <value>ابحث عن الخدمة/معرّف الطبيب</value>
   </data>
-  <data name="DrSp_GridHeader_ServiceIdAuto.Header" xml:space="preserve">
-    <value>معرّف الخدمة التلقائي</value>
+  <data name="DrSp_ServiceIdAutoColumn.HeaderText" xml:space="preserve">
+    <value>تلقائي</value>
   </data>
-  <data name="DrSp_GridHeader_DoctorId.Header" xml:space="preserve">
+  <data name="DrSp_DoctorIdColumn.HeaderText" xml:space="preserve">
     <value>معرّف الطبيب</value>
   </data>
-  <data name="DrSp_GridHeader_Code.Header" xml:space="preserve">
+  <data name="DrSp_DoctorCodeColumn.HeaderText" xml:space="preserve">
     <value>الرمز</value>
   </data>
-  <data name="DrSp_GridHeader_ServiceName.Header" xml:space="preserve">
+  <data name="DrSp_ServiceNameColumn.HeaderText" xml:space="preserve">
     <value>اسم الخدمة</value>
   </data>
-  <data name="DrSp_GridHeader_ServiceId.Header" xml:space="preserve">
+  <data name="DrSp_ServiceIdColumn.HeaderText" xml:space="preserve">
     <value>معرّف الخدمة</value>
   </data>
-  <data name="DrSp_GridHeader_Active.Header" xml:space="preserve">
+  <data name="DrSp_ActiveColumn.HeaderText" xml:space="preserve">
     <value>نشط</value>
   </data>
-  <data name="DrSp_GridHeader_EnNotify.Header" xml:space="preserve">
+  <data name="DrSp_NotifyEnColumn.HeaderText" xml:space="preserve">
     <value>إشعار بالإنجليزية</value>
   </data>
-  <data name="DrSp_GridHeader_ArNotify.Header" xml:space="preserve">
+  <data name="DrSp_NotifyArColumn.HeaderText" xml:space="preserve">
     <value>إشعار بالعربية</value>
   </data>
-  <data name="DrSp_GridHeader_FrNotify.Header" xml:space="preserve">
+  <data name="DrSp_NotifyFrColumn.HeaderText" xml:space="preserve">
   <value>إشعار بالفرنسية</value>
 </data>
   <data name="DrSp_Status_DoctorIdServiceRequired" xml:space="preserve">
@@ -1872,79 +1943,82 @@
   <data name="Ppg_AddServiceButton.Content" xml:space="preserve">
     <value>إضافة خدمة</value>
   </data>
-  <data name="Ppg_ColumnAutoId.Header" xml:space="preserve">
-    <value>المعرف التلقائي</value>
+  <data name="Ppg_AutoIdColumn.HeaderText" xml:space="preserve">
+    <value>تلقائي</value>
   </data>
-  <data name="Ppg_ColumnPatientId.Header" xml:space="preserve">
+  <data name="Ppg_PatientIdColumn.HeaderText" xml:space="preserve">
     <value>معرف المريض</value>
   </data>
-  <data name="Ppg_ColumnFirstName.Header" xml:space="preserve">
+<data name="Ppg_PhotoColumn.HeaderText" xml:space="preserve">
+    <value>الصورة</value>
+  </data>  
+  <data name="Ppg_FirstNameColumn.HeaderText" xml:space="preserve">
     <value>الاسم الأول</value>
   </data>
-  <data name="Ppg_ColumnMiddleName.Header" xml:space="preserve">
+  <data name="Ppg_MiddleNameColumn.HeaderText" xml:space="preserve">
     <value>الاسم الأوسط</value>
   </data>
-  <data name="Ppg_ColumnLastName.Header" xml:space="preserve">
+  <data name="Ppg_LastNameColumn.HeaderText" xml:space="preserve">
     <value>اسم العائلة</value>
   </data>
-  <data name="Ppg_ColumnMotherName.Header" xml:space="preserve">
+  <data name="Ppg_MotherNameColumn.HeaderText" xml:space="preserve">
     <value>اسم الأم</value>
   </data>
-  <data name="Ppg_ColumnCivilRecord.Header" xml:space="preserve">
+  <data name="Ppg_CivilRecordColumn.HeaderText" xml:space="preserve">
     <value>السجل المدني</value>
   </data>
-  <data name="Ppg_ColumnGender.Header" xml:space="preserve">
+  <data name="Ppg_GenderColumn.HeaderText" xml:space="preserve">
     <value>الجنس</value>
   </data>
-  <data name="Ppg_ColumnDOB.Header" xml:space="preserve">
+  <data name="Ppg_DobColumn.HeaderText" xml:space="preserve">
     <value>تاريخ الميلاد</value>
   </data>
-  <data name="Ppg_ColumnAge.Header" xml:space="preserve">
+  <data name="Ppg_AgeColumn.HeaderText" xml:space="preserve">
     <value>العمر</value>
   </data>
-  <data name="Ppg_ColumnPhoneNumber.Header" xml:space="preserve">
+  <data name="Ppg_MobilePhoneColumn.HeaderText" xml:space="preserve">
     <value>الهاتف المحمول</value>
   </data>
-  <data name="Ppg_ColumnEmail.Header" xml:space="preserve">
+  <data name="Ppg_EmailColumn.HeaderText" xml:space="preserve">
     <value>البريد الإلكتروني</value>
   </data>
-  <data name="Ppg_ColumnAddress.Header" xml:space="preserve">
+  <data name="Ppg_AddressColumn.HeaderText" xml:space="preserve">
     <value>العنوان</value>
   </data>
-  <data name="Ppg_ColumnCity.Header" xml:space="preserve">
+  <data name="Ppg_CityColumn.HeaderText" xml:space="preserve">
     <value>المدينة</value>
   </data>
-  <data name="Ppg_ColumnGotInsurance.Header" xml:space="preserve">
+  <data name="Ppg_GotInsuranceColumn.HeaderText" xml:space="preserve">
     <value>لديه تأمين</value>
   </data>
-  <data name="Ppg_ColumnInsuranceName.Header" xml:space="preserve">
+  <data name="Ppg_InsuranceNameColumn.HeaderText" xml:space="preserve">
     <value>اسم التأمين</value>
   </data>
-  <data name="Ppg_ColumnInsuranceNumber.Header" xml:space="preserve">
+  <data name="Ppg_InsuranceNumberColumn.HeaderText" xml:space="preserve">
     <value>رقم التأمين</value>
   </data>
-  <data name="Ppg_ColumnGotNSN.Header" xml:space="preserve">
+  <data name="Ppg_GotNSNColumn.HeaderText" xml:space="preserve">
     <value>لديه رقم وطني</value>
   </data>
-  <data name="Ppg_ColumnNSNName.Header" xml:space="preserve">
+  <data name="Ppg_NSNNameColumn.HeaderText" xml:space="preserve">
     <value>اسم الرقم الوطني</value>
   </data>
-  <data name="Ppg_ColumnNSNNumber.Header" xml:space="preserve">
+  <data name="Ppg_NSNNumberColumn.HeaderText" xml:space="preserve">
     <value>الرقم الوطني</value>
   </data>
-  <data name="Ppg_ColumnBloodType.Header" xml:space="preserve">
+  <data name="Ppg_BloodTypeColumn.HeaderText" xml:space="preserve">
     <value>فصيلة الدم</value>
   </data>
-  <data name="Ppg_ColumnAllergies.Header" xml:space="preserve">
+  <data name="Ppg_AllergiesColumn.HeaderText" xml:space="preserve">
     <value>الحساسية</value>
   </data>
-  <data name="Ppg_ColumnMedicalHistory.Header" xml:space="preserve">
+  <data name="Ppg_MedicalHistoryColumn.HeaderText" xml:space="preserve">
     <value>السجل الطبي</value>
   </data>
-  <data name="Ppg_ColumnLanguage.Header" xml:space="preserve">
+  <data name="Ppg_LanguageColumn.HeaderText" xml:space="preserve">
     <value>اللغة</value>
   </data>
-  <data name="Ppg_ColumnActive.Header" xml:space="preserve">
+  <data name="Ppg_ActiveColumn.HeaderText" xml:space="preserve">
     <value>نشط</value>
   </data>
   <data name="Ppg_InfoAddShortcut.Text" xml:space="preserve">
@@ -2214,40 +2288,43 @@
   <data name="SchDp_BackButton.Content" xml:space="preserve">
     <value>العودة إلى صفحة الطبيب</value>
   </data>
-  <data name="SchDp_AutoColumn.Header" xml:space="preserve">
+  <data name="SchDp_AutoColumn.HeaderText" xml:space="preserve">
     <value>تلقائي</value>
   </data>
-  <data name="SchDp_ScheduledIdColumn.Header" xml:space="preserve">
+  <data name="SchDp_ScheduledIdColumn.HeaderText" xml:space="preserve">
     <value>معرّف الجدولة</value>
   </data>
-  <data name="SchDp_DoctorIdColumn.Header" xml:space="preserve">
+  <data name="SchDp_DoctorIdColumn.HeaderText" xml:space="preserve">
     <value>معرّف الطبيب</value>
   </data>
-  <data name="SchDp_DoctorNameColumn.Header" xml:space="preserve">
+  <data name="SchDp_DoctorNameColumn.HeaderText" xml:space="preserve">
     <value>اسم الطبيب</value>
   </data>
-<data name="SchDp_SpecializationColumn.Header" xml:space="preserve">
+<data name="SchDp_SpecializationColumn.HeaderText" xml:space="preserve">
     <value>الاختصاص</value>
 </data>
-  <data name="SchDp_PhoneColumn.Header" xml:space="preserve">
-    <value>ا</value>
+  <data name="SchDp_PhoneColumn.HeaderText" xml:space="preserve">
+    <value>رقم الموبايل</value>
   </data>
-  <data name="SchDp_DayOfWeekColumn.Header" xml:space="preserve">
+  <data name="SchDp_DayOfWeekColumn.HeaderText" xml:space="preserve">
     <value>يوم الأسبوع</value>
   </data>
   <data name="SchDp_TimePickerFrom.Header" xml:space="preserve">
     <value>من:</value>
-</data>
-<data name="SchDp_TimePickerTo.Header" xml:space="preserve">
+  </data>
+  <data name="SchDp_TimePickerTo.Header" xml:space="preserve">
     <value>إلى:</value>
-</data>
-  <data name="SchDp_NotifyColumn.Header" xml:space="preserve">
+  </data>
+  <data name="ScheduleP_TimeColumn.HeaderText" xml:space="preserve">
+    <value>من - إلى</value>
+  </data>
+  <data name="SchDp_NotifyColumn.HeaderText" xml:space="preserve">
     <value>إشعار</value>
   </data>
-  <data name="SchDp_ActiveColumn.Header" xml:space="preserve">
+  <data name="SchDp_ActiveColumn.HeaderText" xml:space="preserve">
     <value>نشط</value>
   </data>
-  <data name="SchDp_WeeksColumn.Header" xml:space="preserve">
+  <data name="SchDp_WeeksColumn.HeaderText" xml:space="preserve">
     <value>أسابيع الشهر</value>
   </data>
   <data name="SchDp_AddLegend.Text" xml:space="preserve">
@@ -2403,31 +2480,31 @@
   <data name="SIDp_SearchBox.PlaceholderText" xml:space="preserve">
     <value>بحث عن الخدمة/معرف المريض</value>
   </data>
-  <data name="SIDp_HeaderServiceIdAuto.Header" xml:space="preserve">
-    <value>معرّف الخدمة التلقائي</value>
+  <data name="SIDp_HeaderServiceIdAuto.HeaderText" xml:space="preserve">
+    <value>تلقائي</value>
   </data>
-  <data name="SIDp_HeaderPatientId.Header" xml:space="preserve">
+  <data name="SIDp_HeaderPatientId.HeaderText" xml:space="preserve">
     <value>رقم المريض</value>
   </data>
-  <data name="SIDp_HeaderCode.Header" xml:space="preserve">
+  <data name="SIDp_HeaderCode.HeaderText" xml:space="preserve">
     <value>الرمز</value>
   </data>
-  <data name="SIDp_HeaderServiceName.Header" xml:space="preserve">
+  <data name="SIDp_HeaderServiceName.HeaderText" xml:space="preserve">
     <value>اسم الخدمة</value>
   </data>
-  <data name="SIDp_HeaderServiceId.Header" xml:space="preserve">
+  <data name="SIDp_HeaderServiceId.HeaderText" xml:space="preserve">
     <value>معرّف الخدمة</value>
   </data>
-  <data name="SIDp_HeaderActive.Header" xml:space="preserve">
+  <data name="SIDp_HeaderActive.HeaderText" xml:space="preserve">
     <value>نشط</value>
   </data>
-  <data name="SIDp_HeaderNotifyEn.Header" xml:space="preserve">
+  <data name="SIDp_HeaderNotifyEn.HeaderText" xml:space="preserve">
     <value>إشعار بالإنجليزية</value>
   </data>
-  <data name="SIDp_HeaderNotifyAr.Header" xml:space="preserve">
+  <data name="SIDp_HeaderNotifyAr.HeaderText" xml:space="preserve">
     <value>إشعار بالعربية</value>
   </data>
-  <data name="SIDp_HeaderNotifyFr.Header" xml:space="preserve">
+  <data name="SIDp_HeaderNotifyFr.HeaderText" xml:space="preserve">
   <value>إشعار بالفرنسية</value>
 </data>
   <data name="SIDp_ApplyPatientServiceButton.ToolTipService.ToolTip" xml:space="preserve">
@@ -2511,6 +2588,15 @@
   <data name="Stp_NotificationsTitle.Text" xml:space="preserve">
     <value>الإشعارات</value>
   </data>
+  <data name="Stp_PatientNotificationsTextBlock.Text" xml:space="preserve">
+  <value>إشعارات المرضى</value>
+</data>
+<data name="Stp_DoctorNotificationsTextBlock.Text" xml:space="preserve">
+  <value>إشعارات الأطباء</value>
+</data>
+<data name="Stp_DeliveryMethodTextBlock.Text" xml:space="preserve">
+  <value>طريقة الإرسال</value>
+</data>
   <data name="Stp_NotifyPatient24hCheckBox.Content" xml:space="preserve">
     <value>إرسال إشعار للمريض قبل 24 ساعة من الموعد</value>
   </data>
@@ -2520,11 +2606,20 @@
   <data name="Stp_NotifyDoctorCheckBox.Content" xml:space="preserve">
     <value>تفعيل إشعارات الطبيب</value>
   </data>
+  <data name="Stp_NotifyDoctorDescriptionTextBlock.Text" xml:space="preserve">
+  <value>إرسال التذكيرات بناءً على يوم الحضور المجدول للطبيب.</value>
+</data>
+<data name="Stp_NotifyDoctorWithPatientsOnlyCheckBox.Content" xml:space="preserve">
+  <value>إرسال التذكيرات فقط للأطباء الذين لديهم مرضى مجدولون</value>
+</data>
+<data name="Stp_NotifyDoctorWithPatientsDescriptionTextBlock.Text" xml:space="preserve">
+  <value>إرسال التذكيرات فقط عندما يكون لدى الطبيب مواعيد مرضى مجدولة، مع تضمين أوقات المواعيد وأسماء المرضى.</value>
+</data>
   <data name="Stp_SendViaTelegramCheckBox.Content" xml:space="preserve">
     <value>إرسال عبر تيليجرام</value>
   </data>
   <data name="Stp_NavigateConfigPageButton.Content" xml:space="preserve">
-    <value>الانتقال إلى صفحة المساعدة في الإعدادات</value>
+    <value>فتح إعدادات الإشعارات</value>
   </data>
   <data name="Stp_BackupTitle.Text" xml:space="preserve">
     <value>نسخ احتياطي</value>
@@ -2613,9 +2708,25 @@
   </data>
 <data name="Stp_CalendarSelectionTitle" xml:space="preserve">
   <value>التقويم</value>
-</data>  
+</data> 
 <data name="Stp_StatusMessageLogFolderOpenFailed" xml:space="preserve">
   <value>فشل في فتح مجلد السجلات</value>
+</data>
+<data name="Stp_ErrorTimerSettingsOutOfRange" xml:space="preserve">
+  <value>يجب أن تكون قيم مؤقتات الإشعارات بين 1 و15 دقيقة. تمت استعادة القيم الافتراضية.</value>
+  <comment>رسالة خطأ تظهر عند إدخال قيم خارج النطاق المسموح به لمؤقتات الإشعارات.</comment>
+</data>
+<data name="Stp_ErrorTimerStartTimesEqual" xml:space="preserve">
+  <value>لا يمكن أن تكون أوقات بدء إشعارات المرضى والأطباء متطابقة. تمت استعادة القيم الافتراضية.</value>
+  <comment>رسالة خطأ تظهر عندما تكون أوقات بدء إشعارات المرضى والأطباء متساوية.</comment>
+</data>
+<data name="Stp_StatusMessageTimerChangesAppliedSuccessfully" xml:space="preserve">
+  <value>تم تطبيق إعدادات مؤقتات الإشعارات بنجاح.</value>
+  <comment>تظهر عند حفظ إعدادات مؤقتات الإشعارات بنجاح.</comment>
+</data>
+<data name="Stp_TimerStatusMessageErrorLogCheck" xml:space="preserve">
+  <value>فشل حفظ إعدادات المؤقتات. يرجى مراجعة سجل الأخطاء.</value>
+  <comment>تظهر عند تعذر حفظ إعدادات المؤقتات.</comment>
 </data>
   <data name="SPNV_Theme.Content" xml:space="preserve">
     <value>السمات</value>
@@ -2743,15 +2854,18 @@
   <data name="UrLp_ExistingRolesLabel.Text" xml:space="preserve">
     <value>قائمة الوظائف أو الصلاحيات</value>
   </data>
-  <data name="UrLp_HeaderId.Text" xml:space="preserve">
+  <data name="UrLp_HeaderId.HeaderText" xml:space="preserve">
     <value>المعرف</value>
   </data>
-  <data name="UrLp_HeaderRoleName.Text" xml:space="preserve">
+  <data name="UrLp_HeaderRoleName.HeaderText" xml:space="preserve">
     <value>الصلاحية / الوظيفة</value>
   </data>
-  <data name="UrLp_HeaderPermissions.Text" xml:space="preserve">
+  <data name="UrLp_HeaderPermissions.HeaderText" xml:space="preserve">
     <value>الصلاحيات</value>
   </data>
+<data name="UrLp_HeaderDeactivated.HeaderText" xml:space="preserve">
+    <value>غير مفعل</value>
+</data>  
   <data name="UrLp_AddShortcut.Text" xml:space="preserve">
     <value>إضافة = F1</value>
   </data>
@@ -2893,37 +3007,37 @@
   <data name="Usrp_AddUserRoleButton.Content" xml:space="preserve">
     <value>إضافة وظيفة / صلاحية جديدة</value>
   </data>
-  <data name="Usrp_Column_Auto.Header" xml:space="preserve">
+  <data name="Usrp_Column_Auto.HeaderText" xml:space="preserve">
     <value>تلقائي</value>
   </data>
-  <data name="Usrp_Column_UserId.Header" xml:space="preserve">
+  <data name="Usrp_Column_UserId.HeaderText" xml:space="preserve">
     <value>معرّف المستخدم</value>
   </data>
-  <data name="Usrp_Column_Username.Header" xml:space="preserve">
+  <data name="Usrp_Column_Username.HeaderText" xml:space="preserve">
     <value>اسم المستخدم</value>
   </data>
-  <data name="Usrp_Column_FullName.Header" xml:space="preserve">
+  <data name="Usrp_Column_FullName.HeaderText" xml:space="preserve">
     <value>الاسم الكامل</value>
   </data>
-  <data name="Usrp_Column_Email.Header" xml:space="preserve">
+  <data name="Usrp_Column_Email.HeaderText" xml:space="preserve">
     <value>البريد الإلكتروني</value>
   </data>
-  <data name="Usrp_Column_PhoneNumber.Header" xml:space="preserve">
+  <data name="Usrp_Column_PhoneNumber.HeaderText" xml:space="preserve">
     <value>الهاتف المحمول</value>
   </data>
-  <data name="Usrp_Column_LandLineNumber.Header" xml:space="preserve">
+  <data name="Usrp_Column_LandLineNumber.HeaderText" xml:space="preserve">
     <value>الهاتف الأرضي</value>
   </data>
-  <data name="Usrp_Column_Language.Header" xml:space="preserve">
+  <data name="Usrp_Column_Language.HeaderText" xml:space="preserve">
     <value>اللغة</value>
   </data>
-  <data name="Usrp_Column_Role.Header" xml:space="preserve">
+  <data name="Usrp_Column_Role.HeaderText" xml:space="preserve">
     <value>الدور</value>
   </data>
-  <data name="Usrp_Column_RoleName.Header" xml:space="preserve">
+  <data name="Usrp_Column_RoleName.HeaderText" xml:space="preserve">
     <value>اسم الدور</value>
   </data>
-  <data name="Usrp_Column_IsActive.Header" xml:space="preserve">
+  <data name="Usrp_Column_IsActive.HeaderText" xml:space="preserve">
     <value>نشط</value>
   </data>
   <data name="Usrp_Cell_IsActiveCheckBox.Content" xml:space="preserve">

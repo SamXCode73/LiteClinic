@@ -435,6 +435,8 @@ namespace LiteClinic.Repository
             Notes,
             PatientAutoId,
             PatientExternalId,
+            FirstName,
+            LastName,
             PatientFullName,
             Email,
             PhoneNumber,
@@ -469,6 +471,8 @@ namespace LiteClinic.Repository
                                     : reader.GetString(reader.GetOrdinal("Notes")),
                         PatientAutoId = reader.GetInt32(reader.GetOrdinal("PatientAutoId")),
                         PatientExternalId = reader.GetString(reader.GetOrdinal("PatientExternalId")),
+                        FirstName = reader.GetString(reader.GetOrdinal("FirstName")),
+                        LastName = reader.GetString(reader.GetOrdinal("LastName")),
                         PatientFullName = reader.GetString(reader.GetOrdinal("PatientFullName")),
                         Email = reader.IsDBNull(reader.GetOrdinal("Email"))
                                     ? string.Empty
@@ -500,6 +504,33 @@ namespace LiteClinic.Repository
 #pragma warning disable CsWinRT1030 // Project does not enable unsafe blocks
             return results;
 #pragma warning restore CsWinRT1030 // Project does not enable unsafe blocks
+        }
+
+        public PatientsModel GetLastPatient()
+        {
+            try
+            {
+                using var conn = DatabaseHelper.GetConnection();
+                using var cmd = conn.CreateCommand();
+                cmd.CommandText = @"SELECT seq FROM sqlite_sequence WHERE name='PatientTable';";
+                using var reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    return new PatientsModel
+                    {
+                        PatientAutoId = reader.IsDBNull(0) ? 0 : reader.GetInt32(0),
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Error retrieving PatientTable.");
+            }
+            finally
+            {
+                DatabaseHelper.CloseConnection();
+            }
+            return new PatientsModel { PatientAutoId = 0 };
         }
 
     }

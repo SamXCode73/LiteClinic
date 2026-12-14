@@ -24,7 +24,7 @@
 		<RunAOTCompilation>false</RunAOTCompilation>
 		<PublishReadyToRun>false</PublishReadyToRun>
 
-		<GenerateAppInstallerFile>False</GenerateAppInstallerFile>
+		<GenerateAppInstallerFile>True</GenerateAppInstallerFile>
 		<AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
 		<AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
 		<AppxAutoIncrementPackageRevision>True</AppxAutoIncrementPackageRevision>
@@ -35,6 +35,7 @@
 		<AppxBundlePlatforms>x86|x64</AppxBundlePlatforms>
 		<PackageCertificateThumbprint>000142B18AC8325621201AFDAF3D4264108CADAF</PackageCertificateThumbprint>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<AppInstallerUri>D:\BIllingWinUI\LiteClinic_NET8_Final\AppPackages\Final Build Sideloaded</AppInstallerUri>
 	</PropertyGroup>
 	<ItemGroup>
 	  <None Remove="Views\BackupPage.xaml" />
@@ -59,16 +60,17 @@
 
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-		<PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.11" />
-		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.11" />
-		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.2705" />
-		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.4.0" />
-		<PackageReference Include="Syncfusion.Chart.WinUI" Version="34.2.5" />
-		<PackageReference Include="Syncfusion.Licensing" Version="34.2.5" />
-		<PackageReference Include="System.Diagnostics.EventLog" Version="10.0.11" />
-		<PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.11" />
-		<PackageReference Include="System.Text.Json" Version="10.0.11" />
-		<PackageReference Include="Telegram.Bot" Version="22.10.3" />
+		<PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
+		<PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
+		<PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+		<PackageReference Include="Syncfusion.Chart.WinUI" Version="35.1.42" />
+		<PackageReference Include="Syncfusion.Grid.WinUI" Version="35.1.37" />
+		<PackageReference Include="Syncfusion.Licensing" Version="35.1.42" />
+		<PackageReference Include="System.Diagnostics.EventLog" Version="10.0.14" />
+		<PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.14" />
+		<PackageReference Include="System.Text.Json" Version="10.0.16" />
+		<PackageReference Include="Telegram.Bot" Version="22.10.5.2" />
 	</ItemGroup>
 
 	<ItemGroup>

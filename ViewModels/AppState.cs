@@ -124,6 +124,12 @@ namespace LiteClinic.ViewModels
             set { _notifyDoctor = value; OnPropertyChanged(nameof(NotifyDoctor)); }
         }
 
+        private bool _notifyDoctorWithPatientsOnly;
+        public bool NotifyDoctorWithPatientsOnly
+        {
+            get => _notifyDoctorWithPatientsOnly;
+            set { _notifyDoctorWithPatientsOnly = value; OnPropertyChanged(nameof(NotifyDoctorWithPatientsOnly)); }
+        }
 
         // === Private backing fields ===
 
@@ -294,9 +300,6 @@ namespace LiteClinic.ViewModels
             set { _statusColor = value; OnPropertyChanged(nameof(StatusColor)); }
         }
 
-        //-----------------------
-        // Popup WIth an Height
-        //-----------------------
         private double _popupActualWidth;
         public double PopupActualWidth
         {
@@ -321,6 +324,66 @@ namespace LiteClinic.ViewModels
                 {
                     _popupActualHeight = value;
                     OnPropertyChanged(nameof(PopupActualHeight));
+                }
+            }
+        }
+
+        //-----------------------
+        // Notification Timers
+        //-----------------------
+
+        private int _patientNotificationStartDelayMinutes;
+        public int PatientNotificationStartDelayMinutes
+        {
+            get => _patientNotificationStartDelayMinutes;
+            set
+            {
+                if (_patientNotificationStartDelayMinutes != value)
+                {
+                    _patientNotificationStartDelayMinutes = value;
+                    OnPropertyChanged(nameof(PatientNotificationStartDelayMinutes));
+                }
+            }
+        }
+
+        private int _doctorNotificationStartDelayMinutes;
+        public int DoctorNotificationStartDelayMinutes
+        {
+            get => _doctorNotificationStartDelayMinutes;
+            set
+            {
+                if (_doctorNotificationStartDelayMinutes != value)
+                {
+                    _doctorNotificationStartDelayMinutes = value;
+                    OnPropertyChanged(nameof(DoctorNotificationStartDelayMinutes));
+                }
+            }
+        }
+
+        private int _patientNotificationIntervalMinutes;
+        public int PatientNotificationIntervalMinutes
+        {
+            get => _patientNotificationIntervalMinutes;
+            set
+            {
+                if (_patientNotificationIntervalMinutes != value)
+                {
+                    _patientNotificationIntervalMinutes = value;
+                    OnPropertyChanged(nameof(PatientNotificationIntervalMinutes));
+                }
+            }
+        }
+
+        private int _doctorNotificationIntervalMinutes;
+        public int DoctorNotificationIntervalMinutes
+        {
+            get => _doctorNotificationIntervalMinutes;
+            set
+            {
+                if (_doctorNotificationIntervalMinutes != value)
+                {
+                    _doctorNotificationIntervalMinutes = value;
+                    OnPropertyChanged(nameof(DoctorNotificationIntervalMinutes));
                 }
             }
         }

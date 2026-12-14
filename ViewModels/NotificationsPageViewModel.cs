@@ -32,6 +32,8 @@ namespace LiteClinic.ViewModels
 
         public ICommand NavigateToConfigPageCommand { get; }
         public IAsyncRelayCommand? ApplyNotificationsCommand { get; }
+        public IAsyncRelayCommand? ApplyTimerNotificationsCommand { get; }
+        public IAsyncRelayCommand? ApplyTimerDefaultNotificationsCommand { get; }
 
         public NotificationsPageViewModel() 
         {
@@ -51,6 +53,8 @@ namespace LiteClinic.ViewModels
                     OnPropertyChanged(nameof(NotifyPatient2h));
                 if (e.PropertyName == nameof(AppState.NotifyDoctor))
                     OnPropertyChanged(nameof(NotifyDoctor));
+                if(e.PropertyName == nameof(AppState.NotifyDoctorWithPatientsOnly))
+                    OnPropertyChanged(nameof(NotifyDoctorWithPatientsOnly));
                 if (e.PropertyName == nameof(AppState.SendViaTelegram))
                     OnPropertyChanged(nameof(SendViaTelegram));
 
@@ -61,10 +65,24 @@ namespace LiteClinic.ViewModels
                     OnPropertyChanged(nameof(CanManageSettingsMenu));
                 if (e.PropertyName == nameof(AppState.CanViewSettingsMenu))
                     OnPropertyChanged(nameof(CanViewSettingsMenu));
+
+                // Timer interval
+
+                if (e.PropertyName == nameof(AppState.PatientNotificationStartDelayMinutes))
+                    OnPropertyChanged(nameof(PatientNotificationStartDelayMinutes));
+                if (e.PropertyName == nameof(AppState.PatientNotificationIntervalMinutes))
+                    OnPropertyChanged(nameof(PatientNotificationIntervalMinutes));
+                if (e.PropertyName == nameof(AppState.DoctorNotificationStartDelayMinutes))
+                    OnPropertyChanged(nameof(DoctorNotificationStartDelayMinutes));
+                if (e.PropertyName == nameof(AppState.DoctorNotificationIntervalMinutes))
+                    OnPropertyChanged(nameof(DoctorNotificationIntervalMinutes));
+
             };
 
             NavigateToConfigPageCommand = new RelayCommand(NavigateToConfigPage);
             ApplyNotificationsCommand = new AsyncRelayCommand(UpdateNotificationSettingsAsync);
+            ApplyTimerNotificationsCommand = new AsyncRelayCommand(UpdateTimerNotificationSettingsAsync);
+            ApplyTimerDefaultNotificationsCommand = new AsyncRelayCommand(UpdateDefaultTimerNotificationSettingsAsync);
 
         }
 
@@ -213,6 +231,7 @@ namespace LiteClinic.ViewModels
                         NotifyPatient24h = false;
                         NotifyPatient2h = false;
                         NotifyDoctor = false;
+                        NotifyDoctorWithPatientsOnly = false;
 
                         // Reset the local Setting too
                         if (ApplicationData.Current?.LocalSettings?.Values != null)
@@ -220,46 +239,132 @@ namespace LiteClinic.ViewModels
                             ApplicationData.Current.LocalSettings.Values["NotifyPatient24h"] = false;
                             ApplicationData.Current.LocalSettings.Values["NotifyPatient2h"] = false;
                             ApplicationData.Current.LocalSettings.Values["NotifyDoctor"] = false;
+                            ApplicationData.Current.LocalSettings.Values["NotifyDoctorWithPatientsOnly"] = false;
                         }
                     }
                 }
             }
         }
 
+        private bool _notifyDoctorWithPatientsOnly = App.GlobalState.NotifyDoctorWithPatientsOnly;
+
+        public bool NotifyDoctorWithPatientsOnly
+        {
+            get => _notifyDoctorWithPatientsOnly;
+            set
+            {
+                if (_notifyDoctorWithPatientsOnly != value)
+                {
+                    _notifyDoctorWithPatientsOnly = value;
+                    App.GlobalState.NotifyDoctorWithPatientsOnly = value;
+                    //_ = UpdateNotificationSettingsAsync();
+                    if (ApplicationData.Current != null && ApplicationData.Current.LocalSettings != null && ApplicationData.Current.LocalSettings.Values != null)
+                    {
+                        ApplicationData.Current.LocalSettings.Values["NotifyDoctorWithPatientsOnly"] = value;
+                    }
+                    OnPropertyChanged(nameof(NotifyDoctorWithPatientsOnly));
+                }
+            }
+        }
+
+        //---------------------------------------
+        // Notification Timer Settings (Minutes)
+        //---------------------------------------
+
+        // Patient Notification Startup Delay
+        private int _patientNotificationStartDelayMinutes =
+            App.GlobalState.PatientNotificationStartDelayMinutes;
+
+        public int PatientNotificationStartDelayMinutes
+        {
+            get => _patientNotificationStartDelayMinutes;
+            set
+            {
+                if (_patientNotificationStartDelayMinutes != value)
+                {
+                    _patientNotificationStartDelayMinutes = value;
+
+                    App.GlobalState.PatientNotificationStartDelayMinutes = value;
+
+                    ApplicationData.Current.LocalSettings.Values[
+                        "PatientNotificationStartDelayMinutes"] = value;
+
+                    OnPropertyChanged(nameof(PatientNotificationStartDelayMinutes));
+                }
+            }
+        }
+
+        // Patient Notification Repeat Interval
+        private int _patientNotificationIntervalMinutes =
+            App.GlobalState.PatientNotificationIntervalMinutes;
+
+        public int PatientNotificationIntervalMinutes
+        {
+            get => _patientNotificationIntervalMinutes;
+            set
+            {
+                if (_patientNotificationIntervalMinutes != value)
+                {
+                    _patientNotificationIntervalMinutes = value;
+
+                    App.GlobalState.PatientNotificationIntervalMinutes = value;
+
+                    ApplicationData.Current.LocalSettings.Values[
+                        "PatientNotificationIntervalMinutes"] = value;
+
+                    OnPropertyChanged(nameof(PatientNotificationIntervalMinutes));
+                }
+            }
+        }
+
+        // Doctor Notification Startup Delay
+        private int _doctorNotificationStartDelayMinutes =
+            App.GlobalState.DoctorNotificationStartDelayMinutes;
+
+        public int DoctorNotificationStartDelayMinutes
+        {
+            get => _doctorNotificationStartDelayMinutes;
+            set
+            {
+                if (_doctorNotificationStartDelayMinutes != value)
+                {
+                    _doctorNotificationStartDelayMinutes = value;
+
+                    App.GlobalState.DoctorNotificationStartDelayMinutes = value;
+
+                    ApplicationData.Current.LocalSettings.Values[
+                        "DoctorNotificationStartDelayMinutes"] = value;
+
+                    OnPropertyChanged(nameof(DoctorNotificationStartDelayMinutes));
+                }
+            }
+        }
+
+        // Doctor Notification Repeat Interval
+        private int _doctorNotificationIntervalMinutes =
+            App.GlobalState.DoctorNotificationIntervalMinutes;
+
+        public int DoctorNotificationIntervalMinutes
+        {
+            get => _doctorNotificationIntervalMinutes;
+            set
+            {
+                if (_doctorNotificationIntervalMinutes != value)
+                {
+                    _doctorNotificationIntervalMinutes = value;
+
+                    App.GlobalState.DoctorNotificationIntervalMinutes = value;
+
+                    ApplicationData.Current.LocalSettings.Values[
+                        "DoctorNotificationIntervalMinutes"] = value;
+
+                    OnPropertyChanged(nameof(DoctorNotificationIntervalMinutes));
+                }
+            }
+        }
+
         public bool AreNotificationsEnabled => SendViaTelegram;
 
-        //private async Task UpdateNotificationSettingsAsync()
-        //{
-        //    try
-        //    {
-        //        await Task.Delay(500); // slight delay to ensure AppState is updated and DB
-        //        await SettingsRepository.UpdateNotificationSettingsAsync(
-        //            SendViaTelegram,
-        //            NotifyPatient24h,
-        //            NotifyPatient2h,
-        //            NotifyDoctor
-        //        );
-
-        //        App.GlobalState.NotifyDoctor = NotifyDoctor;
-        //        App.GlobalState.NotifyPatient2h = NotifyPatient2h;
-        //        App.GlobalState.NotifyPatient24h = NotifyPatient24h;
-        //        App.GlobalState.SendViaTelegram = SendViaTelegram;
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        StatusMessage = _loader.GetString("ErrorUpdatingNotificationSettings");
-        //        StatusColor = new SolidColorBrush(Colors.Red);
-        //        // Log the exception if needed
-
-        //        const string errorTag = "[ERR_NOTIFICATION_UPDATE]";
-        //        Logger.LogError(ex, $"{errorTag} Error updating notification settings. UserId={App.GlobalState.LoggedUserId}");
-
-        //        App.GlobalState.StatusColor = StatusColor = new SolidColorBrush(Colors.Red);
-        //        App.GlobalState.StatusMessage = StatusMessage = string.Format(
-        //            _loader.GetString("Stp_StatusMessageErrorLogCheck"),
-        //            errorTag);
-        //    }
-        //}
 
 
         private async Task UpdateNotificationSettingsAsync()
@@ -277,6 +382,7 @@ namespace LiteClinic.ViewModels
                     NotifyPatient24h,
                     NotifyPatient2h,
                     NotifyDoctor,
+                    NotifyDoctorWithPatientsOnly,
                     Models.Enums.ProviderType.Telegram
                 );
 
@@ -303,8 +409,8 @@ namespace LiteClinic.ViewModels
             catch (Exception ex)
             {
                 // Localized error message
-                StatusMessage = _loader.GetString("Stp_ErrorUpdatingNotificationSettings");
-                StatusColor = new SolidColorBrush(Colors.Red);
+                //StatusMessage = _loader.GetString("Stp_ErrorUpdatingNotificationSettings");
+                //StatusColor = new SolidColorBrush(Colors.Red);
 
                 const string errorTag = "[ERR_NOTIFICATION_UPDATE]";
                 Logger.LogError(ex, $"{errorTag} Error updating notification settings. UserId={App.GlobalState.LoggedUserId}");
@@ -317,6 +423,146 @@ namespace LiteClinic.ViewModels
             }
         }
 
+        private async Task UpdateTimerNotificationSettingsAsync()
+        {
+            try
+            {
+                //Validate all timer with specifice minutes values are greater than 0  min andd les than 16 min
+                if (PatientNotificationStartDelayMinutes < 1 || PatientNotificationStartDelayMinutes > 15 ||
+                    PatientNotificationIntervalMinutes < 1 || PatientNotificationIntervalMinutes > 15 ||
+                    DoctorNotificationStartDelayMinutes < 1 || DoctorNotificationStartDelayMinutes > 15 ||
+                    DoctorNotificationIntervalMinutes < 1 || DoctorNotificationIntervalMinutes > 15)
+                {
+
+                    App.GlobalState.StatusColor = StatusColor = new SolidColorBrush(Colors.Red);
+                    App.GlobalState.StatusMessage = StatusMessage = _loader.GetString("Stp_ErrorTimerSettingsOutOfRange");
+
+                    PatientNotificationStartDelayMinutes = App.GlobalState.PatientNotificationStartDelayMinutes =3;
+                    PatientNotificationIntervalMinutes = App.GlobalState.PatientNotificationIntervalMinutes = 9;
+                    DoctorNotificationStartDelayMinutes = App.GlobalState.DoctorNotificationStartDelayMinutes = 5;
+                    DoctorNotificationIntervalMinutes = App.GlobalState.DoctorNotificationIntervalMinutes = 9;
+
+                    await Task.Delay(3000, _cts.Token);
+                    App.GlobalState.StatusColor = StatusColor = new SolidColorBrush(Colors.Black);
+                    App.GlobalState.StatusMessage = StatusMessage = string.Empty;
+
+                    return;
+                }
+
+                // Validate Start time between Paytient nd Doctor will not be equal time
+                if (PatientNotificationStartDelayMinutes == DoctorNotificationStartDelayMinutes)
+                {
+                    //StatusMessage = _loader.GetString("Stp_ErrorTimerStartTimesEqual");
+                    //StatusColor = new SolidColorBrush(Colors.Red);
+
+                    App.GlobalState.StatusColor = StatusColor = new SolidColorBrush(Colors.Red);
+                    App.GlobalState.StatusMessage = StatusMessage = _loader.GetString("Stp_ErrorTimerStartTimesEqual");
+
+                    // Restore Defautl values
+                    PatientNotificationStartDelayMinutes = App.GlobalState.PatientNotificationStartDelayMinutes = 3;
+                    PatientNotificationIntervalMinutes = App.GlobalState.PatientNotificationIntervalMinutes = 9;
+                    DoctorNotificationStartDelayMinutes = App.GlobalState.DoctorNotificationStartDelayMinutes = 5;
+                    DoctorNotificationIntervalMinutes = App.GlobalState.DoctorNotificationIntervalMinutes = 9;
+
+                    await Task.Delay(3000, _cts.Token);
+                    App.GlobalState.StatusColor = StatusColor = new SolidColorBrush(Colors.Black);
+                    App.GlobalState.StatusMessage = StatusMessage = string.Empty;
+
+                    return;
+                }
+
+                // Show "please wait" status
+                App.GlobalState.StatusColor = StatusColor = new SolidColorBrush(Colors.DarkOrange);
+                App.GlobalState.StatusMessage = StatusMessage = _loader.GetString("Stp_StatusMessageApplyingChanges");
+
+                await Task.Delay(1000); // slight delay to ensure AppState is updated and DB
+
+                await SettingsRepository.UpdateTimerNotificationSettingsAsync(
+                    PatientNotificationStartDelayMinutes,
+                    PatientNotificationIntervalMinutes,
+                    DoctorNotificationStartDelayMinutes,
+                    DoctorNotificationIntervalMinutes
+                );
+
+                // Sync global state
+                PatientNotificationStartDelayMinutes = App.GlobalState.PatientNotificationStartDelayMinutes;
+                PatientNotificationIntervalMinutes = App.GlobalState.PatientNotificationIntervalMinutes;
+                DoctorNotificationStartDelayMinutes = App.GlobalState.DoctorNotificationStartDelayMinutes;
+                DoctorNotificationIntervalMinutes = App.GlobalState.DoctorNotificationIntervalMinutes;
+
+                // Success message
+                App.GlobalState.StatusColor = StatusColor = new SolidColorBrush(Colors.Teal);
+                App.GlobalState.StatusMessage = StatusMessage = _loader.GetString("Stp_StatusMessageTimerChangesAppliedSuccessfully");
+
+                // Reset back to neutral after delay
+                await Task.Delay(2000, _cts.Token);
+                App.GlobalState.StatusColor = StatusColor = new SolidColorBrush(Colors.Black);
+                App.GlobalState.StatusMessage = StatusMessage = string.Empty;
+            }
+            catch (TaskCanceledException)
+            {
+                // Ignore cancellation
+                return;
+            }
+            catch (Exception ex)
+            {
+
+                const string errorTag = "[ERR_TIMER_NOTIFICATION_UPDATE]";
+                Logger.LogError(ex, $"{errorTag} Error updating timer notification settings. UserId={App.GlobalState.LoggedUserId} - {GetType().Name}");
+
+                App.GlobalState.StatusColor = StatusColor = new SolidColorBrush(Colors.Red);
+                App.GlobalState.StatusMessage = StatusMessage = string.Format(
+                    _loader.GetString("Stp_TimerStatusMessageErrorLogCheck"),
+                    errorTag
+                );
+            }
+
+        }
+
+
+        private async Task UpdateDefaultTimerNotificationSettingsAsync()
+        {
+            try
+            {
+                // Show "please wait" status
+                App.GlobalState.StatusColor = StatusColor = new SolidColorBrush(Colors.DarkOrange);
+                App.GlobalState.StatusMessage = StatusMessage = _loader.GetString("Stp_StatusMessageApplyingChanges");
+
+                await Task.Delay(1000); // slight delay to ensure AppState is updated and DB
+                await SettingsRepository.UpdateDefaultTimerNotificationSettingsAsync();
+                // Sync global state
+                PatientNotificationStartDelayMinutes = App.GlobalState.PatientNotificationStartDelayMinutes = 3;
+                PatientNotificationIntervalMinutes = App.GlobalState.PatientNotificationIntervalMinutes = 9;
+                DoctorNotificationStartDelayMinutes = App.GlobalState.DoctorNotificationStartDelayMinutes = 5;
+                DoctorNotificationIntervalMinutes = App.GlobalState.DoctorNotificationIntervalMinutes = 9;
+                // Success message
+                App.GlobalState.StatusColor = StatusColor = new SolidColorBrush(Colors.Teal);
+                App.GlobalState.StatusMessage = StatusMessage = _loader.GetString("Stp_StatusMessageTimerChangesAppliedSuccessfully");
+                // Reset back to neutral after delay
+                await Task.Delay(2000, _cts.Token);
+                App.GlobalState.StatusColor = StatusColor = new SolidColorBrush(Colors.Black);
+                App.GlobalState.StatusMessage = StatusMessage = string.Empty;
+            }
+            catch (TaskCanceledException)
+            {
+                // Ignore cancellation
+                return;
+            }
+            catch (Exception ex)
+            {
+                // Localized error message
+                //StatusMessage = _loader.GetString("Stp_ErrorUpdatingTimerNotificationSettings");
+                //StatusColor = new SolidColorBrush(Colors.Red);
+
+                const string errorTag = "[ERR_TIMER_NOTIFICATION_UPDATE]";
+                Logger.LogError(ex, $"{errorTag} Error updating timer notification settings. UserId={App.GlobalState.LoggedUserId} - {GetType().Name}");
+                App.GlobalState.StatusColor = StatusColor = new SolidColorBrush(Colors.Red);
+                App.GlobalState.StatusMessage = StatusMessage = string.Format(
+                    _loader.GetString("Stp_TimerStatusMessageErrorLogCheck"),
+                    errorTag
+                );
+            }
+        }
 
         private void NavigateToConfigPage()
         {

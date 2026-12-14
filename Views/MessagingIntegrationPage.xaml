@@ -202,7 +202,7 @@
                             <!-- Sensitive token warning -->
                             <TextBlock x:Uid="MiP_TelegramTokenWarning"
                                        Text="⚠️ Your Telegram bot token is sensitive. Keep it private and do not share."
-                                       Foreground="IndianRed"
+                                       Foreground="Red"
                                        FontSize="18"
                                        FontWeight="Bold"
                                        Margin="15"

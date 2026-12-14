@@ -55,80 +55,32 @@ UpdatedBy FROM UserTable;";
             return users;
         }
 
-        //public List<UserWithRole> GetAllUsersForAuthentication()
-        //{
-        //    var users = new List<UserWithRole>();
-        //    try
-        //    {
-        //        using var conn = DatabaseHelper.GetConnection();
-        //        conn.Open();
-        //        using var cmd = conn.CreateCommand();
-        //        cmd.CommandText = @"
-        //    SELECT 
-        //        UserAutoId,
-        //        Username,
-        //        PasswordHash,
-        //        RoleId,
-        //        FullName,
-        //        Email,
-        //        RoleName,
-        //        CanManageUsers,
-        //        CanAccessDashboard,
-        //        CanViewAppointments,
-        //        CanEditRecords,
-        //        IsDeactivated,
-        //        CanManageReports,
-        //        CanViewReports,
-        //        CanManageSettings,
-        //        CanViewSettings,
-        //        CanManageRecords,
-        //        CanManageDoctors
-        //    FROM UserWithRolesView;
-        //";
-
-        //        using var reader = cmd.ExecuteReader();
-        //        while (reader.Read())
-        //        {
-        //            var user = new UserModel
-        //            {
-        //                UserAutoId = reader.IsDBNull(0) ? 0 : reader.GetInt32(0),
-        //                Username = reader.IsDBNull(1) ? null : reader.GetString(1),
-        //                PasswordHash = reader.IsDBNull(2) ? null : reader.GetString(2),
-        //                RoleId = reader.IsDBNull(3) ? 0 : reader.GetInt32(3),
-        //                FullName = reader.IsDBNull(4) ? null : reader.GetString(4),
-        //                Email = reader.IsDBNull(5) ? null : reader.GetString(5)
-        //            };
-
-        //            var role = new RoleModel
-        //            {
-        //                RoleId = user.RoleId,
-        //                RoleName = reader.IsDBNull(6) ? null : reader.GetString(6),
-        //                CanManageUsers = !reader.IsDBNull(7) && reader.GetInt32(7) == 1,
-        //                CanAccessDashboard = !reader.IsDBNull(8) && reader.GetInt32(8) == 1,
-        //                CanViewAppointments = !reader.IsDBNull(9) && reader.GetInt32(9) == 1,
-        //                CanEditRecords = !reader.IsDBNull(10) && reader.GetInt32(10) == 1,
-        //                IsDeactivated = !reader.IsDBNull(11) && reader.GetInt32(11) == 1,
-        //                CanManageReports = !reader.IsDBNull(12) && reader.GetInt32(12) == 1,
-        //                CanViewReports = !reader.IsDBNull(13) && reader.GetInt32(13) == 1,
-        //                CanManageSettings = !reader.IsDBNull(14) && reader.GetInt32(14) == 1,
-        //                CanViewSettings = !reader.IsDBNull(15) && reader.GetInt32(15) == 1,
-        //                CanManageRecords = !reader.IsDBNull(16) && reader.GetInt32(16) == 1,
-        //                CanManageDoctors = !reader.IsDBNull(17) && reader.GetInt32(17) == 1
-        //            };
-
-        //            users.Add(new UserWithRole { User = user, Role = role });
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Logger.LogError(ex, "Error retrieving users with roles from the database.");
-        //    }
-        //    finally
-        //    {
-        //        DatabaseHelper.CloseConnection();
-        //    }
-        //    return users;
-        //}
+        public UserModel GetLastUser()
+        {
+            try
+            {
+                using var conn = DatabaseHelper.GetConnection();
+                using var cmd = conn.CreateCommand();
+                cmd.CommandText = @"SELECT seq FROM sqlite_sequence WHERE name='UserTable';";
+                using var reader = cmd.ExecuteReader();
+                if (reader.Read())
+                {
+                    return new UserModel
+                    {
+                        UserAutoId = reader.IsDBNull(0) ? 0 : reader.GetInt32(0),
+                    };
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "Error retrieving Users.");
+            }
+            finally
+            {
+                DatabaseHelper.CloseConnection();
+            }
+            return new UserModel { UserAutoId = 0 };
+        }
 
         public async Task<List<UserWithRole>> GetAllUsersForAuthenticationAsync()
         {
@@ -470,6 +422,8 @@ UpdatedBy FROM UserTable;";
 
             return usersWithRoles;
         }
+
+
 
     }
 }

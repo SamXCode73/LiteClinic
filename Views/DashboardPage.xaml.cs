@@ -38,7 +38,7 @@ namespace LiteClinic.Views
         public DashboardViewModel ViewModel { get; set; }
         //private DispatcherTimer _dotTimer;
         //private int _dotCount = 0;
-
+        private CancellationTokenSource _cts = new();
         public DashboardPage()
         {
             InitializeComponent();
@@ -48,14 +48,6 @@ namespace LiteClinic.Views
             {
                 await ViewModel.InitializeAsync();
             };
-            //_dotTimer = new DispatcherTimer();
-            //_dotTimer.Interval = TimeSpan.FromMilliseconds(500);
-            //_dotTimer.Tick += (s, e) =>
-            //{
-            //    // Update the animated dots
-            //    _dotCount = (_dotCount + 1) % 4; // Cycle through 0, 1, 2, 3
-            //    DotsText.Text = new string('.', _dotCount);
-            //};
 
         }
 
@@ -67,6 +59,7 @@ namespace LiteClinic.Views
             {
                 vm.OnNavigatedFrom();
             }
+            //ShowStatus();
         }
 
         private async void ShowStatus()
@@ -86,14 +79,13 @@ namespace LiteClinic.Views
             if (sender is FrameworkElement fe && fe.DataContext is DoctorWeeklySummary doctor)
             {
                 ViewModel.IsLoadingPatients = true;
-                //_dotTimer.Start();
+
                 ViewModel.StartDots();   // Start the dot animation
 
                 await ChangePatientStatus(doctor);
-                //_dotTimer.Stop();
+
                 ViewModel.StopDots(); // Stop the dot animation
-                //_dotCount = 0; // Reset the dot count
-                //DotsText.Text = string.Empty; // Clear the dots
+
                 ViewModel.IsLoadingPatients = false;
 
             }
@@ -101,36 +93,54 @@ namespace LiteClinic.Views
 
         private async Task ChangePatientStatus(DoctorWeeklySummary doctor)
         {
-            if (DataContext is DashboardViewModel vm)
+            try
             {
-
-
-                vm.SelectedDoctorName = string.Empty;
-
-                vm.SelectedDoctorSpecialty = string.Empty;
-               
-                vm.SelectedDoctorId = doctor.DoctorId;
-                vm.SelectedDoctorDate = doctor.AppointmentDate;
-
-                //vm.IsListVisible = false;
-                //PatienFilterInDashBoard.Visibility = Visibility.Collapsed;
-                await vm.FilterAppointmentsByDoctor(doctor.DoctorId, doctor.AppointmentDate);
-                
-                vm.SelectedDoctorName = doctor.DoctorName;
-
-                //PatienFilterInDashBoard.Visibility = Visibility.Visible;
-                vm.SelectedDoctorSpecialty = doctor.DoctorSpecialty;
-                if (vm.IsListVisible)
+                if (DataContext is DashboardViewModel vm)
                 {
-                    return;
-                }
-                else
-                {
-                    vm.IsListVisible = true;
-                }
 
+
+                    vm.SelectedDoctorName = string.Empty;
+
+                    vm.SelectedDoctorSpecialty = string.Empty;
+
+                    vm.SelectedDoctorId = doctor.DoctorId;
+                    vm.SelectedDoctorDate = doctor.AppointmentDate;
+
+                    // Optional: Small delay to ensure UI updates before filtering
+                    await Task.Delay(500, _cts.Token);
+                   
+                    // For UI update, reset the metrics before recalculating
+
+                    await vm.FilterAppointmentsByDoctor(doctor.DoctorId, doctor.AppointmentDate);
+
+                    // Optional: Small delay to ensure UI updates before filtering
+                    await Task.Delay(500, _cts.Token);
+
+                    //await vm.CalculateSummaryMetricsByDoctor(doctor.DoctorId, doctor.AppointmentDate);
+
+                    vm.SelectedDoctorName = doctor.DoctorName;
+
+                    vm.SelectedDoctorSpecialty = doctor.DoctorSpecialty;
+                    if (vm.IsListVisible)
+                    {
+                        return;
+                    }
+                    else
+                    {
+                        vm.IsListVisible = true;                    
+                    }
+                }
+            }
+            catch (TaskCanceledException)
+            {
+                Logger.LogInfo($"{this.GetType().Name} - Filter service task was canceled.");
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, $"Unexpected error in {this.GetType().Name} Filters service.");
             }
         }
+        
 
         private async void RadioButton_Tapped(object sender, RoutedEventArgs e)
         {
@@ -140,27 +150,32 @@ namespace LiteClinic.Views
                 {
                     vm.IsLoadingPatients = true;
                     vm.SelectedDisplayPatient = patient; // Needed to get selected Patient
-                    //_dotTimer.Start(); 
+
                     vm.StartDots();   // Start the dot animation
+                    //vm.IsTotalVisible = false;
                     await vm.SetAppointmentStatus();
 
                     // Refresh the patient list to reflect changes
                     //await vm.LoadDisplayAppointmentsAsync();
 
-                    if (vm.IsListVisible) vm.IsListVisible = false;
+                    if (vm.IsListVisible)
+                    {
+                        vm.IsListVisible = false;
+
+                    }
+
                     await vm.FilterAppointmentsByDoctor(vm.SelectedDoctorId, vm.SelectedDoctorDate);
+
+                    //await vm.CalculateSummaryMetricsByDoctor(vm.SelectedDoctorId, vm.SelectedDoctorDate);
+
                     vm.IsListVisible = true;
-                    //_dotTimer.Stop(); 
+                    //vm.IsTotalVisible = true;
+
                     vm.StopDots();
-                    // Stop the dot animation
-                    //_dotCount = 0; // Reset the dot count
-                    //DotsText.Text = string.Empty; // Clear the dots
                     vm.IsLoadingPatients = false;
-                    
 
-                    //   TODO:Recalculate the Summery in the DashBoardPage
-
-
+                    //vm.LoadGroupedSummaries();
+                    //await vm.RefreshDashboardAsync();                    
                 }
             }
         }

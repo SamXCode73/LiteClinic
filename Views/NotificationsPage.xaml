@@ -11,61 +11,363 @@
     d:DataContext="{d:DesignInstance Type=viewmodels:NotificationsPageViewModel, IsDesignTimeCreatable=True}"
     mc:Ignorable="d">
 
-    <Grid>
+    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Grid>
 
-        <!-- Column 2: Notifications -->
-        <StackPanel Margin="20" Spacing="10" HorizontalAlignment="Center">
-            <TextBlock x:Uid="Stp_NotificationsTitle"
-                                   Text="Notifications"
-                                   FontSize="18"
-                                   FontFamily="{StaticResource CurrentAppFont}"
-                                   FontWeight="Bold"
-                                   Margin="20"/>
-            <Border BorderBrush="#CCC" BorderThickness="3" CornerRadius="3" Padding="10">
-                <StackPanel>
-                    <CheckBox x:Uid="Stp_NotifyPatient24hCheckBox"
-                                  Content="Send patient notification 24h before appointment"
-                                  IsChecked="{Binding NotifyPatient24h, Mode=TwoWay}" Margin="5"
-                                  IsEnabled="{Binding SendViaTelegram, Mode=TwoWay}"/>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <!-- Left menu -->
+                <ColumnDefinition Width="Auto"/>
+                <!-- Content frame -->
+            </Grid.ColumnDefinitions>
 
-                    <CheckBox x:Uid="Stp_NotifyPatient2hCheckBox"
-                                  Content="Send patient notification 2h before appointment"
-                                  IsChecked="{Binding NotifyPatient2h, Mode=TwoWay}" Margin="5"
-                                  IsEnabled="{Binding SendViaTelegram, Mode=TwoWay}"/>
+            <!-- Column 1: Notifications -->
+            <StackPanel Grid.Column="0" Margin="7"
+            Spacing="10"
+            HorizontalAlignment="Center">
 
-                    <CheckBox x:Uid="Stp_NotifyDoctorCheckBox"
-                                  Content="Enable doctor notifications"
-                                  IsChecked="{Binding NotifyDoctor, Mode=TwoWay}" Margin="5"
-                                  IsEnabled="{Binding SendViaTelegram, Mode=TwoWay}"/>
+                <TextBlock x:Uid="Stp_NotificationsTitle"
+               Text="Notifications"
+               FontSize="18"
+               FontFamily="{StaticResource CurrentAppFont}"
+               FontWeight="Bold"
+               Margin="20,20,20,5"/>
 
-                    <CheckBox x:Uid="Stp_SendViaTelegramCheckBox"
-                                  Content="Send via Telegram"
-                                  IsChecked="{Binding SendViaTelegram, Mode=TwoWay}" Margin="5"/>
+                <Border BorderBrush="#CCC"
+                    BorderThickness="3"
+                    CornerRadius="3"
+                    Padding="10"
+                    Height="400"
+                    Margin="10">
 
-                    <Button x:Uid="Stp_NotificationsApplyButton"
-                            Content="Apply"
-                            Margin="10,15,0,0"
-                            Background="Teal"
-                            Foreground="AntiqueWhite"
-                            FontFamily="{StaticResource CurrentAppFont}"
-                            FontWeight="Bold"
-                            IsEnabled="{Binding CanManageSettingsMenu}"
-                            Command="{Binding ApplyNotificationsCommand}"
-                            HorizontalAlignment="Center"/>
+                    <ScrollViewer>
+                        <StackPanel>
 
-                </StackPanel>
-            </Border>
+                            <!-- Patient Notifications -->
 
-            <Button x:Uid="Stp_NavigateConfigPageButton"
-                                Content="Go to Configuration Page Helper"
+                            <TextBlock x:Uid="Stp_PatientNotificationsTextBlock"
+                               Text="Patient Notifications"
+                               FontWeight="Bold"
+                               Margin="5,5,5,10"
+                               FontFamily="{StaticResource CurrentAppFont}"/>
+
+                            <CheckBox x:Uid="Stp_NotifyPatient24hCheckBox"
+                              Content="Send patient notification 24h before appointment"
+                              IsChecked="{Binding NotifyPatient24h, Mode=TwoWay}"
+                              Margin="5"
+                              IsEnabled="{Binding SendViaTelegram, Mode=TwoWay}"/>
+
+                            <CheckBox x:Uid="Stp_NotifyPatient2hCheckBox"
+                              Content="Send patient notification 2h before appointment"
+                              IsChecked="{Binding NotifyPatient2h, Mode=TwoWay}"
+                              Margin="5"
+                              IsEnabled="{Binding SendViaTelegram, Mode=TwoWay}"/>
+
+                            <Rectangle Height="1"
+                               Fill="LightGray"
+                               Margin="5,10"/>
+
+                            <!-- Doctor Notifications -->
+
+                            <TextBlock x:Uid="Stp_DoctorNotificationsTextBlock"
+                               Text="Doctor Notifications"
+                               FontWeight="Bold"
+                               Margin="5,5,5,10"
+                               FontFamily="{StaticResource CurrentAppFont}"/>
+
+                            <CheckBox x:Uid="Stp_NotifyDoctorCheckBox"
+                              Content="Enable doctor notifications"
+                              IsChecked="{Binding NotifyDoctor, Mode=TwoWay}"
+                              IsEnabled="{Binding SendViaTelegram, Mode=TwoWay}"/>
+
+                            <StackPanel Orientation="Horizontal"
+                                Margin="30,0,5,10"
+                                Spacing="6">
+
+                                <FontIcon Glyph="&#xE946;"
+                                  FontSize="14"
+                                  Foreground="Gray"/>
+
+                                <TextBlock x:Uid="Stp_NotifyDoctorDescriptionTextBlock"
+                                   Text="Send reminders according to the doctor's scheduled attendance day."
+                                   Foreground="Gray"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="450"/>
+                            </StackPanel>
+
+
+                            <CheckBox x:Uid="Stp_NotifyDoctorWithPatientsOnlyCheckBox"
+                              Content="Send reminders only for doctors with scheduled patients"
+                              IsChecked="{Binding NotifyDoctorWithPatientsOnly, Mode=TwoWay}"
+                              IsEnabled="{Binding SendViaTelegram, Mode=TwoWay}"/>
+
+                            <StackPanel Orientation="Horizontal"
+                                Margin="30,0,5,10"
+                                Spacing="6">
+
+                                <FontIcon Glyph="&#xE946;"
+                                  FontSize="14"
+                                  Foreground="Gray"/>
+
+                                <TextBlock x:Uid="Stp_NotifyDoctorWithPatientsDescriptionTextBlock"
+                                   Text="Send reminders only when the doctor has scheduled patient appointments, including appointment times and patient names."
+                                   Foreground="Gray"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="450"/>
+                            </StackPanel>
+
+                            <Rectangle Height="1"
+                               Fill="LightGray"
+                               Margin="5,10"/>
+
+
+                            <!-- Delivery Method -->
+
+                            <TextBlock x:Uid="Stp_DeliveryMethodTextBlock"
+                               Text="Delivery Method"
+                               FontWeight="Bold"
+                               Margin="5,5,5,10"
+                               FontFamily="{StaticResource CurrentAppFont}"/>
+
+                            <CheckBox x:Uid="Stp_SendViaTelegramCheckBox"
+                      Content="Send via Telegram"
+                      IsChecked="{Binding SendViaTelegram, Mode=TwoWay}"
+                      Margin="5"/>
+
+                            <Button x:Uid="Stp_NotificationsApplyButton"
+                                Content="Apply"
+                                Margin="10,15,0,0"
+                                Background="Teal"
+                                Foreground="AntiqueWhite"
+                                FontFamily="{StaticResource CurrentAppFont}"
+                                FontWeight="Bold"
+                                IsEnabled="{Binding CanManageSettingsMenu}"
+                                Command="{Binding ApplyNotificationsCommand}"
+                                HorizontalAlignment="Center">
+                                <Button.Resources>
+                                    <!-- Hover state -->
+                                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#008B8B"/>
+                                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White"/>
+
+                                    <!-- Pressed state -->
+                                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Green"/>
+                                    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White"/>
+                                </Button.Resources>
+
+                            </Button>
+
+                            <Button x:Uid="Stp_NavigateConfigPageButton"
+                                Content="Open Notification Configuration"
                                 Margin="10"
                                 Background="Teal"
                                 Foreground="AntiqueWhite"
                                 FontFamily="{StaticResource CurrentAppFont}"
                                 FontWeight="Bold"
                                 IsEnabled="{Binding CanManageSettingsMenu}"
-                                Command="{Binding NavigateToConfigPageCommand}"/>
-        </StackPanel>
+                                Command="{Binding NavigateToConfigPageCommand}"
+                                HorizontalAlignment="Center">
+                                <Button.Resources>
+                                    <!-- Hover state -->
+                                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#008B8B"/>
+                                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White"/>
 
-    </Grid>
+                                    <!-- Pressed state -->
+                                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Green"/>
+                                    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White"/>
+                                </Button.Resources>
+
+                            </Button>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                </Border>
+
+            </StackPanel>
+
+            <!-- Column 2: Timer for Notfication -->
+            <StackPanel Grid.Column="1" Margin="7,7,25,0"
+                    Spacing="10"
+                    HorizontalAlignment="Center">
+
+                <TextBlock x:Uid="Stp_TimerNotificationsTitle"
+                       Text="Notifications Timer"
+                       FontSize="18"
+                       FontFamily="{StaticResource CurrentAppFont}"
+                       FontWeight="Bold"
+                       Margin="20,20,20,5"/>
+
+                <Border BorderBrush="#CCC"
+                    BorderThickness="3"
+                    CornerRadius="3"
+                    Padding="3"
+                    Margin="10"
+                    Height="400"
+                    Width="330">
+
+                    <ScrollViewer>
+                        <StackPanel>
+
+                            <!-- Patient Timer -->
+
+
+                            <TextBlock x:Uid="Stp_PatientNotificationsTextBlock"
+                                   Text="Patient Notifications"
+                                   FontWeight="Bold"
+                                   Margin="5,5,5,10"
+                                   FontFamily="{StaticResource CurrentAppFont}"/>
+
+                            <TextBlock x:Uid="Stp_AppStartPatientNotificationsTextBlock"
+                                   Text="When App Starts, Patient Notification Delay:"
+                                   FontWeight="Bold"
+                                   Margin="5,5,5,10"
+                                   FontFamily="{StaticResource CurrentAppFont}"
+                                   TextWrapping="Wrap"/>
+
+                            <TextBlock x:Uid="Stp_AppStartTimerPatientNotificationsTextBlock"
+                                   Text="Start notifications after (minutes)"
+                                   Margin="5"/>
+
+                            <NumberBox x:Uid="Stp_AppsPatientNotificationsTimer"
+                                   x:Name="NumberBoxSpinForDelay"
+                                   Value="{Binding PatientNotificationStartDelayMinutes, Mode=TwoWay}"
+                                   SpinButtonPlacementMode="Inline"
+                                   SmallChange="1"
+                                   LargeChange="3" 
+                                   Width="170"
+                                   HorizontalAlignment="Left"
+                                   Margin="20,5"/>
+
+
+                            <TextBlock x:Uid="Stp_AppStartTimerPatientNotificationsrepeatTextBlock"
+                                   Text="Repeat notifications every (minutes)"
+                                   Margin="5"/>
+
+                            <NumberBox x:Uid="Stp_AppsPatientREpeateNotificationsTimer"
+                                   x:Name="NumberBoxSpinButtonForRecylceForPatient"
+                                   Value="{Binding PatientNotificationIntervalMinutes, Mode=TwoWay}"
+                                   SpinButtonPlacementMode="Inline"
+                                   SmallChange="1"
+                                   LargeChange="3" 
+                                   Width="170"
+                                   HorizontalAlignment="Left"
+                                   Margin="20,5"/>
+
+
+                            <Rectangle Height="1"
+                       Fill="LightGray"
+                       Margin="5,10"/>
+
+                            <!-- Doctor Timer -->
+
+                            <TextBlock x:Uid="Stp_DoctorNotificationsTextBlock"
+                       Text="Doctor Notifications"
+                       FontWeight="Bold"
+                       Margin="5,5,5,10"
+                       FontFamily="{StaticResource CurrentAppFont}"/>
+
+                            <TextBlock x:Uid="Stp_AppStartDoctorNotificationsTextBlock"
+                                   Text="When App Starts, Doctor Notification Delay:"
+                                   FontWeight="Bold"
+                                   Margin="5,5,5,10"
+                                   FontFamily="{StaticResource CurrentAppFont}"
+                                   TextWrapping="Wrap"/>
+
+                            <TextBlock x:Uid="Stp_AppStartTimerDpotorNotificationsTextBlock"
+                                   Text="Start notifications after (minutes)"
+                                   Margin="5"/>
+
+                            <NumberBox x:Uid="Stp_AppsDoctorNotificationsTimer"
+                                   x:Name="NumberBoxSpinForDelayForDoctor"
+                                   Value="{Binding DoctorNotificationStartDelayMinutes, Mode=TwoWay}"
+                                   SpinButtonPlacementMode="Inline"
+                                   SmallChange="1"
+                                   LargeChange="3" 
+                                   Width="170"
+                                   HorizontalAlignment="Left"
+                                   Margin="20,5"/>
+
+
+                            <TextBlock x:Uid="Stp_AppStartTimerDoctrRepeateNotificationsTextBlock"
+                                   Text="Repeat notifications every (minutes)"
+                                   Margin="5"/>
+
+                            <NumberBox x:Uid="Stp_AppsDoctorNotificationsRepeateTimer"
+                                   x:Name="NumberBoxSpinButtonForRepeateForDoctor"
+                                   Value="{Binding DoctorNotificationIntervalMinutes, Mode=TwoWay}"
+                                   SpinButtonPlacementMode="Inline"
+                                   SmallChange="1"
+                                   LargeChange="3" 
+                                   Width="170"
+                                   HorizontalAlignment="Left"
+                                   Margin="20,5"/>
+
+                            <StackPanel Orientation="Horizontal"
+                                    Margin="30,0,5,10"
+                                    Spacing="6">
+
+                            </StackPanel>
+
+                            <Rectangle Height="1"
+                       Fill="LightGray"
+                       Margin="5,5"/>
+
+                            <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Center"
+                                    Margin="10">
+
+                                <Button x:Uid="Stp_NotificationsApplyButton"
+                                Content="Apply"
+                                Margin="10,15,0,5"
+                                Background="Teal"
+                                Foreground="AntiqueWhite"
+                                FontFamily="{StaticResource CurrentAppFont}"
+                                FontWeight="Bold"
+                                IsEnabled="{Binding CanManageSettingsMenu}"
+                                Command="{Binding ApplyTimerNotificationsCommand}"
+                                HorizontalAlignment="Center">
+                                    <Button.Resources>
+                                        <!-- Hover state -->
+                                        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#008B8B"/>
+                                        <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White"/>
+
+                                        <!-- Pressed state -->
+                                        <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="Green"/>
+                                        <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White"/>
+                                    </Button.Resources>
+
+                                </Button>
+
+                                <Button x:Uid="Stp_NotificationsApplyDefaults"
+                                Content="Use Defualts"
+                                Margin="10,15,0,5"
+                                Background="RoyalBlue"
+                                Foreground="AntiqueWhite"
+                                FontFamily="{StaticResource CurrentAppFont}"
+                                FontWeight="Bold"
+                                IsEnabled="{Binding CanManageSettingsMenu}"
+                                Command="{Binding ApplyTimerDefaultNotificationsCommand}"
+                                HorizontalAlignment="Center">
+
+                                    <Button.Resources>
+                                        <!-- Hover state -->
+                                        <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#FF5A7BE1"/>
+                                        <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="White"/>
+
+                                        <!-- Pressed state -->
+                                        <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#FF27408B"/>
+                                        <SolidColorBrush x:Key="ButtonForegroundPressed" Color="White"/>
+                                    </Button.Resources>
+                                </Button>
+
+                            </StackPanel>
+
+                        </StackPanel>
+                    </ScrollViewer>
+
+                </Border>
+
+            </StackPanel>
+
+        </Grid>
+    </ScrollViewer>
 </Page>

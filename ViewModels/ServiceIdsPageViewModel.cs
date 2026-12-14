@@ -361,7 +361,7 @@ namespace LiteClinic.ViewModels
             try
             {
                 // If your repository is synchronous:
-                var list = await Task.Run(() => _providerRepository.GetAllPatientWithServicesDisplay());
+                var list = await Task.Run(() => _providerRepository.Get_All_Patient_With_Services_Display());
 
                 PatientServicesDisplay.Clear();
                 foreach (var patient in list)
@@ -427,7 +427,7 @@ namespace LiteClinic.ViewModels
 
                     if (_providerRepository.ApplyPatientService(newService))
                     {
-                        
+
                         StatusColor = new SolidColorBrush(Colors.Green);
                         StatusMessage = _loader.GetString("SIDp_StatusMessageNewPatientServiceAdded");
                         await Task.Delay(3000, _cts.Token);
@@ -436,9 +436,9 @@ namespace LiteClinic.ViewModels
                 }
                 else
                 {
-                    bool isDuplicate = 
-                        string.Equals(existing.ServiceId, serviceId, StringComparison.OrdinalIgnoreCase) && 
-                        existing.NotifyEn == notifyEn && 
+                    bool isDuplicate =
+                        string.Equals(existing.ServiceId, serviceId, StringComparison.OrdinalIgnoreCase) &&
+                        existing.NotifyEn == notifyEn &&
                         existing.NotifyAr == notifyAr &&
                         existing.NotifyFr == notifyFr &&
                         existing.IsActive == activation;
@@ -448,7 +448,7 @@ namespace LiteClinic.ViewModels
                         // Exact duplicate
                         StatusColor = new SolidColorBrush(Colors.OrangeRed);
                         StatusMessage = string.Format(
-                            _loader.GetString("SIDp_StatusMessageServiceAlreadyExists"),existing.ServiceName, existing.PatientAutoId, existing.PatientId);                        
+                            _loader.GetString("SIDp_StatusMessageServiceAlreadyExists"), existing.ServiceName, existing.PatientAutoId, existing.PatientId);
                         await Task.Delay(5000);
                         ClearPatienData();
                     }
@@ -474,7 +474,7 @@ namespace LiteClinic.ViewModels
                         {
                             StatusColor = new SolidColorBrush(Colors.RoyalBlue);
                             StatusMessage = _loader.GetString("SIDp_StatusMessagePatientServiceUpdated");
-                            
+
                             await Task.Delay(3000, _cts.Token);
                             ClearPatienData();
                         }
@@ -493,7 +493,7 @@ namespace LiteClinic.ViewModels
                 Logger.LogError(ex, "Error applying patient service.");
                 StatusColor = new SolidColorBrush(Colors.Red);
                 StatusMessage = _loader.GetString("SIDp_StatusMessageErrorSavingPatientService");
-                
+
             }
             finally
             {

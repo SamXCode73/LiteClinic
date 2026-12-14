@@ -33,6 +33,7 @@ namespace LiteClinic.ViewModels
 
         private readonly ResourceLoader _loader = new();
 
+
         public event PropertyChangedEventHandler? PropertyChanged;
 
         protected void OnPropertyChanged(string propertyName) =>
@@ -211,9 +212,16 @@ namespace LiteClinic.ViewModels
 
         public async Task LoadingNotificationSettingAsync()
         {
-            bool sendViaTelegram = false, notify24h = false, notify2h = false, notifyDoctor = false;
+            bool sendViaTelegram = false, notify24h = false, 
+                notify2h = false, notifyDoctor = false, 
+                NotifyDoctorWithPatientsOnly = false;
+
             bool monday = false, tuesday = false, wednesday = false, thursday = false,
                  friday = false, saturday = false, sunday = false;
+
+
+            // New Added variable for inteval
+            int StartupPatientsTimer = 3, RepeatePatientsTimer = 9, StartupDoctorsTimer = 5, RepeateDoctorsTimer = 9;
 
             var settings = ApplicationData.Current?.LocalSettings?.Values;
             bool hasLocalSettings = false;
@@ -228,6 +236,8 @@ namespace LiteClinic.ViewModels
                 //Debug.WriteLine($"Loaded NotifyPatient2h: {notify2h}");
                 if (settings.TryGetValue("NotifyDoctor", out object? value3)) { notifyDoctor = value3 is bool b && b; hasLocalSettings = true; }
                 //Debug.WriteLine($"Loaded NotifyDoctor: {notifyDoctor}");
+                if(settings.TryGetValue("NotifyDoctorWithPatientsOnly", out object? value11)) { NotifyDoctorWithPatientsOnly = value11 is bool b && b; hasLocalSettings = true; }
+                //Debug.WriteLine($"Loaded NotifyDoctorWithPatientsOnly: {NotifyDoctorWithPatientsOnly}");
 
                 // Weekdays
                 if (settings.TryGetValue("NotifyOnMonday", out object? value4)) { monday = value4 is bool b && b; hasLocalSettings = true; }
@@ -244,6 +254,17 @@ namespace LiteClinic.ViewModels
                 //Debug.WriteLine($"Loaded NotifyOnSaturday: {saturday}");
                 if (settings.TryGetValue("NotifyOnSunday", out object? value10)) { sunday = value10 is bool b && b; hasLocalSettings = true; }
                 //Debug.WriteLine($"Loaded NotifyOnSunday: {sunday}");
+
+                // Timer Interval
+                if (settings.TryGetValue("PatientNotificationStartDelayMinutes", out object? value12)) { StartupPatientsTimer = value12 is int i ? i : 9; hasLocalSettings = true; }
+                //Debug.WriteLine($"Loaded PatientNotificationStartDelayMinutes: {StartupPatientsTimer}");
+                if (settings.TryGetValue("PatientNotificationIntervalMinutes", out object? value13)) { RepeatePatientsTimer = value13 is int i ? i : 9; hasLocalSettings = true; }
+                //Debug.WriteLine($"Loaded PatientNotificationIntervalMinutes: {RepeatePatientsTimer}");
+                if (settings.TryGetValue("DoctorNotificationStartDelayMinutes", out object? value14)) { StartupDoctorsTimer = value14 is int i ? i : 9; hasLocalSettings = true; }
+                //Debug.WriteLine($"Loaded DoctorNotificationStartDelayMinutes: {StartupDoctorsTimer}");
+                if (settings.TryGetValue("DoctorNotificationIntervalMinutes", out object? value15)) { RepeateDoctorsTimer = value15 is int i ? i : 9; hasLocalSettings = true; }
+                //Debug.WriteLine($"Loaded DoctorNotificationIntervalMinutes: {_repeateDoctorsTimer}");
+
             }
 
             if (!hasLocalSettings)
@@ -255,7 +276,8 @@ namespace LiteClinic.ViewModels
                     cmd.CommandText = @"
                 SELECT SendViaProvider, NotifyPatient24h, NotifyPatient2h, NotifyDoctor,
                        NotifyOnMonday, NotifyOnTuesday, NotifyOnWednesday, NotifyOnThursday,
-                       NotifyOnFriday, NotifyOnSaturday, NotifyOnSunday
+                       NotifyOnFriday, NotifyOnSaturday, NotifyOnSunday, NotifyDoctorWithPatientsOnly,
+                       StartupPatientsTimer, RepeatePatientsTimer, StartupDoctorsTimer, RepeateDoctorsTimer
                 FROM NotificationSettings
                 WHERE ProviderType=@ProviderType;";
                     cmd.Parameters.AddWithValue("@ProviderType", (int)ProviderType.Telegram);
@@ -267,6 +289,7 @@ namespace LiteClinic.ViewModels
                         notify24h = reader.GetInt32(1) == 1;
                         notify2h = reader.GetInt32(2) == 1;
                         notifyDoctor = reader.GetInt32(3) == 1;
+                        NotifyDoctorWithPatientsOnly = reader.GetInt32(11) == 1;
 
                         monday = reader.GetInt32(4) == 1;
                         tuesday = reader.GetInt32(5) == 1;
@@ -275,6 +298,10 @@ namespace LiteClinic.ViewModels
                         friday = reader.GetInt32(8) == 1;
                         saturday = reader.GetInt32(9) == 1;
                         sunday = reader.GetInt32(10) == 1;
+                        StartupPatientsTimer = reader.GetInt32(12);
+                        RepeatePatientsTimer = reader.GetInt32(13);
+                        StartupDoctorsTimer = reader.GetInt32(14);
+                        RepeateDoctorsTimer = reader.GetInt32(15);
                     }
                 }
                 catch (Exception ex)
@@ -292,6 +319,7 @@ namespace LiteClinic.ViewModels
             App.GlobalState.NotifyPatient24h = notify24h;
             App.GlobalState.NotifyDoctor = notifyDoctor;
             App.GlobalState.SendViaTelegram = sendViaTelegram;
+            App.GlobalState.NotifyDoctorWithPatientsOnly = NotifyDoctorWithPatientsOnly;
 
             // Update Working days
             App.GlobalState.NotifyOnMonday = monday;
@@ -301,6 +329,31 @@ namespace LiteClinic.ViewModels
             App.GlobalState.NotifyOnFriday = friday;
             App.GlobalState.NotifyOnSaturday = saturday;
             App.GlobalState.NotifyOnSunday = sunday;
+
+            //-------------------
+            // Time Interval
+            //-------------------
+
+            // 1. First check if its within the valid range (1-15 minutes). If not, set to default values.
+            if (StartupPatientsTimer < 1 || StartupPatientsTimer > 15) StartupPatientsTimer = 3;
+            if (RepeatePatientsTimer < 1 || RepeatePatientsTimer > 15) RepeatePatientsTimer = 9;
+            if (StartupDoctorsTimer < 1 || StartupDoctorsTimer > 15) StartupDoctorsTimer = 5;
+            if (RepeateDoctorsTimer < 1 || RepeateDoctorsTimer > 15) RepeateDoctorsTimer = 9;
+
+            // 2. Check if the startup timers are equal. If they are, set them to default values to avoid confusion.
+            if (StartupPatientsTimer == StartupDoctorsTimer)
+            {
+                StartupPatientsTimer = 3;
+                StartupDoctorsTimer = 5;
+            }
+
+            // Apply Va;lues to GlobalState
+            App.GlobalState.PatientNotificationStartDelayMinutes = StartupPatientsTimer;
+            App.GlobalState.PatientNotificationIntervalMinutes = RepeatePatientsTimer;
+            App.GlobalState.DoctorNotificationStartDelayMinutes = StartupDoctorsTimer;
+            App.GlobalState.DoctorNotificationIntervalMinutes = RepeateDoctorsTimer;
+
+
         }
 
 
@@ -545,6 +598,27 @@ namespace LiteClinic.ViewModels
                             WHERE psi.IsActive = 1
                             ORDER BY p.PatientId, psi.ServiceName;", "NotifyFr");
 
+                await EnsureView(conn,
+                        "View_Patient_With_Services",
+                        @"CREATE VIEW View_Patient_With_Services AS
+                            SELECT  
+                                p.PatientAutoId,
+                                p.PatientId,
+                                psi.PatientServiceId,
+                                psi.ServiceName,
+                                psi.ServiceId,
+                                psi.IsActive,
+                                psi.NotifyEn,
+                                psi.NotifyAr,
+                                psi.NotifyFr,   -- new column added here
+                                psi.AddedByUser,
+                                psi.AddedAt,
+                                psi.UpdatedByUser,
+                                psi.UpdatedAt
+                            FROM PatientTable p
+                            JOIN PatientServiceIds psi ON p.PatientAutoId = psi.PatientId
+                            ORDER BY p.PatientId, psi.ServiceName;", "NotifyFr");
+
                 // --- Ensure Doctor view ---
                 await EnsureView(conn,
                     "ViewDoctorWithServices",
@@ -568,6 +642,29 @@ namespace LiteClinic.ViewModels
                             FROM Doctors d
                             JOIN DoctorServiceIds dsi ON d.DoctorId = dsi.DoctorId
                             WHERE d.IsActive = 1
+                            ORDER BY d.FullName, dsi.ServiceName;", "NotifyFr");
+
+                await EnsureView(conn,
+                    "View_Doctor_With_Services",
+                    @"CREATE VIEW View_Doctor_With_Services AS
+                            SELECT
+                                d.DoctorId,
+                                d.DoctorCode,
+                                d.FullName       AS DoctorName,
+                                d.Specialization AS Specialty,
+                                dsi.DoctorServiceId,
+                                dsi.ServiceName,
+                                dsi.ServiceId,
+                                dsi.IsActive,
+                                dsi.NotifyEn,
+                                dsi.NotifyFr,
+                                dsi.notifyAr,
+                                dsi.AddedByUser,
+                                dsi.AddedAt,
+                                dsi.UpdatedByUser,
+                                dsi.UpdatedAt
+                            FROM Doctors d
+                            JOIN DoctorServiceIds dsi ON d.DoctorId = dsi.DoctorId
                             ORDER BY d.FullName, dsi.ServiceName;", "NotifyFr");
 
                 // --- Ensure View Scheduled Appointments With Services ---
@@ -706,6 +803,24 @@ namespace LiteClinic.ViewModels
                 // Adding Profile Picture Path to Patients Table
                 await EnsureColumnExistsAsync(conn, "PatientTable", "ProfilePicturePath", "TEXT");
 
+                //adding new column to notify doctor only when he hs a schedule for that day
+                await EnsureColumnExistsAsync(conn, "NotificationSettings", "NotifyDoctorWithPatientsOnly", "INTEGER DEFAULT 0");
+
+                //-------------------------------------
+                // Create new 4 column for time setting
+                //-------------------------------------
+
+                // StartupPatientsTimer
+                await EnsureColumnExistsAsync(conn, "NotificationSettings", "StartupPatientsTimer", "INTEGER DEFAULT 3");
+
+                // StartupPatientsTimer
+                await EnsureColumnExistsAsync(conn, "NotificationSettings", "RepeatPatientsTimer", "INTEGER DEFAULT 9");
+
+                // StartupPatientsTimer
+                await EnsureColumnExistsAsync(conn, "NotificationSettings", "StartupDoctorsTimer", "INTEGER DEFAULT 5");
+
+                // StartupPatientsTimer
+                await EnsureColumnExistsAsync(conn, "NotificationSettings", "RepeatDoctorsTimer", "INTEGER DEFAULT 9");
 
                 // --- Ensure Doctor Schedule With day and time ---
                 await EnsureView(conn,

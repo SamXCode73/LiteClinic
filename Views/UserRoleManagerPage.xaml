@@ -5,7 +5,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:LiteClinic.Views"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:syncfusion="using:Syncfusion.UI.Xaml.DataGrid"
     xmlns:viewmodels="using:LiteClinic.ViewModels"
     xmlns:services="using:LiteClinic.Services"
     d:DataContext="{d:DesignInstance Type=viewmodels:UserRoleViewModel}"
@@ -333,71 +334,100 @@
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
 
-                    <TextBlock x:Uid="UrLp_ExistingRolesLabel"
+                    <TextBlock Grid.Row="0"
+                               x:Uid="UrLp_ExistingRolesLabel"
                                Text="Existing Roles"
                                FontSize="16"
                                FontWeight="Bold"
                                Margin="18"
-                               Grid.Row="0"
                                FontFamily="{StaticResource CurrentAppFont}"/>
 
-                    <ScrollViewer Grid.Row="1"
-                                  HorizontalScrollBarVisibility="Auto"
-                                  VerticalScrollBarVisibility="Auto"
-                                  HorizontalScrollMode="Auto">
+                    <!-- Roles DataGrid -->
 
-                        <ListView x:Uid="UrLp_RolesListView"
-                                  ItemsSource="{Binding Roles}"
-                                  SelectedItem="{Binding SelectedRole, Mode=TwoWay}"
-                                  DoubleTapped="ListView_DoubleTapped"
-                                  MinWidth="400">
+                    <syncfusion:SfDataGrid
+                            Grid.Row="1"
+                            x:Name="RolesDataGrid"
+                            ItemsSource="{Binding Roles}"
+                            SelectedItem="{Binding SelectedRole, Mode=TwoWay}"
+                            SelectionMode="Single"
+                            CellDoubleTapped="RolesDataGrid_CellDoubleTapped"
+                            AutoGenerateColumnsMode="None"
+                            RowHeight="45"
+                            HeaderRowHeight="40"
+                            AllowFiltering="True"
+                            AllowSorting="True"
+                            AllowResizingColumns="True" Margin="9">
 
-                            <!-- Header -->
-                            <ListView.Header>
-                                <StackPanel Orientation="Horizontal" Padding="4" Background="LightGray">
-                                    <TextBlock x:Uid="UrLp_RolesHeader"
-                                               Text="ID" FontWeight="Bold" Width="50" 
-                                               FontFamily="{StaticResource CurrentAppFont}"
-                                               TextAlignment="Center"/>
+                        <syncfusion:SfDataGrid.Columns>
 
-                                    <TextBlock x:Uid="UrLp_HeaderRoleName"
-                                               Text="Role Name" FontWeight="Bold" Width="150" FontFamily="{StaticResource CurrentAppFont}"
-                                               TextAlignment="Center"/>
+                            <!-- ID -->
+                            <syncfusion:GridTemplateColumn
+                                HeaderText="ID"                                
+                                x:Uid="UrLp_HeaderId"
+                                MappingName="RoleId"
+                                Width="100"  HorizontalAlignment="Center" VerticalAlignment="Center">
 
-                                    <TextBlock x:Uid="UrLp_HeaderPermissions"
-                                               Text="Permissions" FontWeight="Bold" Width="470" FontFamily="{StaticResource CurrentAppFont}"
-                                               TextAlignment="Center"/>
-                                    
-                                </StackPanel>
-                            </ListView.Header>
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Text="{Binding RoleId}"
+                                            FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            Foreground="{Binding IsDeactivated, Converter={StaticResource DeactivationToBrushConverter}}"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
 
-                            <ListView.ItemTemplate>
-                                <DataTemplate>
-                                    <Border BorderBrush="Silver" BorderThickness="0,0,0,1" Padding="4">
-                                        <StackPanel Orientation="Horizontal">
+                            </syncfusion:GridTemplateColumn>
 
-                                            <TextBlock x:Uid="UrLp_RoleId"
-                                                       Text="{Binding RoleId}" FontWeight="SemiBold" Width="50" />
+                            <!-- Role Name -->
+                            <syncfusion:GridTemplateColumn
+                                HeaderText="Role Name"                                
+                                x:Uid="UrLp_HeaderRoleName"
+                                MappingName="RoleName"
+                                Width="180"  HorizontalAlignment="Center" VerticalAlignment="Center">
 
-                                            <TextBlock x:Uid="UrLp_RoleName"
-                                                       Text="{Binding RoleName}" FontWeight="SemiBold" Width="150"
-                                                   Foreground="{Binding IsDeactivated, Converter={StaticResource DeactivationToBrushConverter}}"/>
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Text="{Binding RoleName}"
+                                            Foreground="{Binding IsDeactivated, Converter={StaticResource DeactivationToBrushConverter}}" 
+                                            FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="7,0,0,0"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
 
-                                            <TextBlock x:Uid="UrLp_PermissionSummary" 
-                                                       Text="{Binding PermissionSummary}"
-                                                   TextWrapping="Wrap" Width="470"
-                                                   Foreground="{Binding IsDeactivated, Converter={StaticResource DeactivationToBrushConverter}}"/>
+                            </syncfusion:GridTemplateColumn>
 
-                                            <TextBlock x:Uid="UrLp_IsDeactivatedHidden"
-                                                       Text="{Binding IsDeactivated}" Visibility="Collapsed"/>
-                                            
-                                        </StackPanel>
-                                    </Border>
-                                </DataTemplate>
-                            </ListView.ItemTemplate>
-                        </ListView>
-                    </ScrollViewer>
+                            <!-- Permissions -->
+                            <syncfusion:GridTemplateColumn
+                                x:Uid="UrLp_HeaderPermissions"
+                                HeaderText="Permissions"
+                                MappingName="PermissionSummary"
+                                Width="500" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                                <syncfusion:GridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock
+                                            Text="{Binding PermissionSummary}"
+                                            TextWrapping="Wrap"
+                                            Foreground="{Binding IsDeactivated, Converter={StaticResource DeactivationToBrushConverter}}" 
+                                            HorizontalAlignment="Left" VerticalAlignment="Center" Margin="7,0,0,0"/>
+                                    </DataTemplate>
+                                </syncfusion:GridTemplateColumn.CellTemplate>
+
+                            </syncfusion:GridTemplateColumn>
+
+                            <!-- Is Deactivated -->
+                            <syncfusion:GridCheckBoxColumn
+                                x:Uid="UrLp_HeaderDeactivated"
+                                HeaderText="Deactivated"
+                                MappingName="IsDeactivated"
+                                Width="120" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+                        </syncfusion:SfDataGrid.Columns>
+
+                    </syncfusion:SfDataGrid>
+
                 </Grid>
+                
                 
                 <!-- Shortcuts Section -->
                 <ScrollViewer Grid.Row="1"  HorizontalScrollBarVisibility="Auto"
